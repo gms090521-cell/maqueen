@@ -485,8 +485,10 @@ const CONFIG_KEY = "SAFE_ROVER_SUPABASE";
   로그인 시에도 동일한 규칙으로 주소를 만들어 인증한다.
 */
 const LOGIN_EMAIL_DOMAIN = "login.safe-rover.invalid";
-const LOGIN_ID_PATTERN = /^SR-[A-Z0-9]{8}$/;
-const LOGIN_ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/* SQL handle_new_user()의 정규식과 일치하도록 수정 */
+const LOGIN_ID_PATTERN = /^SR-[0-9A-F]{8}$/;
+const LOGIN_ID_CHARS = "0123456789ABCDEF";
 
 const UART = {
   service:"6e400001-b5a3-f393-e0a9-e50e24dcca9e",
@@ -865,6 +867,8 @@ $("#signupForm").addEventListener("submit",async event=>{
     /*
       1. 초대 코드 확인
       claim_invite_code 함수는 가입용 티켓 UUID를 반환한다.
+      초대 코드의 max_uses가 남아 있다면 여러 사용자가
+      동일한 코드를 사용해 가입할 수 있다.
     */
     const {data:ticketId,error:ticketError}=await sb.rpc(
       "claim_invite_code",
@@ -881,7 +885,8 @@ $("#signupForm").addEventListener("submit",async event=>{
 
     /*
       2. 로그인 아이디 발급
-      SR- + 영문 대문자/숫자 8자리
+      SQL에서 허용하는 형식:
+      SR- + 0~9 또는 A~F 8자리
     */
     const loginId=generateLoginId();
 
