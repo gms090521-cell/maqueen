@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -317,54 +316,82 @@ dialog::backdrop{background:rgba(20,30,27,.60)}
   <div class="auth-box">
     <div class="logo" style="color:var(--main)">SAFE-ROVER</div>
     <h2 id="authTitle">로그인</h2>
-    <p id="authDesc" class="auth-desc">계정으로 로그인해 현장 시스템을 사용하세요.</p>
+    <p id="authDesc" class="auth-desc">발급받은 로그인 아이디와 비밀번호로 접속하세요.</p>
 
     <div class="auth-switch">
       <button id="loginTab" class="active" type="button">로그인</button>
       <button id="signupTab" type="button">회원가입</button>
     </div>
 
+    <!-- 로그인: 이메일이 아니라 발급된 SR 아이디 사용 -->
     <form id="loginForm">
       <div class="field">
-        <label>이메일</label>
-        <input name="email" type="email" required placeholder="이메일">
+        <label>로그인 아이디</label>
+        <input
+          name="login_id"
+          type="text"
+          required
+          maxlength="11"
+          autocomplete="username"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="예: SR-AB12CD34">
       </div>
       <div class="field">
         <label>비밀번호</label>
-        <input name="password" type="password" required placeholder="비밀번호">
+        <input
+          name="password"
+          type="password"
+          required
+          autocomplete="current-password"
+          placeholder="비밀번호">
       </div>
-      <button class="btn primary full">로그인</button>
+      <button class="btn primary full" type="submit">로그인</button>
     </form>
 
+    <!-- 회원가입: 이름 + 비밀번호 + 초대 코드 -->
     <form id="signupForm" class="hidden">
       <div class="field">
         <label>이름</label>
-        <input name="full_name" required placeholder="이름">
+        <input
+          name="full_name"
+          type="text"
+          required
+          maxlength="40"
+          autocomplete="name"
+          placeholder="이름을 입력하세요">
       </div>
+
       <div class="field">
-        <label>소속 팀 / 업체</label>
-        <input name="team" placeholder="예: 설비팀">
+        <label>초대 코드</label>
+        <input
+          name="invite_code"
+          type="text"
+          required
+          maxlength="40"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="발급받은 초대 코드">
       </div>
-      <div class="field">
-        <label>가입 유형</label>
-        <div class="role-select">
-          <button type="button" class="active" data-role="worker">
-            <strong>작업자</strong><small>작업·요청·점검</small>
-          </button>
-          <button type="button" data-role="admin">
-            <strong>관리자 신청</strong><small>승인 후 관리자 권한</small>
-          </button>
-        </div>
-      </div>
-      <div class="field">
-        <label>이메일</label>
-        <input name="email" type="email" required placeholder="이메일">
-      </div>
+
       <div class="field">
         <label>비밀번호 (8자 이상)</label>
-        <input name="password" type="password" minlength="8" required placeholder="비밀번호">
+        <input
+          name="password"
+          type="password"
+          minlength="8"
+          required
+          autocomplete="new-password"
+          placeholder="비밀번호를 설정하세요">
       </div>
-      <button class="btn primary full">회원가입</button>
+
+      <p class="note">
+        가입이 완료되면 로그인 아이디가 자동 발급됩니다.
+        아이디를 따로 저장해 두세요.
+      </p>
+
+      <button class="btn primary full" type="submit">회원가입</button>
     </form>
 
     <div class="divider"></div>
@@ -447,6 +474,20 @@ dialog::backdrop{background:rgba(20,30,27,.60)}
 ================================================ */
 
 const CONFIG_KEY = "SAFE_ROVER_SUPABASE";
+
+/*
+  Supabase Auth는 이메일/비밀번호 방식으로 계정을 만들기 때문에
+  사용자에게 실제 이메일을 요구하지 않고 내부용 가상 주소를 사용한다.
+
+  로그인 아이디 SR-XXXXXXXX
+  -> sr-xxxxxxxx@login.safe-rover.invalid
+
+  로그인 시에도 동일한 규칙으로 주소를 만들어 인증한다.
+*/
+const LOGIN_EMAIL_DOMAIN = "login.safe-rover.invalid";
+const LOGIN_ID_PATTERN = /^SR-[A-Z0-9]{8}$/;
+const LOGIN_ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
 const UART = {
   service:"6e400001-b5a3-f393-e0a9-e50e24dcca9e",
   rx:"6e400002-b5a3-f393-e0a9-e50e24dcca9e",
@@ -462,7 +503,6 @@ let sb = null;
 let currentUser = null;
 let currentProfile = null;
 let demoMode = false;
-let requestedRole = "worker";
 let currentPage = "home";
 
 let bluetoothDevice = null;
@@ -573,6 +613,44 @@ function icon(name) {
 }
 
 
+/* 로그인 아이디 변환 */
+
+function normalizeLoginId(value) {
+  const loginId=String(value||"").trim().toUpperCase();
+
+  if(!LOGIN_ID_PATTERN.test(loginId)) {
+    throw new Error("로그인 아이디 형식이 올바르지 않습니다. SR-XXXXXXXX 형식으로 입력하세요.");
+  }
+
+  return loginId;
+}
+
+function loginIdToEmail(loginId) {
+  const normalized=normalizeLoginId(loginId);
+  return normalized.toLowerCase()+"@"+LOGIN_EMAIL_DOMAIN;
+}
+
+function generateLoginId() {
+  const bytes=new Uint8Array(8);
+
+  if(window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    for(let i=0;i<bytes.length;i++) {
+      bytes[i]=Math.floor(Math.random()*256);
+    }
+  }
+
+  let suffix="";
+
+  for(const byte of bytes) {
+    suffix+=LOGIN_ID_CHARS[byte%LOGIN_ID_CHARS.length];
+  }
+
+  return "SR-"+suffix;
+}
+
+
 /* Supabase 연결 설정 */
 
 function getConfig() {
@@ -601,7 +679,7 @@ function initializeSupabase() {
   }
 }
 
-/* 이번에 수정한 설정 창 열기 */
+/* 설정 창 열기 */
 function openConfig() {
   const config=getConfig();
 
@@ -680,45 +758,24 @@ function authTab(tab) {
   $("#loginTab").classList.toggle("active",tab==="login");
   $("#signupTab").classList.toggle("active",tab==="signup");
   $("#authTitle").textContent=tab==="login"?"로그인":"회원가입";
+
+  $("#authDesc").textContent=tab==="login"
+    ?"발급받은 로그인 아이디와 비밀번호로 접속하세요."
+    :"이름, 초대 코드, 비밀번호를 입력해 가입하세요.";
 }
 
 $("#loginTab").onclick=()=>authTab("login");
 $("#signupTab").onclick=()=>authTab("signup");
 
-document.querySelectorAll("[data-role]").forEach(button=>{
-  button.onclick=()=>{
-    requestedRole=button.dataset.role;
-    document.querySelectorAll("[data-role]").forEach(b=>
-      b.classList.toggle("active",b===button)
-    );
-  };
-});
+
+/* 로그인: SR 아이디를 내부용 이메일 주소로 변환 */
 
 $("#loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  if(!initializeSupabase()) {
-    notify("먼저 시스템 연결 설정을 완료하세요.");
-    openConfig();
-    return;
-  }
+  const submitButton=event.target.querySelector('button[type="submit"]');
 
-  const f=Object.fromEntries(new FormData(event.target));
-
-  const {data,error}=await sb.auth.signInWithPassword({
-    email:f.email,password:f.password
-  });
-
-  if(error) {
-    notify("로그인 실패: "+error.message);
-    return;
-  }
-
-  await enterApp(data.user);
-});
-
-$("#signupForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+  if(submitButton.disabled)return;
 
   if(!initializeSupabase()) {
     notify("먼저 시스템 연결 설정을 완료하세요.");
@@ -728,26 +785,176 @@ $("#signupForm").addEventListener("submit",async event=>{
 
   const f=Object.fromEntries(new FormData(event.target));
 
-  const {data,error}=await sb.auth.signUp({
-    email:f.email,password:f.password,
-    options:{
-      data:{
-        full_name:f.full_name,
-        team:f.team,
-        requested_role:requestedRole
-      }
-    }
-  });
+  let email;
 
-  if(error) {
+  try {
+    email=loginIdToEmail(f.login_id);
+  } catch(error) {
     notify(error.message);
     return;
   }
 
-  if(data.session) {
+  submitButton.disabled=true;
+  submitButton.textContent="로그인 중...";
+
+  try {
+    const {data,error}=await sb.auth.signInWithPassword({
+      email,
+      password:f.password
+    });
+
+    if(error) {
+      if(error.message.toLowerCase().includes("invalid login credentials")) {
+        throw new Error("로그인 아이디 또는 비밀번호가 올바르지 않습니다.");
+      }
+      throw error;
+    }
+
     await enterApp(data.user);
-  } else {
-    notify("회원가입 완료. 이메일 인증 후 로그인하세요.");
+  } catch(error) {
+    console.error(error);
+    notify("로그인 실패: "+error.message);
+  } finally {
+    submitButton.disabled=false;
+    submitButton.textContent="로그인";
+  }
+});
+
+
+/* 회원가입: 초대 코드 확인 -> ID 생성 -> Supabase 가입 */
+
+$("#signupForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const form=event.target;
+  const submitButton=form.querySelector('button[type="submit"]');
+
+  if(submitButton.disabled)return;
+
+  if(!initializeSupabase()) {
+    notify("먼저 시스템 연결 설정을 완료하세요.");
+    openConfig();
+    return;
+  }
+
+  const f=Object.fromEntries(new FormData(form));
+
+  const fullName=String(f.full_name||"").trim();
+  const inviteCode=String(f.invite_code||"").trim().toUpperCase();
+  const password=String(f.password||"");
+
+  if(!fullName) {
+    notify("이름을 입력하세요.");
+    return;
+  }
+
+  if(!inviteCode) {
+    notify("초대 코드를 입력하세요.");
+    return;
+  }
+
+  if(password.length<8) {
+    notify("비밀번호는 8자 이상 입력하세요.");
+    return;
+  }
+
+  submitButton.disabled=true;
+  submitButton.textContent="가입 확인 중...";
+
+  try {
+    /*
+      1. 초대 코드 확인
+      claim_invite_code 함수는 가입용 티켓 UUID를 반환한다.
+    */
+    const {data:ticketId,error:ticketError}=await sb.rpc(
+      "claim_invite_code",
+      {p_code:inviteCode}
+    );
+
+    if(ticketError) {
+      throw new Error("초대 코드 확인 실패: "+ticketError.message);
+    }
+
+    if(!ticketId) {
+      throw new Error("가입용 확인 정보가 생성되지 않았습니다. 초대 코드를 다시 확인하세요.");
+    }
+
+    /*
+      2. 로그인 아이디 발급
+      SR- + 영문 대문자/숫자 8자리
+    */
+    const loginId=generateLoginId();
+
+    /*
+      3. 아이디를 내부용 가상 이메일 주소로 변환
+      사용자는 이 주소를 입력하거나 사용할 필요가 없다.
+    */
+    const internalEmail=loginIdToEmail(loginId);
+
+    submitButton.textContent="계정 생성 중...";
+
+    /*
+      4. Supabase Auth 회원가입
+      trigger가 signup_ticket, login_id, full_name을 읽어
+      profiles에 작업자 권한으로 등록하도록 구성되어 있다.
+    */
+    const {data,error}=await sb.auth.signUp({
+      email:internalEmail,
+      password,
+      options:{
+        data:{
+          full_name:fullName,
+          login_id:loginId,
+          requested_role:"worker",
+          team:"",
+          signup_ticket:ticketId
+        }
+      }
+    });
+
+    if(error) {
+      throw error;
+    }
+
+    if(!data.user) {
+      throw new Error("계정 생성 결과를 확인할 수 없습니다.");
+    }
+
+    /*
+      5. 발급된 아이디를 사용자에게 반드시 표시
+    */
+    if(data.session) {
+      alert(
+        "SAFE-ROVER 가입이 완료되었습니다.\n\n"+
+        "발급된 로그인 아이디:\n"+
+        loginId+
+        "\n\n다음 로그인부터 이 아이디와 비밀번호를 사용하세요.\n"+
+        "아이디를 꼭 따로 저장해 두세요."
+      );
+
+      await enterApp(data.user);
+    } else {
+      /*
+        Confirm email이 실제로 OFF라면 일반적으로 session이 반환된다.
+        session이 없다면 설정 또는 인증 정책을 확인해야 한다.
+      */
+      alert(
+        "계정 생성 응답을 받았지만 자동 로그인 세션이 없습니다.\n\n"+
+        "발급된 로그인 아이디:\n"+
+        loginId+
+        "\n\nSupabase의 Confirm email 설정이 OFF인지 확인해야 합니다."
+      );
+
+      authTab("login");
+      $("#loginForm").elements.login_id.value=loginId;
+    }
+
+  } catch(error) {
+    console.error("회원가입 오류:",error);
+    notify("회원가입 실패: "+error.message);
+  } finally {
+    submitButton.disabled=false;
+    submitButton.textContent="회원가입";
   }
 });
 
@@ -895,6 +1102,7 @@ async function enterApp(user) {
     .select("*").eq("id",user.id).maybeSingle();
 
   if(error||!data) {
+    console.error("프로필 조회 오류:",error);
     notify("사용자 정보를 불러오지 못했습니다. SQL 설정을 확인하세요.");
     await sb.auth.signOut();
     return;
