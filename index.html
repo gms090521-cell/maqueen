@@ -2,23 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f4f2">
 <title>SAFE-ROVER</title>
 
 <style>
 :root{
-  --bg:#f3f4f2;
-  --white:#fff;
-  --ink:#202a27;
-  --muted:#68736e;
-  --line:#dce2dd;
-  --main:#263b37;
-  --accent:#b9673c;
-  --soft:#f7eee8;
-  --green:#426d56;
-  --red:#a34d43;
-  --radius:7px;
+  --bg:#f3f4f2;--white:#fff;--ink:#202a27;
+  --muted:#68736e;--line:#dce2dd;--main:#263b37;
+  --accent:#b9673c;--soft:#f7eee8;--green:#426d56;
+  --red:#a34d43;--radius:7px;
 }
 *{box-sizing:border-box}
 body{
@@ -33,12 +26,19 @@ button:focus-visible,input:focus-visible,
 select:focus-visible,textarea:focus-visible{
   outline:3px solid #b9673c55;outline-offset:2px;
 }
+svg{
+  width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* 인증 */
 .auth{
   min-height:100vh;display:grid;
   grid-template-columns:1fr 460px;background:#fff;
 }
 .auth-intro{
-  background:var(--main);color:#fff;padding:clamp(30px,6vw,80px);
+  background:var(--main);color:#fff;
+  padding:clamp(30px,6vw,80px);
   display:flex;flex-direction:column;justify-content:space-between;
 }
 .logo{font-size:23px;font-weight:800;letter-spacing:1px}
@@ -46,9 +46,15 @@ select:focus-visible,textarea:focus-visible{
   display:block;font-size:10px;letter-spacing:1.8px;
   color:#c8d2cd;margin-top:5px;
 }
-.auth-intro h1{font-size:clamp(30px,4vw,46px);line-height:1.2}
-.auth-intro p{color:#d4ddd8;line-height:1.8;max-width:500px}
-.auth-box{width:100%;max-width:420px;margin:auto;padding:30px}
+.auth-intro h1{
+  font-size:clamp(30px,4vw,46px);line-height:1.2;
+}
+.auth-intro p{
+  color:#d4ddd8;line-height:1.8;max-width:500px;
+}
+.auth-box{
+  width:100%;max-width:420px;margin:auto;padding:30px;
+}
 .auth-box h2{font-size:25px;margin:25px 0 5px}
 .auth-desc{font-size:13px;color:var(--muted)}
 .auth-switch{
@@ -56,10 +62,12 @@ select:focus-visible,textarea:focus-visible{
   background:#edf0ed;padding:4px;border-radius:5px;margin:20px 0;
 }
 .auth-switch button{
-  border:0;background:none;padding:10px;color:var(--muted);
-  font-weight:700;border-radius:4px;
+  border:0;background:none;padding:10px;
+  color:var(--muted);font-weight:700;border-radius:4px;
 }
 .auth-switch button.active{background:#fff;color:var(--ink)}
+
+/* 입력 */
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
 .field label{font-size:13px;font-weight:700;color:#46514d}
 input,select,textarea{
@@ -67,7 +75,7 @@ input,select,textarea{
   padding:12px;min-height:45px;width:100%;
   background:#fff;color:var(--ink);
 }
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:75px;resize:vertical}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:42px;padding:9px 13px;background:#fff;
@@ -80,14 +88,16 @@ textarea{min-height:110px;resize:vertical}
 .btn.danger{color:var(--red)}
 .btn.full{width:100%;min-height:49px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:12px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
 .divider{height:1px;background:var(--line);margin:18px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
 
+/* 상단 */
 .topbar{
   min-height:65px;background:#fff;border-bottom:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;
   padding:8px max(15px,calc((100vw - 1120px)/2));
-  position:sticky;top:0;z-index:20;gap:12px;
+  position:sticky;top:0;z-index:20;gap:10px;
 }
 .top-brand{font-size:17px;font-weight:800;letter-spacing:.5px}
 .top-brand small{
@@ -103,6 +113,7 @@ textarea{min-height:110px;resize:vertical}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .connection.connected .dot{background:var(--green)}
 
+/* 메인 */
 main{max-width:1120px;margin:auto;padding:25px 18px 105px}
 .page-head{margin-bottom:19px}
 .eyebrow{
@@ -130,23 +141,49 @@ h3{font-size:14px;margin:0 0 12px}
 .stat strong{display:block;font-size:26px;margin-top:5px}
 .stat small{font-size:11px;color:var(--muted)}
 
+/* 모드 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.mode{
+  display:flex;align-items:center;gap:11px;text-align:left;
+  background:#fff;border:1px solid var(--line);
+  border-radius:6px;padding:14px;min-height:83px;
+}
+.mode.active{border:2px solid var(--accent);background:#fffaf7;padding:13px}
+.mode-icon{
+  width:37px;height:37px;border:1px solid var(--line);
+  display:grid;place-items:center;border-radius:5px;
+}
+.mode strong{display:block;font-size:14px}
+.mode small{font-size:11px;color:var(--muted)}
+
+/* 탭 */
+.segments{
+  display:flex;gap:5px;overflow:auto;padding:4px;
+  background:#edf0ed;border-radius:5px;margin-bottom:15px;
+}
+.segments button{
+  white-space:nowrap;border:0;background:none;padding:9px 12px;
+  border-radius:4px;color:var(--muted);font-size:12px;font-weight:700;
+}
+.segments button.active{background:#fff;color:var(--ink)}
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:30;
   background:#fff;border-top:1px solid var(--line);
   display:flex;justify-content:center;gap:5px;
-  padding:7px 10px max(7px,env(safe-area-inset-bottom));min-height:68px;
+  padding:7px 10px max(7px,env(safe-area-inset-bottom));min-height:70px;
 }
 .tab{
-  border:0;background:none;color:#748079;min-width:72px;
+  border:0;background:none;color:#748079;min-width:60px;
   display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:3px;border-radius:5px;padding:5px 8px;
+  justify-content:center;gap:3px;border-radius:5px;padding:5px;
 }
 .tab span{font-size:10px;font-weight:700}
 .tab.active{color:var(--accent);background:#fbf3ee}
-.record{
-  border:1px solid var(--line);border-radius:5px;
-  padding:13px;margin-bottom:8px;
-}
+
+/* 데이터 */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}
+.wide{grid-column:1/-1}
+.record{border:1px solid var(--line);border-radius:5px;padding:13px;margin-bottom:8px}
 .record-top{display:flex;justify-content:space-between;gap:10px}
 .record b{font-size:14px}
 .meta{font-size:11px;color:var(--muted);line-height:1.7;margin-top:4px}
@@ -165,59 +202,73 @@ h3{font-size:14px;margin:0 0 12px}
 }
 .info{background:#f1f4f1;border-left:3px solid #82918a;color:#4d5b54}
 .warning{background:#fbf4ef;border-left:3px solid var(--accent);color:#704a36}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}
-.wide{grid-column:1/-1}
 .sensor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sensor{border:1px solid var(--line);border-radius:5px;padding:11px}
 .sensor small{display:block;color:var(--muted);font-size:11px}
-.sensor strong{display:block;font-size:23px;margin:4px 0}
+.sensor strong{display:block;font-size:21px;margin:4px 0}
 .sensor em{font-size:10px;color:var(--muted);font-style:normal}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}
+th{background:#f6f8f5;color:var(--muted);font-size:11px}
+tr:last-child td{border-bottom:0}
+.chart{
+  height:125px;display:flex;align-items:end;gap:7px;
+  border-bottom:1px solid var(--line);padding:10px 5px 0;
+}
+.chart-col{
+  flex:1;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:end;gap:4px;
+}
+.chart-col span{
+  width:min(27px,75%);background:#91a49a;
+  border-radius:3px 3px 0 0;min-height:3px;
+}
+.chart-col small{font-size:9px;color:var(--muted)}
 
 /* 마퀸 조종 */
-.robot-status{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:13px;background:#f6f8f5;
-  border:1px solid var(--line);border-radius:5px;
-}
-.robot-status strong{font-size:15px}
 .drive-layout{
   display:grid;grid-template-columns:1fr 1fr;
-  gap:18px;align-items:center;
+  gap:15px;align-items:center;
 }
 .joystick{
-  display:grid;grid-template-columns:repeat(3, minmax(65px,88px));
-  grid-template-rows:repeat(3,68px);gap:8px;
-  justify-content:center;align-content:center;padding:12px 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(60px,85px));
+  grid-template-rows:repeat(3,65px);
+  gap:7px;justify-content:center;padding:12px 0;
 }
 .drive-btn{
-  border:1px solid #cbd4ce;background:#fff;border-radius:7px;
+  border:1px solid #cbd4ce;background:#fff;border-radius:6px;
   font-size:20px;font-weight:800;color:var(--main);
-  touch-action:none;user-select:none;-webkit-user-select:none;
+  touch-action:none;user-select:none;
 }
 .drive-btn:active,.drive-btn.pressed{
   background:var(--soft);border-color:var(--accent);color:var(--accent);
 }
-.drive-stop{
-  background:var(--main);color:#fff;border-color:var(--main);
-  font-size:13px;
-}
-.drive-stop:active{background:var(--red)}
 .drive-up{grid-column:2;grid-row:1}
 .drive-left{grid-column:1;grid-row:2}
-.drive-stop{grid-column:2;grid-row:2}
+.drive-center{grid-column:2;grid-row:2;background:var(--main);color:#fff}
 .drive-right{grid-column:3;grid-row:2}
 .drive-down{grid-column:2;grid-row:3}
-.speed-row{display:flex;align-items:center;gap:12px}
-.speed-row input{padding:0;min-height:22px}
 .robot-big{
   background:var(--main);color:#fff;border-radius:7px;
   padding:17px;text-align:center;
 }
 .robot-big .robot-symbol{font-size:42px;line-height:1.3}
 .robot-big p{font-size:12px;color:#d5dfda;margin:3px 0 0}
+.speed-row{display:flex;align-items:center;gap:10px}
+.speed-row input{padding:0;min-height:20px}
+
+/* 팝업 / 토스트 */
+dialog{
+  width:min(460px,calc(100% - 28px));max-height:85vh;overflow:auto;
+  padding:0;border:1px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--ink);
+}
+dialog::backdrop{background:rgba(20,30,27,.6)}
+.dialog-content{padding:22px}
 .toast{
-  position:fixed;z-index:10000;left:50%;bottom:88px;
+  position:fixed;z-index:10000;left:50%;bottom:90px;
   transform:translate(-50%,12px);background:var(--main);color:#fff;
   padding:11px 15px;border-radius:5px;font-size:13px;
   opacity:0;pointer-events:none;transition:.2s;
@@ -233,20 +284,26 @@ h3{font-size:14px;margin:0 0 12px}
   .four{grid-template-columns:1fr 1fr}
 }
 @media(max-width:580px){
-  .topbar{padding:7px 10px;min-height:58px}
+  .topbar{min-height:58px;padding:6px 10px}
   .top-brand{font-size:14px}
   .top-right{gap:5px}
   .user-info{display:none}
-  .top-right .btn{padding:8px;font-size:11px}
-  main{padding:20px 12px 100px}
+  .top-right .btn{padding:7px 9px;font-size:11px}
+  main{padding:20px 12px 105px}
   h1{font-size:23px}
   .panel{padding:14px}
   .two{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .wide{grid-column:auto}
-  .tab{min-width:58px}
+  .modes{gap:6px}
+  .mode{padding:10px;gap:7px}
+  .mode.active{padding:9px}
+  .mode strong{font-size:12px}
+  .mode small{font-size:10px}
+  .mode-icon{width:31px;height:31px}
+  .tab{min-width:52px}
+  .tab span{font-size:9px}
   .drive-layout{grid-template-columns:1fr}
-  .joystick{grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,63px)}
 }
 </style>
 </head>
@@ -263,13 +320,12 @@ h3{font-size:14px;margin:0 0 12px}
     <div>
       <h1>현장 작업은 더 간단하게,<br>로봇 제어는 더 빠르게.</h1>
       <p>
-        작업자는 현장 정보를 확인하고,
-        관리자는 공지와 작업 현황을 관리합니다.
-        마퀸 로봇은 웹앱에서 직접 조종할 수 있습니다.
+        작업자는 현장 정보를 확인하고 필요한 지원을 요청합니다.
+        관리자는 전체 작업과 로봇 임무를 한 곳에서 관리합니다.
       </p>
     </div>
     <div class="note" style="color:#c8d2cd">
-      작업 지원 · 현장 공지 · Maqueen 로봇 제어
+      작업 지원 · 화기 작업 안전 지원 · 로봇 관리
     </div>
   </div>
 
@@ -288,8 +344,9 @@ h3{font-size:14px;margin:0 0 12px}
     <form id="loginForm">
       <div class="field">
         <label>로그인 아이디</label>
-        <input name="login_id" required maxlength="11"
-          autocomplete="username" placeholder="예: SR-12AB34CD">
+        <input name="login_id" type="text" required maxlength="11"
+          autocomplete="username" autocapitalize="characters"
+          spellcheck="false" placeholder="예: SR-AB12CD34">
       </div>
       <div class="field">
         <label>비밀번호</label>
@@ -302,7 +359,7 @@ h3{font-size:14px;margin:0 0 12px}
     <form id="signupForm" class="hidden">
       <div class="field">
         <label>실명</label>
-        <input name="full_name" required maxlength="40"
+        <input name="full_name" type="text" required maxlength="40"
           autocomplete="name" placeholder="이름을 입력하세요">
       </div>
 
@@ -320,7 +377,7 @@ h3{font-size:14px;margin:0 0 12px}
 
       <div class="field">
         <label>소속</label>
-        <input name="team" required maxlength="60"
+        <input name="team" type="text" required maxlength="60"
           placeholder="예: 안전관리팀">
       </div>
 
@@ -331,16 +388,17 @@ h3{font-size:14px;margin:0 0 12px}
       </div>
 
       <p class="note">
-        첫 번째로 가입하는 계정은 관리자 계정으로 설정됩니다.
-        이후 가입 계정은 작업자로 등록됩니다.
+        초대 코드는 필요하지 않습니다.
+        첫 번째 가입 계정은 관리자, 이후 가입 계정은 작업자로 등록됩니다.
+        가입이 완료되면 로그인 아이디가 자동 발급됩니다.
       </p>
-
       <button class="btn primary full" type="submit">회원가입</button>
     </form>
 
     <div class="divider"></div>
+    <button id="demoBtn" class="btn full" type="button">시연 모드</button>
     <p class="note">
-      이 버전은 별도 서버 없이 현재 브라우저에 데이터를 저장합니다.
+      이 버전은 Supabase 없이 현재 브라우저에 데이터를 저장합니다.
       다른 기기와 계정·공지·작업 기록이 공유되지는 않습니다.
     </p>
   </div>
@@ -354,22 +412,18 @@ h3{font-size:14px;margin:0 0 12px}
       SAFE-ROVER
       <small>CONSTRUCTION SITE SYSTEM</small>
     </div>
-
     <div class="top-right">
-      <div id="bleStatus" class="connection">
-        <i class="dot"></i>
-        <span id="bleLabel">마퀸 미연결</span>
-      </div>
+      <button id="bleButton" class="connection" type="button">
+        <i class="dot"></i><span id="bleLabel">로봇 미연결</span>
+      </button>
       <div class="user-info">
         <b id="userName">사용자</b>
         <small id="userRole">작업자</small>
       </div>
-      <button id="logoutButton" class="btn danger" type="button">
-        로그아웃
-      </button>
+      <button id="accountButton" class="btn" type="button">내 계정</button>
+      <button id="logoutButton" class="btn danger" type="button">로그아웃</button>
     </div>
   </header>
-
   <main id="mainContent"></main>
   <nav id="bottomNav" class="bottom-nav"></nav>
 </div>
@@ -379,175 +433,199 @@ h3{font-size:14px;margin:0 0 12px}
 
 <script>
 /* =================================================
-   SAFE-ROVER LOCAL VERSION
-   Supabase / 이메일 인증 / 외부 서버 사용 안 함
+   SAFE-ROVER
+   LOCAL STORAGE VERSION
+   Supabase / 이메일 인증 / 초대 코드 사용 안 함
 ================================================= */
 
-const STORE_KEY = "SAFE_ROVER_LOCAL_V3";
+const STORAGE_KEY = "SAFE_ROVER_LOCAL_V4";
 const SESSION_KEY = "SAFE_ROVER_LOCAL_SESSION";
 
 const UART = {
-  service: "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
-  rx: "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
-  tx: "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+  service:"6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+  rx:"6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+  tx:"6e400003-b5a3-f393-e0a9-e50e24dcca9e"
 };
 
-const $ = selector => document.querySelector(selector);
+const TABLES = [
+  "work_tasks","supply_requests","hotwork_jobs",
+  "environment_readings","missions","facility_checks",
+  "robot_state","activity_logs","announcements"
+];
 
-function defaultState(){
+function emptyDB(){
   return {
-    users: [],
-    notices: [],
-    tasks: []
+    profiles:[],
+    work_tasks:[],
+    supply_requests:[],
+    hotwork_jobs:[],
+    environment_readings:[],
+    missions:[],
+    facility_checks:[],
+    robot_state:null,
+    activity_logs:[],
+    announcements:[]
   };
 }
 
-function loadState(){
+function loadDB(){
   try{
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-    if(!saved) return defaultState();
-
-    return {
-      users: Array.isArray(saved.users) ? saved.users : [],
-      notices: Array.isArray(saved.notices) ? saved.notices : [],
-      tasks: Array.isArray(saved.tasks) ? saved.tasks : []
-    };
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if(!saved)return emptyDB();
+    const result={...emptyDB(),...saved};
+    for(const table of TABLES){
+      if(table!=="robot_state"&&!Array.isArray(result[table]))result[table]=[];
+    }
+    if(!Array.isArray(result.profiles))result.profiles=[];
+    return result;
   }catch(error){
     console.error(error);
-    return defaultState();
+    return emptyDB();
   }
 }
 
-let state = loadState();
-let currentUserId = localStorage.getItem(SESSION_KEY) || null;
-let currentPage = "home";
+let db=loadDB();
+let currentUser=null;
+let currentProfile=null;
+let currentPage="home";
+let demoMode=false;
 
-let bluetoothDevice = null;
-let bluetoothRX = null;
-let bluetoothTX = null;
-let bluetoothBuffer = "";
-let txQueue = Promise.resolve();
+let bluetoothDevice=null;
+let bluetoothRX=null;
+let bluetoothTX=null;
+let bluetoothBuffer="";
+let txQueue=Promise.resolve();
 
-let telemetry = {
-  temperature: null,
-  distance: null,
-  obstacle: null,
-  receivedAt: null
+let driveTimer=null;
+let activeDrive=null;
+let currentSpeed=80;
+let lastTelemetrySave=0;
+
+let telemetry={
+  zone:"-",
+  temperature:null,
+  gas:null,
+  distance:null,
+  obstacle:null,
+  huskyZone:"-",
+  receivedAt:null
 };
 
-let driveTimer = null;
-let activeDrive = null;
-let currentSpeed = 80;
-
-
-function saveState(){
-  localStorage.setItem(STORE_KEY, JSON.stringify(state));
-}
+const $=selector=>document.querySelector(selector);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
 
 function uid(){
   return crypto.randomUUID
-    ? crypto.randomUUID()
-    : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    ?crypto.randomUUID()
+    :String(Date.now())+Math.random().toString(36).slice(2);
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
-
-function timeText(value){
-  if(!value) return "-";
-  return new Date(value).toLocaleString("ko-KR");
+function saveDB(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
 }
 
 function notify(message){
-  const toast = $("#toast");
-  toast.textContent = message;
+  const toast=$("#toast");
+  toast.textContent=message;
   toast.classList.add("show");
   clearTimeout(notify.timer);
-  notify.timer = setTimeout(
-    () => toast.classList.remove("show"),
-    2600
-  );
+  notify.timer=setTimeout(()=>toast.classList.remove("show"),2800);
 }
 
-function currentUser(){
-  return state.users.find(user => user.id === currentUserId) || null;
+function timestamp(value){
+  return value?new Date(value).toLocaleString("ko-KR"):"-";
 }
 
-function isAdmin(){
-  return currentUser()?.systemRole === "admin";
+function badge(value,type=""){
+  return `<span class="badge ${type}">${escapeHTML(value)}</span>`;
 }
 
-function makeLoginId(){
-  const bytes = new Uint8Array(4);
-  crypto.getRandomValues(bytes);
-
-  return "SR-" + Array.from(bytes)
-    .map(value => value.toString(16).padStart(2,"0"))
-    .join("")
-    .toUpperCase();
+function statusBadge(value){
+  if(["완료","점검 완료","배송 완료","작업 완료"].includes(value))
+    return badge(value,"good");
+  if(["대기","요청 접수","작업 전 점검","예정"].includes(value))
+    return badge(value,"warn");
+  if(["미확인","방문 불가","보류","반려"].includes(value))
+    return badge(value,"bad");
+  return badge(value,"blue");
 }
+
+function priorityBadge(value){
+  return Number(value)===1?badge("긴급","bad"):
+    Number(value)===2?badge("보통","warn"):badge("낮음");
+}
+
+const zones=["A 구역","B 구역","C 구역"];
+const phases=[
+  "작업 전 점검","작업 중 순찰","작업 종료 등록",
+  "종료 후 순찰","점검 완료"
+];
+
+
+/* =================================================
+   비밀번호 저장
+   Web Crypto PBKDF2
+================================================= */
 
 function bytesToHex(bytes){
   return Array.from(bytes)
-    .map(value => value.toString(16).padStart(2,"0"))
-    .join("");
+    .map(byte=>byte.toString(16).padStart(2,"0")).join("");
 }
 
 function hexToBytes(hex){
-  const result = new Uint8Array(hex.length / 2);
+  const result=new Uint8Array(hex.length/2);
   for(let i=0;i<result.length;i++){
-    result[i] = parseInt(hex.substr(i * 2, 2), 16);
+    result[i]=parseInt(hex.slice(i*2,i*2+2),16);
   }
   return result;
 }
 
-
-/* =================================================
-   비밀번호 해시
-   브라우저에서 평문 비밀번호를 저장하지 않음
-================================================= */
-
-async function hashPassword(password, saltHex){
+async function makePasswordHash(password,saltHex=null){
   if(!crypto.subtle){
     throw new Error(
-      "보안 연결이 필요합니다. localhost 주소로 웹앱을 실행하세요."
+      "보안 암호화 기능을 사용할 수 없습니다. localhost 주소로 실행하세요."
     );
   }
 
-  const salt = saltHex
-    ? hexToBytes(saltHex)
-    : crypto.getRandomValues(new Uint8Array(16));
+  const salt=saltHex
+    ?hexToBytes(saltHex)
+    :crypto.getRandomValues(new Uint8Array(16));
 
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
+  const key=await crypto.subtle.importKey(
+    "raw",new TextEncoder().encode(password),
+    "PBKDF2",false,["deriveBits"]
   );
 
-  const bits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt,
-      iterations: 120000,
-      hash: "SHA-256"
-    },
-    key,
-    256
-  );
+  const bits=await crypto.subtle.deriveBits({
+    name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"
+  },key,256);
 
   return {
-    salt: bytesToHex(salt),
-    hash: bytesToHex(new Uint8Array(bits))
+    salt:bytesToHex(salt),
+    hash:bytesToHex(new Uint8Array(bits))
   };
+}
+
+function generateLoginId(){
+  const chars="0123456789ABCDEF";
+  let suffix="";
+  const bytes=crypto.getRandomValues(new Uint8Array(8));
+  for(const byte of bytes)suffix+=chars[byte%chars.length];
+  const id="SR-"+suffix;
+  return db.profiles.some(profile=>profile.login_id===id)
+    ?generateLoginId():id;
+}
+
+function getCurrentProfile(){
+  return currentUser
+    ?db.profiles.find(profile=>profile.id===currentUser.id)||null
+    :null;
+}
+
+function isAdmin(){
+  return !!currentProfile&&currentProfile.role==="admin";
 }
 
 
@@ -556,277 +634,424 @@ async function hashPassword(password, saltHex){
 ================================================= */
 
 function authTab(tab){
-  $("#loginForm").classList.toggle("hidden", tab !== "login");
-  $("#signupForm").classList.toggle("hidden", tab !== "signup");
-  $("#loginTab").classList.toggle("active", tab === "login");
-  $("#signupTab").classList.toggle("active", tab === "signup");
+  $("#loginForm").classList.toggle("hidden",tab!=="login");
+  $("#signupForm").classList.toggle("hidden",tab!=="signup");
+  $("#loginTab").classList.toggle("active",tab==="login");
+  $("#signupTab").classList.toggle("active",tab==="signup");
 
-  $("#authTitle").textContent =
-    tab === "login" ? "로그인" : "회원가입";
-
-  $("#authDesc").textContent =
-    tab === "login"
-      ? "발급받은 로그인 아이디와 비밀번호로 접속하세요."
-      : "실명, 담당 역할, 소속, 비밀번호를 입력하세요.";
+  $("#authTitle").textContent=tab==="login"?"로그인":"회원가입";
+  $("#authDesc").textContent=tab==="login"
+    ?"발급받은 로그인 아이디와 비밀번호로 접속하세요."
+    :"실명, 담당 역할, 소속, 비밀번호를 입력하세요.";
 }
 
-$("#loginTab").onclick = () => authTab("login");
-$("#signupTab").onclick = () => authTab("signup");
+$("#loginTab").onclick=()=>authTab("login");
+$("#signupTab").onclick=()=>authTab("signup");
 
 
-/* 회원가입 */
-$("#signupForm").addEventListener("submit", async event => {
+/* 회원가입: 초대 코드 없음 */
+$("#signupForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const form = event.currentTarget;
-  const button = form.querySelector('button[type="submit"]');
+  const form=event.currentTarget;
+  const button=form.querySelector('button[type="submit"]');
+  if(button.disabled)return;
 
-  if(button.disabled) return;
+  const f=Object.fromEntries(new FormData(form));
+  const fullName=String(f.full_name||"").trim();
+  const jobTitle=String(f.job_title||"").trim();
+  const team=String(f.team||"").trim();
+  const password=String(f.password||"");
 
-  const f = Object.fromEntries(new FormData(form));
-
-  const fullName = String(f.full_name || "").trim();
-  const jobTitle = String(f.job_title || "").trim();
-  const team = String(f.team || "").trim();
-  const password = String(f.password || "");
-
-  if(!fullName || !jobTitle || !team){
+  if(!fullName||!jobTitle||!team){
     notify("실명, 담당 역할, 소속을 모두 입력하세요.");
     return;
   }
-
-  if(password.length < 8){
+  if(password.length<8){
     notify("비밀번호는 8자 이상 입력하세요.");
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "가입 처리 중...";
+  button.disabled=true;
+  button.textContent="가입 처리 중...";
 
   try{
-    const loginId = makeLoginId();
+    const loginId=generateLoginId();
+    const passwordData=await makePasswordHash(password);
 
-    const passwordData = await hashPassword(password);
+    // 첫 번째 계정만 관리자, 이후에는 작업자
+    const systemRole=db.profiles.length===0?"admin":"worker";
 
-    const firstUser = state.users.length === 0;
-
-    const newUser = {
-      id: uid(),
-      loginId,
-      fullName,
-      jobTitle,
+    const profile={
+      id:uid(),
+      login_id:loginId,
+      full_name:fullName,
+      job_title:jobTitle,
       team,
-      systemRole: firstUser ? "admin" : "worker",
-      passwordSalt: passwordData.salt,
-      passwordHash: passwordData.hash,
-      createdAt: new Date().toISOString()
+      role:systemRole,
+      requested_role:"worker",
+      is_active:true,
+      password_salt:passwordData.salt,
+      password_hash:passwordData.hash,
+      created_at:new Date().toISOString()
     };
 
-    state.users.push(newUser);
-    saveState();
+    db.profiles.push(profile);
+    saveDB();
 
     alert(
-      "회원가입이 완료되었습니다.\n\n" +
-      "발급된 로그인 아이디:\n" +
-      loginId +
-      "\n\n" +
-      (firstUser
-        ? "첫 가입 계정이므로 관리자 권한이 부여되었습니다."
-        : "작업자 계정으로 등록되었습니다.") +
-      "\n\n로그인 아이디를 꼭 저장하세요."
+      "SAFE-ROVER 회원가입 완료\n\n"+
+      "로그인 아이디: "+loginId+"\n\n"+
+      (systemRole==="admin"
+        ?"첫 번째 가입 계정으로 관리자 권한이 부여되었습니다."
+        :"작업자 계정으로 가입되었습니다.")+
+      "\n\n아이디를 반드시 저장하세요."
     );
 
     form.reset();
     authTab("login");
-    $("#loginForm").elements.login_id.value = loginId;
+    $("#loginForm").elements.login_id.value=loginId;
 
   }catch(error){
     console.error(error);
-    notify("회원가입 실패: " + error.message);
+    notify("회원가입 실패: "+error.message);
   }finally{
-    button.disabled = false;
-    button.textContent = "회원가입";
+    button.disabled=false;
+    button.textContent="회원가입";
   }
 });
 
 
 /* 로그인 */
-$("#loginForm").addEventListener("submit", async event => {
+$("#loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const form = event.currentTarget;
-  const button = form.querySelector('button[type="submit"]');
+  const form=event.currentTarget;
+  const button=form.querySelector('button[type="submit"]');
+  if(button.disabled)return;
 
-  if(button.disabled) return;
+  const f=Object.fromEntries(new FormData(form));
+  const loginId=String(f.login_id||"").trim().toUpperCase();
+  const password=String(f.password||"");
 
-  const f = Object.fromEntries(new FormData(form));
-  const loginId = String(f.login_id || "").trim().toUpperCase();
-  const password = String(f.password || "");
+  const profile=db.profiles.find(item=>item.login_id===loginId);
 
-  const user = state.users.find(
-    item => item.loginId === loginId
-  );
-
-  if(!user){
+  if(!profile){
     notify("로그인 아이디 또는 비밀번호가 올바르지 않습니다.");
     return;
   }
+  if(!profile.is_active){
+    notify("비활성 계정입니다. 관리자에게 문의하세요.");
+    return;
+  }
 
-  button.disabled = true;
-  button.textContent = "로그인 중...";
+  button.disabled=true;
+  button.textContent="로그인 중...";
 
   try{
-    const result = await hashPassword(
-      password,
-      user.passwordSalt
+    const result=await makePasswordHash(
+      password,profile.password_salt
     );
 
-    if(result.hash !== user.passwordHash){
+    if(result.hash!==profile.password_hash){
       throw new Error("로그인 아이디 또는 비밀번호가 올바르지 않습니다.");
     }
 
-    currentUserId = user.id;
-    localStorage.setItem(SESSION_KEY, currentUserId);
-
-    currentPage = "home";
-    form.reset();
-
-    showApp();
+    await enterApp(profile);
 
   }catch(error){
     notify(error.message);
   }finally{
-    button.disabled = false;
-    button.textContent = "로그인";
+    button.disabled=false;
+    button.textContent="로그인";
   }
 });
 
 
+/* 시연 모드 */
+$("#demoBtn").onclick=()=>{
+  const name=prompt("시연할 이름을 입력하세요.","시연 사용자");
+  if(name===null)return;
+
+  const admin=confirm(
+    "관리자 화면으로 시연할까요?\n취소를 누르면 작업자 화면으로 시작합니다."
+  );
+
+  demoMode=true;
+  currentUser={id:"demo-"+(admin?"admin":"worker")};
+  currentProfile={
+    id:currentUser.id,
+    full_name:name,
+    login_id:"DEMO",
+    team:"시연용",
+    job_title:admin?"현장 관리자":"작업자",
+    role:admin?"admin":"worker",
+    is_active:true
+  };
+
+  showApp();
+};
+
+
+/* 앱 진입 */
+async function enterApp(profile){
+  demoMode=false;
+  currentUser={id:profile.id};
+  currentProfile=profile;
+
+  localStorage.setItem(SESSION_KEY,profile.id);
+
+  if(!profile.is_active){
+    notify("비활성 계정입니다.");
+    await logoutUser(false);
+    return;
+  }
+
+  await reloadData();
+  showApp();
+}
+
+function showApp(){
+  $("#authView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+
+  $("#userName").textContent=currentProfile.full_name||"사용자";
+  $("#userRole").textContent=
+    currentProfile.role==="admin"
+      ?"관리자"
+      :(currentProfile.job_title||"작업자");
+
+  updateBluetoothLabel();
+  render();
+}
+
+
 /* 로그아웃 */
-async function logout(){
-  if(!confirm("로그아웃할까요?")) return;
+async function logoutUser(confirmFirst=true){
+  if(confirmFirst&&!confirm("SAFE-ROVER에서 로그아웃할까요?"))return;
 
   stopDrive();
-
   if(bluetoothDevice?.gatt?.connected){
     bluetoothDevice.gatt.disconnect();
   }
 
-  bluetoothDevice = null;
-  bluetoothRX = null;
-  bluetoothTX = null;
+  bluetoothDevice=null;
+  bluetoothRX=null;
+  bluetoothTX=null;
+  bluetoothBuffer="";
 
-  currentUserId = null;
+  currentUser=null;
+  currentProfile=null;
+  demoMode=false;
+  currentPage="home";
+
   localStorage.removeItem(SESSION_KEY);
 
   $("#appView").classList.add("hidden");
   $("#authView").classList.remove("hidden");
-
+  $("#loginForm").reset();
+  $("#signupForm").reset();
   authTab("login");
+
+  updateBluetoothLabel();
   notify("로그아웃했습니다.");
 }
 
-$("#logoutButton").onclick = logout;
+$("#logoutButton").onclick=()=>logoutUser();
 
 
 /* =================================================
-   앱 공통 화면
+   로컬 데이터베이스
+   Supabase 대신 localStorage 사용
 ================================================= */
 
-function pageHeader(kicker, title, description){
-  return `
-    <div class="page-head">
-      <div class="eyebrow">${kicker}</div>
-      <h1>${title}</h1>
-      <div class="sub">${description}</div>
-    </div>
-  `;
+async function loadTable(table,order="created_at"){
+  const rows=Array.isArray(db[table])?db[table]:[];
+  return [...rows].sort((a,b)=>
+    new Date(b[order]||0)-new Date(a[order]||0)
+  );
 }
 
-function panel(title, content){
-  return `
-    <section class="panel">
-      <div class="panel-head"><h2>${title}</h2></div>
-      ${content}
-    </section>
-  `;
+async function reloadData(){
+  saveDB();
 }
 
-function badge(text, type = ""){
-  return `<span class="badge ${type}">${escapeHTML(text)}</span>`;
+async function insertRow(table,values){
+  if(!Array.isArray(db[table]))db[table]=[];
+
+  const payload={
+    ...values,
+    id:values.id||uid(),
+    created_by:values.created_by||currentUser?.id||"demo",
+    created_at:values.created_at||new Date().toISOString()
+  };
+
+  db[table].unshift(payload);
+  saveDB();
+  return payload;
 }
 
-function showApp(){
-  const user = currentUser();
+async function updateRow(table,id,values){
+  const item=(db[table]||[]).find(row=>row.id===id);
+  if(!item)throw new Error("수정할 기록을 찾을 수 없습니다.");
 
-  if(!user){
-    currentUserId = null;
-    localStorage.removeItem(SESSION_KEY);
-    $("#appView").classList.add("hidden");
-    $("#authView").classList.remove("hidden");
-    return;
+  Object.assign(item,values);
+  saveDB();
+  return item;
+}
+
+async function deleteRow(table,id){
+  db[table]=(db[table]||[]).filter(item=>item.id!==id);
+  saveDB();
+}
+
+async function logActivity(category,detail){
+  const item={
+    id:uid(),
+    actor_id:currentUser?.id||"demo",
+    category,
+    detail,
+    created_at:new Date().toISOString()
+  };
+
+  db.activity_logs.unshift(item);
+  saveDB();
+}
+
+function visibleRows(table){
+  const items=db[table]||[];
+  if(isAdmin())return items;
+
+  // 작업자는 전체 작업 현황과 환경 기록을 확인할 수 있음
+  if(["work_tasks","environment_readings","facility_checks"].includes(table)){
+    return items;
   }
 
-  $("#authView").classList.add("hidden");
-  $("#appView").classList.remove("hidden");
-
-  $("#userName").textContent = user.fullName;
-  $("#userRole").textContent =
-    user.systemRole === "admin"
-      ? "관리자"
-      : user.jobTitle;
-
-  render();
+  return items.filter(item=>
+    item.created_by===currentUser?.id||
+    item.assigned_to===currentUser?.id
+  );
 }
 
+
+/* =================================================
+   공통 UI 함수
+================================================= */
+
+function zoneSelect(name="zone"){
+  return `<select name="${name}">
+    ${zones.map(zone=>`<option>${zone}</option>`).join("")}
+  </select>`;
+}
+
+function panel(title,content){
+  return `<section class="panel">
+    <div class="panel-head"><h2>${title}</h2></div>
+    ${content}
+  </section>`;
+}
+
+function pageHeader(kicker,title,description){
+  return `<div class="page-head">
+    <div class="eyebrow">${kicker}</div>
+    <h1>${title}</h1>
+    <div class="sub">${description}</div>
+  </div>`;
+}
+
+function table(headers,rows){
+  if(!rows.length)return `<div class="empty">등록된 내용이 없습니다.</div>`;
+  return `<div class="table-wrap"><table>
+    <thead><tr>${headers.map(header=>`<th>${header}</th>`).join("")}</tr></thead>
+    <tbody>${rows.join("")}</tbody>
+  </table></div>`;
+}
+
+function row(cells){
+  return `<tr>${cells.map(cell=>`<td>${cell}</td>`).join("")}</tr>`;
+}
+
+function icon(name){
+  const paths={
+    home:'<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>',
+    work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',
+    flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-5-8 0 3-1 4-3 5C11 8 9 5 7 3c1 5-2 7-2 12 0 4 3 7 7 7Z"/>',
+    mission:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
+    robot:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 3v4M8 12h.1M16 12h.1M9 16h6"/>',
+    admin:'<path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 11a3 3 0 1 0 0-6M21 20v-1a4 4 0 0 0-3-4"/>',
+    notice:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
+    account:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+  };
+  return `<svg viewBox="0 0 24 24">${paths[name]||paths.work}</svg>`;
+}
+
+
+/* =================================================
+   네비게이션
+================================================= */
+
 function navItems(){
-  return [
-    ["home","홈"],
-    ["robot","마퀸 조종"],
-    ["tasks","작업 현황"],
-    ["notices","공지사항"],
-    ["account","내 계정"]
+  const items=[
+    ["home","홈","home"],
+    ["general","일반 작업","work"],
+    ["hotwork","화기 작업","flame"],
+    ["missions","임무","mission"],
+    ["robot","로봇","robot"],
+    ["notices","공지","notice"],
+    ["account","내 계정","account"]
   ];
+
+  if(isAdmin())items.push(["admin","관리","admin"]);
+  else items.push(["history","기록","mission"]);
+
+  return items;
 }
 
 function renderNavigation(){
-  $("#bottomNav").innerHTML = navItems().map(item => `
-    <button class="tab ${currentPage === item[0] ? "active" : ""}"
-      data-page="${item[0]}">
-      <span>${item[1]}</span>
+  $("#bottomNav").innerHTML=navItems().map(item=>`
+    <button class="tab ${currentPage===item[0]?"active":""}"
+      onclick="goPage('${item[0]}')">
+      ${icon(item[2])}<span>${item[1]}</span>
     </button>
   `).join("");
 }
 
 function goPage(page){
-  currentPage = page;
+  currentPage=page;
   render();
 }
 
 function render(){
-  if(!currentUser()) return;
-
+  if(!currentProfile)return;
   renderNavigation();
 
-  const pages = {
-    home: renderHome,
-    robot: renderRobot,
-    tasks: renderTasks,
-    notices: renderNotices,
-    account: renderAccount
+  const routes={
+    home:renderHome,
+    general:renderGeneral,
+    hotwork:renderHotwork,
+    missions:renderMissions,
+    robot:renderRobot,
+    admin:renderAdmin,
+    history:renderHistory,
+    notices:renderNotices,
+    account:renderAccount
   };
 
-  (pages[currentPage] || renderHome)();
+  if(routes[currentPage])routes[currentPage]();
 }
 
-
-/* 하단 메뉴 */
-document.addEventListener("click", event => {
-  const pageButton = event.target.closest("[data-page]");
-  if(pageButton){
-    goPage(pageButton.dataset.page);
-  }
-});
+function modeSwitch(active){
+  return `<div class="modes">
+    <button class="mode ${active==="general"?"active":""}" onclick="goPage('general')">
+      <span class="mode-icon">${icon("work")}</span>
+      <span><strong>일반 작업 지원</strong><small>작업 현황 · 물품 요청 · 환경 정보</small></span>
+    </button>
+    <button class="mode ${active==="hotwork"?"active":""}" onclick="goPage('hotwork')">
+      <span class="mode-icon">${icon("flame")}</span>
+      <span><strong>화기 작업 안전 지원</strong><small>작업 전 · 중 · 종료 후 순찰</small></span>
+    </button>
+  </div>`;
+}
 
 
 /* =================================================
@@ -834,203 +1059,1424 @@ document.addEventListener("click", event => {
 ================================================= */
 
 function renderHome(){
-  const user = currentUser();
-  const recentNotices = [...state.notices]
-    .sort((a,b) => {
-      if(a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-      return new Date(b.createdAt) - new Date(a.createdAt);
-    })
-    .slice(0,3);
+  const admin=isAdmin();
+  const tasks=visibleRows("work_tasks");
+  const supplies=visibleRows("supply_requests");
+  const missions=visibleRows("missions");
+  const notices=[...(db.announcements||[])].sort((a,b)=>{
+    if(a.is_pinned!==b.is_pinned)return a.is_pinned?-1:1;
+    return new Date(b.created_at)-new Date(a.created_at);
+  }).slice(0,3);
 
-  $("#mainContent").innerHTML = `
+  $("#mainContent").innerHTML=`
     ${pageHeader(
-      "SAFE-ROVER WORKSPACE",
-      `안녕하세요, ${escapeHTML(user.fullName)}님`,
-      "마퀸 로봇의 연결 상태와 현장 공지, 작업 현황을 확인하세요."
+      admin?"SITE OVERVIEW":"MY WORKSPACE",
+      admin?"현장 통합 상황판":`안녕하세요, ${escapeHTML(currentProfile.full_name)}님`,
+      "작업 모드를 선택하고 현장 진행 상황을 확인하세요."
     )}
 
     <div class="grid four stats">
       <div class="panel stat">
-        <label>마퀸 연결</label>
-        <strong style="font-size:19px">
-          ${bluetoothDevice ? "연결됨" : "미연결"}
-        </strong>
-        <small>micro:bit Bluetooth</small>
-      </div>
-      <div class="panel stat">
         <label>등록 작업</label>
-        <strong>${state.tasks.length}</strong>
-        <small>전체 작업</small>
+        <strong>${db.work_tasks.length}</strong>
+        <small>일반 작업</small>
       </div>
       <div class="panel stat">
-        <label>공지사항</label>
-        <strong>${state.notices.length}</strong>
-        <small>전체 공지</small>
+        <label>물품 요청</label>
+        <strong>${admin?db.supply_requests.length:supplies.length}</strong>
+        <small>요청 이력</small>
       </div>
       <div class="panel stat">
-        <label>등록 사용자</label>
-        <strong>${state.users.length}</strong>
-        <small>현재 브라우저</small>
+        <label>대기 임무</label>
+        <strong>${missions.filter(x=>x.status==="대기").length}</strong>
+        <small>처리 필요</small>
+      </div>
+      <div class="panel stat">
+        <label>로봇 연결</label>
+        <strong style="font-size:19px">${bluetoothDevice?"연결됨":"미연결"}</strong>
+        <small>${escapeHTML(telemetry.zone)}</small>
       </div>
     </div>
 
-    <div class="grid two">
-      ${panel("마퀸 로봇", `
-        <div class="robot-big">
-          <div class="robot-symbol">🤖</div>
-          <b>Maqueen Plus V2</b>
-          <p>${bluetoothDevice ? "micro:bit 연결됨" : "연결 대기 중"}</p>
-        </div>
-        <div class="actions">
-          <button class="btn primary" data-page="robot">
-            마퀸 조종 화면 열기
-          </button>
-        </div>
-      `)}
+    ${panel("작업 모드 선택",modeSwitch(""))}
 
-      ${panel("최근 환경 측정", `
-        <div class="sensor-grid">
-          <div class="sensor">
-            <small>온도</small>
-            <strong>${telemetry.temperature ?? "--"}</strong>
-            <em>℃</em>
+    <div class="grid two" style="margin-top:13px">
+      ${panel(admin?"전체 작업 현황":"현장 작업 현황",
+        tasks.slice(0,4).map(x=>`
+          <div class="record">
+            <b>${escapeHTML(x.process)}</b>
+            <div class="meta">
+              ${escapeHTML(x.worker_name||"-")} · ${escapeHTML(x.zone)}
+              · ${escapeHTML(x.location||"-")}
+            </div>
+            ${statusBadge(x.status)}
           </div>
-          <div class="sensor">
-            <small>초음파 거리</small>
-            <strong>${telemetry.distance ?? "--"}</strong>
-            <em>cm</em>
-          </div>
-          <div class="sensor">
-            <small>장애물</small>
-            <strong style="font-size:16px">
-              ${telemetry.obstacle === null
-                ? "--"
-                : telemetry.obstacle ? "감지" : "미감지"}
-            </strong>
-            <em>초음파 기준</em>
-          </div>
-        </div>
-        <p class="meta">
-          마지막 수신: ${timeText(telemetry.receivedAt)}
-        </p>
-        <p class="note">
-          센서값은 참고용 측정값이며 현장의 안전 여부를 판정하지 않습니다.
-        </p>
-      `)}
+        `).join("")||`<div class="empty">등록된 작업이 없습니다.</div>`
+      )}
+
+      ${panel("현재 환경 정보",sensorPanel())}
     </div>
 
     <div style="margin-top:13px">
-      ${panel("최근 공지사항", renderNoticeList(recentNotices, false))}
+      ${panel("우선 확인 임무",missionList(
+        missions.filter(x=>x.status!=="완료")
+          .sort((a,b)=>a.priority-b.priority).slice(0,4),admin
+      ))}
+    </div>
+
+    <div style="margin-top:13px">
+      ${panel("최근 공지사항",announcementList(notices,false))}
       <div class="actions">
-        <button class="btn" data-page="notices">전체 공지 확인</button>
+        <button class="btn" onclick="goPage('notices')">전체 공지 확인</button>
       </div>
     </div>
+
+    ${admin?`
+      <div style="margin-top:13px">
+        ${panel("관리 바로가기",`
+          <div class="actions">
+            <button class="btn" onclick="goPage('admin')">작업자·시설 관리</button>
+            <button class="btn" onclick="goPage('missions')">임무 관리</button>
+            <button class="btn" onclick="goPage('robot')">로봇 관리</button>
+            <button class="btn" onclick="goPage('history')">전체 기록</button>
+          </div>
+        `)}
+      </div>
+    `:""}
   `;
+}
+
+function sensorPanel(){
+  return `<div class="sensor-grid">
+    <div class="sensor">
+      <small>온도</small><strong>${telemetry.temperature??"--"}</strong><em>℃</em>
+    </div>
+    <div class="sensor">
+      <small>가스 센서</small><strong>${telemetry.gas??"--"}</strong><em>원시값</em>
+    </div>
+    <div class="sensor">
+      <small>초음파 거리</small><strong>${telemetry.distance??"--"}</strong><em>cm</em>
+    </div>
+  </div>
+  <p class="meta">
+    측정 구역: ${escapeHTML(telemetry.zone)}
+    · 수신: ${timestamp(telemetry.receivedAt)}
+  </p>
+  <div class="note">
+    가스 측정값은 센서 원시값입니다. 센서 보정 없이 안전 여부를 판정하지 않습니다.
+  </div>`;
 }
 
 
 /* =================================================
-   마퀸 블루투스 연결
+   일반 작업
+   작업자: 현황 확인 + 물품 요청
+   관리자: 작업 등록과 관리
 ================================================= */
 
-function updateBluetoothStatus(){
-  const connected = !!bluetoothDevice;
+function renderGeneral(){
+  const admin=isAdmin();
+  const tasks=admin?db.work_tasks:visibleRows("work_tasks");
+  const requests=admin?db.supply_requests:visibleRows("supply_requests");
+  const active=tasks.find(x=>["진행 중","휴식 중"].includes(x.status));
 
-  $("#bleStatus")?.classList.toggle("connected", connected);
-  if($("#bleLabel")){
-    $("#bleLabel").textContent =
-      connected ? "마퀸 연결됨" : "마퀸 미연결";
-  }
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "MODE 01 · GENERAL SUPPORT",
+      "일반 작업 지원 모드",
+      "작업 현황을 확인하고 필요한 물품이나 현장 지원을 요청합니다."
+    )}
+    ${modeSwitch("general")}
+
+    <div class="segments" id="generalTabs">
+      <button class="active" data-tab="work">작업 현황</button>
+      <button data-tab="supply">물품 요청</button>
+      <button data-tab="environment">환경 정보</button>
+      <button data-tab="area">구역 변경</button>
+    </div>
+
+    <div id="general-work">
+      <div class="grid two">
+        ${panel(admin?"작업 등록":"현장 작업 안내",admin?`
+          <form id="taskForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>작업자 이름</label>
+                <input name="worker_name" required>
+              </div>
+              <div class="field">
+                <label>담당 공정</label>
+                <input name="process" required placeholder="예: 배관 설치">
+              </div>
+              <div class="field">
+                <label>작업 구역</label>${zoneSelect()}
+              </div>
+              <div class="field">
+                <label>세부 작업 위치</label>
+                <input name="location" placeholder="예: A구역 1층 동측">
+              </div>
+              <div class="field">
+                <label>작업 상태</label>
+                <select name="status">
+                  <option>진행 중</option><option>휴식 중</option>
+                  <option>작업 완료</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label>작업 메모</label><textarea name="memo"></textarea>
+              </div>
+            </div>
+            <button class="btn primary">작업 등록</button>
+          </form>
+        `:`
+          <div class="info">
+            작업자는 작업을 직접 등록하지 않고 전체 현장 작업 현황을 확인합니다.
+            작업 등록과 상태 변경은 관리자 화면에서 관리합니다.
+          </div>
+          <p class="sub" style="margin-top:12px">
+            진행 중인 작업: ${active?escapeHTML(active.process):"현재 없음"}
+          </p>
+        `)}
+
+        ${panel("현재 작업 상태",active?`
+          <b>${escapeHTML(active.process)}</b>
+          <p class="meta">
+            ${escapeHTML(active.zone)} · ${escapeHTML(active.location||"-")}
+          </p>
+          ${statusBadge(active.status)}
+          ${admin?`
+            <div class="actions">
+              <button class="btn" onclick="changeTaskStatus('${active.id}','휴식 중')">휴식</button>
+              <button class="btn" onclick="changeTaskStatus('${active.id}','진행 중')">재개</button>
+              <button class="btn soft" onclick="changeTaskStatus('${active.id}','작업 완료')">작업 종료</button>
+            </div>
+          `:""}
+        `:`<div class="empty">진행 중인 작업이 없습니다.</div>`)}
+      </div>
+
+      <div style="margin-top:13px">
+        ${panel("작업 현황",table(
+          ["작업자","공정","구역","위치","상태","등록"],
+          tasks.map(x=>row([
+            escapeHTML(x.worker_name),
+            escapeHTML(x.process),
+            escapeHTML(x.zone),
+            escapeHTML(x.location||"-"),
+            statusBadge(x.status),
+            timestamp(x.created_at)
+          ]))
+        ))}
+      </div>
+    </div>
+
+    <div id="general-supply" class="hidden">
+      <div class="grid two">
+        ${panel("물품 / 지원 요청",`
+          <form id="supplyForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>필요 물품</label>
+                <select name="item">
+                  <option>물</option><option>작업 장갑</option>
+                  <option>수건</option><option>기타 소모품</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>수량</label>
+                <input type="number" name="quantity" min="1" value="1" required>
+              </div>
+              <div class="field">
+                <label>받을 구역</label>${zoneSelect()}
+              </div>
+              <div class="field">
+                <label>우선순위</label>
+                <select name="priority">
+                  <option value="1">긴급</option>
+                  <option value="2" selected>보통</option>
+                  <option value="3">낮음</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label>추가 요청</label><textarea name="note"></textarea>
+              </div>
+            </div>
+            <label style="font-size:13px;display:flex;gap:8px;margin-bottom:13px">
+              <input type="checkbox" name="needs_support"
+                style="width:18px;min-height:18px">
+              물품 외 추가 지원도 필요합니다.
+            </label>
+            <button class="btn primary">요청 보내기</button>
+          </form>
+        `)}
+        ${panel("요청 처리 안내",`
+          <div class="info">
+            요청을 보내면 관리자 화면에 표시됩니다.
+            관리자가 승인하면 로봇 배송 임무가 등록됩니다.
+          </div>
+        `)}
+      </div>
+
+      <div style="margin-top:13px">
+        ${panel(admin?"전체 물품 요청":"내 요청 이력",requestCards(requests,admin))}
+      </div>
+    </div>
+
+    <div id="general-environment" class="hidden">
+      ${panel("구역별 환경 정보",environmentPanel())}
+    </div>
+
+    <div id="general-area" class="hidden">
+      ${panel("작업 구역 변경",`
+        <p class="sub">작업 위치가 바뀌면 실제 구역을 변경해 기록합니다.</p>
+        <form id="areaForm">
+          <div class="field"><label>변경 구역</label>${zoneSelect()}</div>
+          <div class="field">
+            <label>새 위치 / 사유</label>
+            <input name="location" placeholder="예: B구역 북측으로 이동">
+          </div>
+          <button class="btn primary">구역 변경 기록</button>
+        </form>
+      `)}
+    </div>
+  `;
+
+  $("#generalTabs").querySelectorAll("button").forEach(button=>{
+    button.onclick=()=>{
+      const tab=button.dataset.tab;
+      $("#generalTabs").querySelectorAll("button")
+        .forEach(b=>b.classList.toggle("active",b===button));
+      ["work","supply","environment","area"].forEach(key=>{
+        $("#general-"+key).classList.toggle("hidden",key!==tab);
+      });
+    };
+  });
+
+  $("#taskForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!isAdmin())return;
+
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+    try{
+      await insertRow("work_tasks",{
+        worker_name:f.worker_name,process:f.process,
+        zone:f.zone,location:f.location,
+        status:f.status,memo:f.memo,
+        started_at:new Date().toISOString()
+      });
+      await logActivity("일반 작업 등록",f.process+" / "+f.zone);
+      notify("작업을 등록했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  });
+
+  $("#supplyForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const fd=new FormData(event.currentTarget);
+    const f=Object.fromEntries(fd);
+
+    try{
+      await insertRow("supply_requests",{
+        worker_name:currentProfile.full_name,
+        item:f.item,quantity:Number(f.quantity),zone:f.zone,
+        priority:Number(f.priority),note:f.note,
+        needs_support:fd.has("needs_support"),
+        status:"요청 접수"
+      });
+      await logActivity("물품 요청",f.item+" / "+f.zone);
+      notify("관리자에게 요청을 보냈습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  });
+
+  $("#areaForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+
+    try{
+      const activeTask=visibleRows("work_tasks").find(x=>
+        ["진행 중","휴식 중"].includes(x.status)
+      );
+
+      if(activeTask&&isAdmin()){
+        await updateRow("work_tasks",activeTask.id,{
+          zone:f.zone,location:f.location
+        });
+      }else{
+        await insertRow("activity_logs",{
+          actor_id:currentUser.id,
+          category:"구역 변경",
+          detail:f.zone+" / "+f.location
+        });
+      }
+
+      await logActivity("구역 변경",f.zone+" / "+f.location);
+      notify("구역 변경을 기록했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  });
 }
 
-async function connectRobot(){
-  if(!navigator.bluetooth){
-    notify(
-      "Web Bluetooth를 지원하는 Chrome 또는 Edge에서 실행하세요. " +
-      "localhost 또는 HTTPS 주소가 필요합니다."
+async function changeTaskStatus(id,status){
+  if(!isAdmin())return;
+  try{
+    await updateRow("work_tasks",id,{
+      status,
+      ended_at:status==="작업 완료"?new Date().toISOString():null
+    });
+    await logActivity("작업 상태 변경",status);
+    notify("작업 상태를 변경했습니다.");
+    render();
+  }catch(error){notify(error.message);}
+}
+
+function requestCards(items,admin){
+  if(!items.length)return `<div class="empty">요청 내역이 없습니다.</div>`;
+
+  return items.map(x=>`
+    <div class="record">
+      <div class="record-top">
+        <div>
+          <b>${escapeHTML(x.worker_name)} · ${escapeHTML(x.item)} ${x.quantity}개</b>
+          <div class="meta">${escapeHTML(x.zone)} · ${timestamp(x.created_at)}</div>
+        </div>
+        <div>
+          ${priorityBadge(x.priority)}
+          <div style="margin-top:5px">${statusBadge(x.status)}</div>
+        </div>
+      </div>
+      <div class="meta">${escapeHTML(x.note||"")}</div>
+      ${admin?`<div class="actions">
+        ${x.status==="요청 접수"?`
+          <button class="btn primary" onclick="approveSupply('${x.id}')">승인 및 배송 임무</button>
+          <button class="btn" onclick="changeSupplyStatus('${x.id}','반려')">반려</button>
+        `:""}
+        ${x.status==="승인"?`
+          <button class="btn" onclick="changeSupplyStatus('${x.id}','배송 중')">배송 시작</button>
+        `:""}
+        ${x.status==="배송 중"?`
+          <button class="btn soft" onclick="changeSupplyStatus('${x.id}','배송 완료')">전달 완료</button>
+        `:""}
+      </div>`:""}
+    </div>
+  `).join("");
+}
+
+async function approveSupply(id){
+  if(!isAdmin())return;
+  const request=db.supply_requests.find(x=>x.id===id);
+  if(!request)return;
+
+  try{
+    await updateRow("supply_requests",id,{
+      status:"승인",approved_by:currentUser.id
+    });
+    await insertRow("missions",{
+      assigned_to:request.created_by,
+      type:"일반 배송",
+      title:`${request.item} ${request.quantity}개 전달`,
+      zone:request.zone,priority:request.priority,
+      status:"대기",route:[request.zone],
+      reason:request.worker_name+" 요청"
+    });
+    await logActivity("물품 승인",request.item+" / "+request.zone);
+    notify("배송 임무를 등록했습니다.");
+    render();
+  }catch(error){notify(error.message);}
+}
+
+async function changeSupplyStatus(id,status){
+  if(!isAdmin())return;
+  try{
+    await updateRow("supply_requests",id,{status});
+    await logActivity("배송 상태 변경",status);
+    render();
+  }catch(error){notify(error.message);}
+}
+
+function environmentPanel(){
+  return `<div class="sensor-grid">
+    ${zones.map(zone=>{
+      const reading=db.environment_readings.find(x=>x.zone===zone);
+      return `<div class="sensor">
+        <small>${zone}</small>
+        <strong>${reading?.temperature??"--"}℃</strong>
+        <em>가스값 ${reading?.gas_value??"--"}</em>
+      </div>`;
+    }).join("")}
+  </div>
+  <p class="meta">최근 측정값을 표시합니다. 구역별 측정 시각이 다를 수 있습니다.</p>`;
+}
+
+
+/* =================================================
+   화기 작업
+================================================= */
+
+function renderHotwork(){
+  const admin=isAdmin();
+  const jobs=admin?db.hotwork_jobs:visibleRows("hotwork_jobs");
+  const readings=admin?db.environment_readings:
+    db.environment_readings.filter(x=>
+      x.created_by===currentUser.id||x.hotwork_id
     );
+
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "MODE 02 · HOT-WORK SUPPORT",
+      "화기 작업 안전 지원 모드",
+      "작업 전·작업 중·종료 후 점검을 단계별로 기록합니다."
+    )}
+    ${modeSwitch("hotwork")}
+
+    <div class="warning">
+      로봇은 환경 측정과 기록을 보조합니다.
+      온도·가스 센서만으로 화재나 불씨의 존재 또는 완전한 소멸을 판단할 수 없으며
+      법정 화재감시자를 대체하지 않습니다.
+    </div>
+
+    <div class="grid two" style="margin-top:13px">
+      ${panel("화기 작업 등록",`
+        <form id="hotworkForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>작업 종류</label>
+              <select name="process">
+                <option>용접</option><option>절단</option>
+                <option>연마</option><option>기타 화기 작업</option>
+              </select>
+            </div>
+            <div class="field"><label>작업 구역</label>${zoneSelect()}</div>
+            ${admin?`
+              <div class="field">
+                <label>담당 작업자</label><input name="worker_name" required>
+              </div>
+            `:""}
+            <div class="field">
+              <label>작업 위치</label>
+              <input name="location" required placeholder="예: A구역 1층 동측">
+            </div>
+            <div class="field wide">
+              <label>주변 점검 지점</label>
+              <input name="points" required placeholder="예: B 구역, C 구역">
+            </div>
+            <div class="field wide">
+              <label>작업 메모</label><textarea name="memo"></textarea>
+            </div>
+          </div>
+          <button class="btn primary">화기 작업 등록</button>
+        </form>
+      `)}
+
+      ${panel("점검 진행 순서",phases.map((phase,index)=>`
+        <div class="record">
+          <b>${index+1}. ${phase}</b>
+          <div class="meta">${[
+            "작업 위치와 주변 점검 지점 등록",
+            "지정 지점을 순회하며 측정값 기록",
+            "실제 작업 종료 시각 등록",
+            "작업 종료 후 같은 지점 재방문",
+            "측정·방문 기록 확인"
+          ][index]}</div>
+        </div>
+      `).join(""))}
+    </div>
+
+    <div style="margin-top:13px">
+      ${panel("화기 작업 목록",hotworkCards(jobs))}
+    </div>
+
+    <div class="grid two" style="margin-top:13px">
+      ${panel("환경 측정 기록 추가",`
+        <form id="measurementForm">
+          <div class="field">
+            <label>연결할 화기 작업</label>
+            <select name="hotwork_id" required>
+              ${jobs.map(x=>`
+                <option value="${x.id}">
+                  ${escapeHTML(x.process)} · ${escapeHTML(x.zone)}
+                </option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="field"><label>측정 구역</label>${zoneSelect()}</div>
+          <div class="field"><label>온도 (℃)</label><input name="temperature" type="number" step="0.1"></div>
+          <div class="field"><label>가스 센서 원시값</label><input name="gas_value" type="number"></div>
+          <div class="field">
+            <label>방문 상태</label>
+            <select name="visit_status">
+              <option>방문 완료</option><option>미확인</option><option>방문 불가</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" onclick="fillMeasurement()">로봇 측정값 가져오기</button>
+            <button class="btn primary" ${jobs.length?"":"disabled"}>기록 저장</button>
+          </div>
+        </form>
+      `)}
+      ${panel("환경 변화 분석",temperatureChart(readings))}
+    </div>
+
+    <div style="margin-top:13px">
+      ${panel("점검 이력",table(
+        ["구역","온도","가스 원시값","방문 상태","측정 시각"],
+        readings.map(x=>row([
+          escapeHTML(x.zone),x.temperature??"-",x.gas_value??"-",
+          statusBadge(x.visit_status),timestamp(x.measured_at)
+        ]))
+      ))}
+    </div>
+  `;
+
+  $("#hotworkForm").onsubmit=async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+
+    try{
+      const job=await insertRow("hotwork_jobs",{
+        worker_name:f.worker_name||currentProfile.full_name,
+        process:f.process,zone:f.zone,location:f.location,
+        inspection_points:f.points.split(",").map(x=>x.trim()).filter(Boolean),
+        phase:"작업 전 점검",status:"진행 중",
+        started_at:new Date().toISOString(),memo:f.memo
+      });
+
+      await insertRow("missions",{
+        type:"화기 작업 점검",
+        title:f.process+" 작업 전 점검",
+        zone:f.zone,priority:1,status:"대기",
+        route:[f.zone,...f.points.split(",").map(x=>x.trim())],
+        assigned_to:job.created_by,
+        reason:"화기 작업 등록"
+      });
+
+      await logActivity("화기 작업 등록",f.process+" / "+f.zone);
+      notify("화기 작업을 등록했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  };
+
+  $("#measurementForm").onsubmit=async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+
+    try{
+      await insertRow("environment_readings",{
+        hotwork_id:f.hotwork_id,zone:f.zone,
+        temperature:f.temperature===""?null:Number(f.temperature),
+        gas_value:f.gas_value===""?null:Number(f.gas_value),
+        visit_status:f.visit_status,
+        source:"수동 입력",
+        measured_at:new Date().toISOString()
+      });
+      await logActivity("환경 측정",f.zone);
+      notify("환경 측정 기록을 저장했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  };
+}
+
+function hotworkCards(jobs){
+  if(!jobs.length)return `<div class="empty">등록된 화기 작업이 없습니다.</div>`;
+
+  return jobs.map(job=>{
+    const index=phases.indexOf(job.phase);
+
+    return `<div class="record">
+      <div class="record-top">
+        <div>
+          <b>${escapeHTML(job.process)} · ${escapeHTML(job.zone)}</b>
+          <div class="meta">
+            담당: ${escapeHTML(job.worker_name)}<br>
+            위치: ${escapeHTML(job.location)}<br>
+            점검 지점: ${escapeHTML((job.inspection_points||[]).join(", "))}
+          </div>
+        </div>
+        ${statusBadge(job.phase)}
+      </div>
+
+      <div class="meta">진행 단계 ${Math.max(0,index+1)} / ${phases.length}</div>
+
+      ${isAdmin()?`<div class="actions">
+        ${index===0?`<button class="btn primary" onclick="advanceHotwork('${job.id}',1)">작업 중 순찰</button>`:""}
+        ${index===1?`<button class="btn accent" onclick="advanceHotwork('${job.id}',2)">작업 종료 등록</button>`:""}
+        ${index===2?`<button class="btn primary" onclick="advanceHotwork('${job.id}',3)">종료 후 순찰</button>`:""}
+        ${index===3?`<button class="btn soft" onclick="advanceHotwork('${job.id}',4)">점검 완료</button>`:""}
+      </div>`:""}
+    </div>`;
+  }).join("");
+}
+
+async function advanceHotwork(id,index){
+  if(!isAdmin())return;
+  const job=db.hotwork_jobs.find(x=>x.id===id);
+  if(!job)return;
+
+  const update={phase:phases[index]};
+  if(index===2)update.ended_at=new Date().toISOString();
+  if(index===4)update.status="점검 완료";
+
+  try{
+    await updateRow("hotwork_jobs",id,update);
+    await logActivity("화기 작업 단계 변경",phases[index]);
+
+    if(index===1||index===3){
+      await insertRow("missions",{
+        type:"화기 작업 점검",
+        title:job.process+" "+phases[index],
+        zone:job.zone,priority:1,status:"대기",
+        route:[job.zone,...(job.inspection_points||[])],
+        assigned_to:job.created_by,
+        reason:"화기 작업 단계 진행"
+      });
+    }
+
+    if(bluetoothDevice){
+      sendRobotLine("MODE|HOTWORK");
+      if(index===1||index===3){
+        sendRobotLine("ROUTE|"+[job.zone,...(job.inspection_points||[])].join(","));
+      }
+    }
+
+    notify(phases[index]+" 단계로 변경했습니다.");
+    render();
+  }catch(error){notify(error.message);}
+}
+
+function fillMeasurement(){
+  const form=$("#measurementForm");
+  if(telemetry.temperature!==null)form.elements.temperature.value=telemetry.temperature;
+  if(telemetry.gas!==null)form.elements.gas_value.value=telemetry.gas;
+  if(telemetry.zone!=="-")form.elements.zone.value=telemetry.zone;
+  notify("최근 로봇 데이터를 입력했습니다. 저장을 눌러 기록하세요.");
+}
+
+function temperatureChart(items){
+  const valid=items.filter(x=>
+    x.temperature!==null&&x.temperature!==undefined
+  ).slice(0,12).reverse();
+
+  if(!valid.length){
+    return `<div class="empty">측정 데이터가 쌓이면 그래프가 표시됩니다.</div>`;
+  }
+
+  const max=Math.max(1,...valid.map(x=>Number(x.temperature)||0));
+
+  return `<div class="chart">${valid.map(x=>`
+    <div class="chart-col">
+      <span style="height:${Math.max(3,Number(x.temperature)/max*100)}%"></span>
+      <small>${escapeHTML(String(x.zone).replace(" 구역",""))}</small>
+    </div>
+  `).join("")}</div>
+  <div class="note">
+    최근 온도 기록의 변화입니다. 화재 여부나 안전 상태를 판정하는 그래프가 아닙니다.
+  </div>`;
+}
+
+
+/* =================================================
+   임무 관리
+================================================= */
+
+function missionList(items,admin){
+  if(!items.length)return `<div class="empty">등록된 임무가 없습니다.</div>`;
+
+  return items.map(m=>`
+    <div class="record">
+      <div class="record-top">
+        <div>
+          <b>${escapeHTML(m.title)}</b>
+          <div class="meta">${escapeHTML(m.type)} · ${escapeHTML(m.zone)}</div>
+        </div>
+        <div>
+          ${priorityBadge(m.priority)}
+          <div style="margin-top:5px">${statusBadge(m.status)}</div>
+        </div>
+      </div>
+      <div class="meta">${escapeHTML(m.reason||"")}</div>
+
+      ${admin?`<div class="actions">
+        ${m.status!=="완료"?`
+          <button class="btn primary" onclick="missionStatus('${m.id}','수행 중')">임무 시작</button>
+          <button class="btn" onclick="missionStatus('${m.id}','보류')">보류</button>
+          <button class="btn soft" onclick="missionStatus('${m.id}','완료')">완료</button>
+        `:""}
+        <button class="btn" onclick="editRoute('${m.id}')">경로 변경</button>
+      </div>`:""}
+    </div>
+  `).join("");
+}
+
+function renderMissions(){
+  const admin=isAdmin();
+  const items=visibleRows("missions").sort((a,b)=>a.priority-b.priority);
+
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "MISSION CONTROL",
+      "임무 관리",
+      "접수된 임무를 우선순위에 따라 처리합니다."
+    )}
+
+    <div class="grid four stats">
+      <div class="panel stat"><label>대기</label><strong>${items.filter(x=>x.status==="대기").length}</strong></div>
+      <div class="panel stat"><label>수행 중</label><strong>${items.filter(x=>x.status==="수행 중").length}</strong></div>
+      <div class="panel stat"><label>보류</label><strong>${items.filter(x=>x.status==="보류").length}</strong></div>
+      <div class="panel stat"><label>완료</label><strong>${items.filter(x=>x.status==="완료").length}</strong></div>
+    </div>
+
+    ${admin?panel("새 임무 등록",`
+      <form id="missionForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>임무 종류</label>
+            <select name="type">
+              <option>일반 배송</option><option>일반 순찰</option>
+              <option>화기 작업 점검</option><option>재점검</option>
+              <option>시설 점검</option>
+            </select>
+          </div>
+          <div class="field"><label>구역</label>${zoneSelect()}</div>
+          <div class="field wide">
+            <label>임무 내용</label><input name="title" required>
+          </div>
+          <div class="field">
+            <label>우선순위</label>
+            <select name="priority">
+              <option value="1">긴급</option>
+              <option value="2" selected>보통</option>
+              <option value="3">낮음</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>경로 (쉼표로 구분)</label><input name="route" placeholder="A, B, C">
+          </div>
+          <div class="field wide">
+            <label>임무 사유</label><input name="reason">
+          </div>
+        </div>
+        <button class="btn primary">임무 등록</button>
+      </form>
+    `):""}
+
+    <div style="margin-top:13px">
+      ${panel(admin?"우선순위별 임무 대기열":"내 임무",`
+        ${admin?`
+          <div class="actions" style="margin-bottom:12px">
+            <button class="btn primary" onclick="runNextMission()">다음 우선 임무 실행</button>
+          </div>
+        `:""}
+        ${missionList(items,admin)}
+      `)}
+    </div>
+  `;
+
+  $("#missionForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+
+    try{
+      await insertRow("missions",{
+        type:f.type,title:f.title,zone:f.zone,
+        priority:Number(f.priority),status:"대기",
+        route:(f.route||f.zone).split(",").map(x=>x.trim()),
+        reason:f.reason
+      });
+      await logActivity("임무 등록",f.title);
+      notify("임무를 등록했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  });
+}
+
+async function missionStatus(id,status){
+  if(!isAdmin())return;
+
+  try{
+    const changes={status};
+    if(status==="수행 중")changes.started_at=new Date().toISOString();
+    if(status==="완료")changes.completed_at=new Date().toISOString();
+
+    await updateRow("missions",id,changes);
+
+    const mission=db.missions.find(x=>x.id===id);
+    if(status==="수행 중"&&mission){
+      sendRobotLine("MODE|"+(mission.type.includes("화기")?"HOTWORK":"GENERAL"));
+      sendRobotLine("ROUTE|"+(mission.route||[]).map(x=>
+        String(x).replace(" 구역","")
+      ).join(","));
+    }
+
+    await logActivity("임무 상태 변경",status);
+    notify("임무 상태를 변경했습니다.");
+    render();
+  }catch(error){notify(error.message);}
+}
+
+async function runNextMission(){
+  if(!isAdmin())return;
+  const next=db.missions.filter(x=>["대기","보류"].includes(x.status))
+    .sort((a,b)=>a.priority-b.priority)[0];
+
+  if(!next){
+    notify("대기 임무가 없습니다.");
+    return;
+  }
+  await missionStatus(next.id,"수행 중");
+}
+
+async function editRoute(id){
+  if(!isAdmin())return;
+  const mission=db.missions.find(x=>x.id===id);
+  if(!mission)return;
+
+  const route=prompt(
+    "경로를 쉼표로 구분해 입력하세요.",
+    (mission.route||[]).join(",")
+  );
+  if(route===null)return;
+
+  try{
+    await updateRow("missions",id,{
+      route:route.split(",").map(x=>x.trim()).filter(Boolean)
+    });
+    await logActivity("경로 변경",route);
+    sendRobotLine("ROUTE|"+route);
+    notify("경로를 저장했습니다.");
+    render();
+  }catch(error){notify(error.message);}
+}
+
+
+/* =================================================
+   관리자
+================================================= */
+
+function renderAdmin(){
+  if(!isAdmin())return;
+
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "ADMINISTRATION",
+      "관리자 통합 관리",
+      "전체 작업자, 요청, 공지, 시설 점검, 로봇 및 기록을 관리합니다."
+    )}
+
+    <div class="segments" id="adminTabs">
+      <button class="active" data-tab="overview">통합 현황</button>
+      <button data-tab="users">작업자 관리</button>
+      <button data-tab="alerts">알림·요청</button>
+      <button data-tab="notices">공지 관리</button>
+      <button data-tab="facility">시설 점검</button>
+      <button data-tab="robot">로봇 관리</button>
+      <button data-tab="history">전체 기록</button>
+    </div>
+
+    <div id="admin-overview">
+      <div class="grid four stats">
+        <div class="panel stat">
+          <label>등록 작업자</label>
+          <strong>${db.profiles.filter(x=>x.role==="worker").length}</strong>
+        </div>
+        <div class="panel stat">
+          <label>일반 작업</label><strong>${db.work_tasks.length}</strong>
+        </div>
+        <div class="panel stat">
+          <label>화기 작업</label><strong>${db.hotwork_jobs.length}</strong>
+        </div>
+        <div class="panel stat">
+          <label>미처리 요청</label>
+          <strong>${db.supply_requests.filter(x=>x.status==="요청 접수").length}</strong>
+        </div>
+      </div>
+
+      ${panel("작업 모드별 현황",`
+        <div class="record">
+          <b>일반 작업 지원</b>
+          <div class="meta">
+            작업 ${db.work_tasks.length}건 · 물품 요청 ${db.supply_requests.length}건
+          </div>
+          <button class="btn" onclick="goPage('general')">일반 모드 열기</button>
+        </div>
+        <div class="record">
+          <b>화기 작업 안전 지원</b>
+          <div class="meta">등록 작업 ${db.hotwork_jobs.length}건</div>
+          <button class="btn" onclick="goPage('hotwork')">화기 모드 열기</button>
+        </div>
+      `)}
+
+      <div style="margin-top:13px">
+        ${panel("우선순위 임무",missionList(
+          db.missions.filter(x=>x.status!=="완료")
+            .sort((a,b)=>a.priority-b.priority).slice(0,5),true
+        ))}
+      </div>
+    </div>
+
+    <div id="admin-users" class="hidden">
+      ${panel("회원 및 권한 관리",userTable())}
+    </div>
+
+    <div id="admin-alerts" class="hidden">
+      ${panel("물품 요청 및 배송",requestCards(db.supply_requests,true))}
+    </div>
+
+    <div id="admin-notices" class="hidden">
+      ${panel("공지사항 관리",`
+        <p class="sub">새 공지를 등록하거나 기존 공지를 삭제할 수 있습니다.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="goPage('notices')">공지사항 화면 열기</button>
+        </div>
+        ${announcementList(db.announcements,true)}
+      `)}
+    </div>
+
+    <div id="admin-facility" class="hidden">
+      ${panel("시설 점검 등록",`
+        <form id="facilityForm">
+          <div class="form-grid">
+            <div class="field"><label>점검 구역</label>${zoneSelect()}</div>
+            <div class="field"><label>점검 위치</label><input name="location"></div>
+            <div class="field wide">
+              <label>점검 항목</label>
+              <input name="check_item" required placeholder="예: 통행로 장애물 여부">
+            </div>
+            <div class="field wide"><label>설명</label><textarea name="description"></textarea></div>
+            <div class="field">
+              <label>우선순위</label>
+              <select name="priority">
+                <option value="1">긴급</option>
+                <option value="2" selected>보통</option>
+                <option value="3">낮음</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn primary">점검 등록</button>
+        </form>
+      `)}
+      <div style="margin-top:13px">
+        ${panel("시설 점검 목록",facilityCards())}
+      </div>
+    </div>
+
+    <div id="admin-robot" class="hidden">
+      ${panel("로봇 및 경로 관리",robotPanel())}
+    </div>
+
+    <div id="admin-history" class="hidden">
+      ${panel("전체 작업·측정·활동 기록",historyContent())}
+    </div>
+  `;
+
+  $("#adminTabs").querySelectorAll("button").forEach(button=>{
+    button.onclick=()=>{
+      const tab=button.dataset.tab;
+      $("#adminTabs").querySelectorAll("button")
+        .forEach(item=>item.classList.toggle("active",item===button));
+
+      ["overview","users","alerts","notices","facility","robot","history"]
+        .forEach(key=>{
+          $("#admin-"+key).classList.toggle("hidden",key!==tab);
+        });
+    };
+  });
+
+  $("#facilityForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+
+    try{
+      await insertRow("facility_checks",{
+        zone:f.zone,location:f.location,check_item:f.check_item,
+        description:f.description,priority:Number(f.priority),
+        status:"점검 대기"
+      });
+      await logActivity("시설 점검 등록",f.check_item);
+      notify("시설 점검을 등록했습니다.");
+      render();
+    }catch(error){notify(error.message);}
+  });
+
+  bindRobotPanelControls();
+}
+
+function userTable(){
+  return `<div class="info">
+    회원가입에서 선택한 현장 담당 역할과 시스템 권한은 별개입니다.
+    시스템 관리자 권한은 이 화면에서만 변경할 수 있습니다.
+  </div>`+
+  table(
+    ["이름","로그인 아이디","소속","담당 역할","시스템 권한","상태","변경"],
+    db.profiles.map(profile=>row([
+      escapeHTML(profile.full_name),
+      escapeHTML(profile.login_id),
+      escapeHTML(profile.team||"-"),
+      escapeHTML(profile.job_title||"-"),
+      statusBadge(profile.role==="admin"?"관리자":"작업자"),
+      profile.is_active?"활성":"비활성",
+      `<div class="actions">
+        <button class="btn" onclick="changeRole('${profile.id}','${profile.role==="admin"?"worker":"admin"}')">
+          ${profile.role==="admin"?"관리자 해제":"관리자 지정"}
+        </button>
+        <button class="btn" onclick="toggleUserActive('${profile.id}')">
+          ${profile.is_active?"비활성화":"활성화"}
+        </button>
+      </div>`
+    ]))
+  );
+}
+
+async function changeRole(id,role){
+  if(!isAdmin())return;
+  if(id===currentUser.id&&role!=="admin"){
+    notify("현재 로그인한 관리자 권한은 이 화면에서 해제할 수 없습니다.");
+    return;
+  }
+  if(!confirm(role==="admin"?"관리자 권한을 부여할까요?":"관리자 권한을 해제할까요?")){
     return;
   }
 
-  if(bluetoothDevice){
-    notify("이미 마퀸이 연결되어 있습니다.");
+  const profile=db.profiles.find(x=>x.id===id);
+  if(!profile)return;
+
+  profile.role=role;
+  saveDB();
+  await logActivity("회원 권한 변경",profile.full_name+" / "+role);
+  notify("권한을 변경했습니다.");
+  renderAdmin();
+}
+
+async function toggleUserActive(id){
+  if(!isAdmin())return;
+  const profile=db.profiles.find(x=>x.id===id);
+  if(!profile)return;
+
+  if(profile.id===currentUser.id){
+    notify("현재 로그인한 계정은 비활성화할 수 없습니다.");
+    return;
+  }
+
+  profile.is_active=!profile.is_active;
+  saveDB();
+  await logActivity("회원 계정 상태 변경",profile.full_name);
+  notify("계정 상태를 변경했습니다.");
+  renderAdmin();
+}
+
+function facilityCards(){
+  if(!db.facility_checks.length){
+    return `<div class="empty">등록된 시설 점검이 없습니다.</div>`;
+  }
+
+  return db.facility_checks.map(item=>`
+    <div class="record">
+      <div class="record-top">
+        <div>
+          <b>${escapeHTML(item.check_item)}</b>
+          <div class="meta">
+            ${escapeHTML(item.zone)} · ${escapeHTML(item.location||"-")}
+          </div>
+        </div>
+        ${statusBadge(item.status)}
+      </div>
+      <div class="meta">${escapeHTML(item.description||"")}</div>
+      ${isAdmin()?`<div class="actions">
+        <button class="btn" onclick="facilityStatus('${item.id}','점검 중')">점검 시작</button>
+        <button class="btn soft" onclick="facilityStatus('${item.id}','점검 완료')">완료</button>
+      </div>`:""}
+    </div>
+  `).join("");
+}
+
+async function facilityStatus(id,status){
+  if(!isAdmin())return;
+  try{
+    await updateRow("facility_checks",id,{
+      status,
+      checked_at:status==="점검 완료"?new Date().toISOString():null
+    });
+    await logActivity("시설 점검 상태",status);
+    render();
+  }catch(error){notify(error.message);}
+}
+
+
+/* =================================================
+   공지사항
+================================================= */
+
+function announcementList(items,admin=false){
+  if(!items.length)return `<div class="empty">등록된 공지사항이 없습니다.</div>`;
+
+  return [...items].sort((a,b)=>{
+    if(a.is_pinned!==b.is_pinned)return a.is_pinned?-1:1;
+    return new Date(b.created_at)-new Date(a.created_at);
+  }).map(item=>`
+    <div class="record">
+      <div class="record-top">
+        <div>
+          <b>${escapeHTML(item.title)}</b>
+          <div class="meta">${timestamp(item.created_at)}</div>
+        </div>
+        ${item.is_pinned?badge("중요 공지","warn"):badge("공지사항","blue")}
+      </div>
+      <div style="font-size:13px;line-height:1.8;margin-top:12px">
+        ${escapeHTML(item.content).replace(/\n/g,"<br>")}
+      </div>
+      ${admin?`<div class="actions">
+        <button class="btn danger" onclick="deleteAnnouncement('${item.id}')">공지 삭제</button>
+      </div>`:""}
+    </div>
+  `).join("");
+}
+
+function renderNotices(){
+  const admin=isAdmin();
+
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "NOTICE BOARD",
+      "공지사항",
+      "관리자가 전달한 현장 공지와 안내 내용을 확인합니다."
+    )}
+
+    ${admin?panel("새 공지사항 등록",`
+      <form id="announcementForm">
+        <div class="field">
+          <label>공지 제목</label>
+          <input name="title" maxlength="100" required placeholder="공지 제목">
+        </div>
+        <div class="field">
+          <label>공지 내용</label>
+          <textarea name="content" maxlength="5000" required
+            placeholder="전달할 내용을 입력하세요."></textarea>
+        </div>
+        <label style="font-size:13px;display:flex;gap:8px;align-items:center">
+          <input type="checkbox" name="is_pinned" style="width:18px;min-height:18px">
+          중요 공지로 상단 고정
+        </label>
+        <div class="actions">
+          <button class="btn primary">공지 등록</button>
+        </div>
+      </form>
+    `):""}
+
+    <div style="margin-top:13px">
+      ${panel("전체 공지사항",announcementList(db.announcements,admin))}
+    </div>
+  `;
+
+  $("#announcementForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const f=Object.fromEntries(new FormData(form));
+
+    try{
+      await insertRow("announcements",{
+        title:String(f.title||"").trim(),
+        content:String(f.content||"").trim(),
+        is_pinned:form.elements.is_pinned.checked
+      });
+
+      await logActivity("공지사항 등록",f.title);
+      notify("공지사항을 등록했습니다.");
+      render();
+    }catch(error){notify("공지 등록 실패: "+error.message);}
+  });
+}
+
+async function deleteAnnouncement(id){
+  if(!isAdmin())return;
+  if(!confirm("공지사항을 삭제할까요?"))return;
+
+  await deleteRow("announcements",id);
+  await logActivity("공지사항 삭제",id);
+  notify("공지사항을 삭제했습니다.");
+  render();
+}
+
+
+/* =================================================
+   마퀸 Bluetooth
+================================================= */
+
+function updateBluetoothLabel(){
+  $("#bleButton")?.classList.toggle("connected",!!bluetoothDevice);
+  if($("#bleLabel")){
+    $("#bleLabel").textContent=bluetoothDevice?"로봇 연결됨":"로봇 미연결";
+  }
+}
+
+async function connectBluetooth(){
+  if(!navigator.bluetooth){
+    notify("Web Bluetooth를 지원하는 Chrome 또는 Edge의 HTTPS / localhost 환경에서 실행하세요.");
     return;
   }
 
   try{
-    const device = await navigator.bluetooth.requestDevice({
-      filters: [{ services: [UART.service] }]
+    bluetoothDevice=await navigator.bluetooth.requestDevice({
+      filters:[{services:[UART.service]}]
     });
 
-    bluetoothDevice = device;
-
-    device.addEventListener("gattserverdisconnected", () => {
+    bluetoothDevice.addEventListener("gattserverdisconnected",()=>{
       stopDrive(false);
-
-      bluetoothDevice = null;
-      bluetoothRX = null;
-      bluetoothTX = null;
-      bluetoothBuffer = "";
-
-      updateBluetoothStatus();
+      bluetoothDevice=null;
+      bluetoothRX=null;
+      bluetoothTX=null;
+      bluetoothBuffer="";
+      updateBluetoothLabel();
       render();
-
-      notify("마퀸 연결이 해제되었습니다.");
+      notify("로봇 연결이 해제됐습니다.");
     });
 
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(UART.service);
+    const server=await bluetoothDevice.gatt.connect();
+    const service=await server.getPrimaryService(UART.service);
 
-    bluetoothRX = await service.getCharacteristic(UART.rx);
-    bluetoothTX = await service.getCharacteristic(UART.tx);
+    bluetoothRX=await service.getCharacteristic(UART.rx);
+    bluetoothTX=await service.getCharacteristic(UART.tx);
 
     await bluetoothTX.startNotifications();
-    bluetoothTX.addEventListener(
-      "characteristicvaluechanged",
-      receiveBluetooth
-    );
+    bluetoothTX.addEventListener("characteristicvaluechanged",receiveBluetooth);
 
-    updateBluetoothStatus();
-
+    updateBluetoothLabel();
     await sendRobotLine("PING");
-    await sendRobotLine("SPD|" + currentSpeed);
+    await sendRobotLine("SPD|"+currentSpeed);
 
-    notify("micro:bit가 연결되었습니다.");
+    notify("micro:bit에 연결했습니다.");
     render();
-
   }catch(error){
     console.error(error);
-
-    bluetoothDevice = null;
-    bluetoothRX = null;
-    bluetoothTX = null;
-
-    updateBluetoothStatus();
-    notify("연결 실패: " + error.message);
+    bluetoothDevice=null;
+    bluetoothRX=null;
+    bluetoothTX=null;
+    updateBluetoothLabel();
+    notify("블루투스 연결 실패: "+error.message);
   }
 }
 
-async function disconnectRobot(){
+function disconnectBluetooth(){
   stopDrive();
-
   if(bluetoothDevice?.gatt?.connected){
     bluetoothDevice.gatt.disconnect();
   }
 }
 
-function sendRobotLine(line){
-  if(!bluetoothRX) return Promise.resolve(false);
+function receiveBluetooth(event){
+  bluetoothBuffer+=new TextDecoder().decode(event.target.value);
 
-  const bytes = new TextEncoder().encode(line + "\n");
+  let index;
+  while((index=bluetoothBuffer.indexOf("\n"))>=0){
+    const line=bluetoothBuffer.slice(0,index).trim();
+    bluetoothBuffer=bluetoothBuffer.slice(index+1);
+    if(line)parseRobotMessage(line);
+  }
+}
 
-  txQueue = txQueue.then(async () => {
-    if(!bluetoothRX) return false;
+function parseRobotMessage(line){
+  const parts=line.split("|");
 
-    await bluetoothRX.writeValue(bytes);
+  if(parts[0]==="TEL"){
+    // 기존 형식: TEL|구역|온도|가스|거리|장애물|HuskyLens
+    // 새 형식도 위 구조를 그대로 사용한다.
+    telemetry={
+      zone:parts[1]&&parts[1]!=="?"?parts[1]+" 구역":"-",
+      temperature:numberValue(parts[2]),
+      gas:numberValue(parts[3]),
+      distance:numberValue(parts[4]),
+      obstacle:parts[5]==="1"?true:parts[5]==="0"?false:null,
+      huskyZone:parts[6]||"-",
+      receivedAt:new Date().toISOString()
+    };
+
+    saveRobotTelemetry();
+    if(currentPage==="home"||currentPage==="robot"||currentPage==="hotwork"){
+      render();
+    }
+
+  }else if(parts[0]==="ACK"){
+    notify("로봇 응답: "+parts.slice(1).join(" "));
+
+  }else if(parts[0]==="LOC"){
+    telemetry.zone=parts[1]+" 구역";
+    render();
+
+  }else if(parts[0]==="ERR"){
+    notify("로봇 오류: "+parts.slice(1).join(" "));
+  }
+}
+
+function numberValue(value){
+  if(value===undefined||value==="NA"||value==="")return null;
+  const number=Number(value);
+  return Number.isFinite(number)?number:null;
+}
+
+let telemetryStoreTimer=0;
+
+async function saveRobotTelemetry(){
+  if(Date.now()-telemetryStoreTimer<10000)return;
+  telemetryStoreTimer=Date.now();
+
+  db.robot_state={
+    id:1,
+    current_zone:telemetry.zone,
+    current_mode:currentPage==="hotwork"?"HOTWORK":"GENERAL",
+    temperature:telemetry.temperature,
+    gas_value:telemetry.gas,
+    distance_cm:telemetry.distance,
+    obstacle:telemetry.obstacle,
+    updated_at:new Date().toISOString()
+  };
+
+  const job=db.hotwork_jobs.find(x=>
+    x.status==="진행 중"&&x.phase!=="점검 완료"
+  );
+
+  if(job){
+    db.environment_readings.unshift({
+      id:uid(),
+      created_by:currentUser?.id,
+      hotwork_id:job.id,
+      zone:telemetry.zone==="-"?job.zone:telemetry.zone,
+      temperature:telemetry.temperature,
+      gas_value:telemetry.gas,
+      distance_cm:telemetry.distance,
+      obstacle:telemetry.obstacle,
+      visit_status:"로봇 수신",
+      source:"Bluetooth micro:bit",
+      measured_at:new Date().toISOString(),
+      created_at:new Date().toISOString()
+    });
+  }
+
+  saveDB();
+}
+
+
+/* Bluetooth 명령 */
+async function sendRobotLine(line){
+  if(!bluetoothRX){
+    notify("먼저 micro:bit를 연결하세요.");
+    return false;
+  }
+
+  const bytes=new TextEncoder().encode(line+"\n");
+
+  txQueue=txQueue.then(async()=>{
+    if(!bluetoothRX)return false;
+
+    for(let index=0;index<bytes.length;index+=20){
+      const chunk=bytes.slice(index,index+20);
+
+      if(bluetoothRX.writeValueWithoutResponse){
+        await bluetoothRX.writeValueWithoutResponse(chunk);
+      }else{
+        await bluetoothRX.writeValue(chunk);
+      }
+    }
     return true;
-  }).catch(error => {
-    console.error("Bluetooth write error:", error);
-    notify("명령 전송 실패: " + error.message);
+  }).catch(error=>{
+    console.error(error);
+    notify("명령 전송 실패: "+error.message);
     return false;
   });
 
@@ -1038,198 +2484,199 @@ function sendRobotLine(line){
 }
 
 
-/* micro:bit에서 오는 데이터 받기 */
-function receiveBluetooth(event){
-  const value = event.target.value;
-  bluetoothBuffer += new TextDecoder().decode(value);
-
-  let index;
-
-  while((index = bluetoothBuffer.indexOf("\n")) >= 0){
-    const line = bluetoothBuffer.slice(0,index).trim();
-    bluetoothBuffer = bluetoothBuffer.slice(index + 1);
-
-    if(line) parseRobotMessage(line);
-  }
-}
-
-function parseRobotMessage(line){
-  const parts = line.split("|");
-
-  if(parts[0] === "TEL"){
-    const temperature = Number(parts[1]);
-    const distance = Number(parts[2]);
-    const obstacle = parts[3] === "1"
-      ? true
-      : parts[3] === "0" ? false : null;
-
-    telemetry = {
-      temperature: Number.isFinite(temperature) ? temperature : null,
-      distance: Number.isFinite(distance) ? distance : null,
-      obstacle,
-      receivedAt: new Date().toISOString()
-    };
-
-    if(currentPage === "robot" || currentPage === "home"){
-      render();
-    }
-
-  }else if(parts[0] === "ACK"){
-    notify("micro:bit 응답: " + parts.slice(1).join(" "));
-
-  }else if(parts[0] === "ERR"){
-    notify("로봇 오류: " + parts.slice(1).join(" "));
-  }
-}
-
-
 /* =================================================
-   마퀸 조종
+   마퀸 방향 조종 추가
 ================================================= */
 
-function startDrive(command){
+function startDrive(direction){
   if(!bluetoothRX){
     notify("먼저 micro:bit를 연결하세요.");
     return;
   }
 
-  if(activeDrive === command) return;
+  if(activeDrive===direction)return;
 
   stopDrive(false);
-  activeDrive = command;
+  activeDrive=direction;
 
-  sendRobotLine(command);
+  sendRobotLine("DRIVE|"+direction+"|"+currentSpeed);
 
-  // 누르고 있는 동안 주기적으로 명령을 보내서
-  // micro:bit의 자동 정지 타이머가 작동하지 않게 한다.
-  driveTimer = setInterval(() => {
-    if(activeDrive === command){
-      sendRobotLine(command);
+  // 버튼을 누르는 동안 keep-alive 명령 전달
+  driveTimer=setInterval(()=>{
+    if(activeDrive===direction){
+      sendRobotLine("DRIVE|"+direction+"|"+currentSpeed);
     }
-  }, 250);
+  },250);
 }
 
-function stopDrive(sendStop = true){
+function stopDrive(sendStop=true){
   if(driveTimer){
     clearInterval(driveTimer);
-    driveTimer = null;
+    driveTimer=null;
   }
 
-  activeDrive = null;
+  activeDrive=null;
 
-  document.querySelectorAll(".drive-btn").forEach(button => {
+  document.querySelectorAll(".drive-btn").forEach(button=>{
     button.classList.remove("pressed");
   });
 
-  if(sendStop && bluetoothRX){
-    sendRobotLine("STOP");
+  if(sendStop&&bluetoothRX){
+    sendRobotLine("DRIVE|STOP|0");
   }
 }
 
 function bindDriveControls(){
-  document.querySelectorAll("[data-drive]").forEach(button => {
-    const command = button.dataset.drive;
+  document.querySelectorAll("[data-drive]").forEach(button=>{
+    const direction=button.dataset.drive;
 
-    button.addEventListener("pointerdown", event => {
+    button.addEventListener("pointerdown",event=>{
       event.preventDefault();
-
-      try{
-        button.setPointerCapture(event.pointerId);
-      }catch(error){}
-
+      try{button.setPointerCapture(event.pointerId);}catch(error){}
       button.classList.add("pressed");
-      startDrive(command);
+      startDrive(direction);
     });
 
-    const release = event => {
+    const release=event=>{
       event.preventDefault();
       stopDrive();
     };
 
-    button.addEventListener("pointerup", release);
-    button.addEventListener("pointercancel", release);
-    button.addEventListener("lostpointercapture", release);
+    button.addEventListener("pointerup",release);
+    button.addEventListener("pointercancel",release);
+    button.addEventListener("lostpointercapture",release);
   });
 
-  $("#speedControl")?.addEventListener("input", event => {
-    currentSpeed = Number(event.target.value);
-    $("#speedValue").textContent = currentSpeed;
-
-    sendRobotLine("SPD|" + currentSpeed);
+  $("#speedControl")?.addEventListener("input",event=>{
+    currentSpeed=Number(event.target.value);
+    $("#speedValue").textContent=currentSpeed;
+    sendRobotLine("SPD|"+currentSpeed);
   });
 
-  $("#stopButton")?.addEventListener("click", () => {
-    stopDrive();
-  });
+  $("#manualStop")?.addEventListener("click",()=>stopDrive());
 
-  $("#connectRobotButton")?.addEventListener(
-    "click",
-    connectRobot
-  );
-
-  $("#disconnectRobotButton")?.addEventListener(
-    "click",
-    disconnectRobot
-  );
+  $("#robotConnect")?.addEventListener("click",connectBluetooth);
+  $("#robotDisconnect")?.addEventListener("click",disconnectBluetooth);
 }
 
+window.addEventListener("blur",()=>stopDrive());
 
-function renderRobot(){
-  $("#mainContent").innerHTML = `
-    ${pageHeader(
-      "MAQUEEN ROBOT CONTROL",
-      "마퀸 로봇 조종",
-      "micro:bit와 블루투스로 연결해 마퀸을 직접 조종합니다."
-    )}
 
-    <div class="warning" style="margin-bottom:13px">
-      처음에는 주변에 장애물이 없는 평평한 바닥에서 낮은 속도로 확인하세요.
-      로봇이 움직이는 동안에는 계속 상태를 살펴보고,
-      조종을 놓으면 정지 버튼도 확인하세요.
+/* 키보드 조종 */
+const keyboardCommands={
+  ArrowUp:"FWD",
+  ArrowDown:"BACK",
+  ArrowLeft:"LEFT",
+  ArrowRight:"RIGHT"
+};
+
+document.addEventListener("keydown",event=>{
+  if(currentPage!=="robot")return;
+  if(event.target.matches("input,textarea,select"))return;
+
+  const direction=keyboardCommands[event.key];
+  if(!direction)return;
+
+  event.preventDefault();
+  startDrive(direction);
+});
+
+document.addEventListener("keyup",event=>{
+  if(keyboardCommands[event.key])stopDrive();
+});
+
+
+/* =================================================
+   로봇 화면
+================================================= */
+
+function robotPanel(){
+  return `
+    <div class="record-top">
+      <div>
+        <b>${bluetoothDevice?"micro:bit 연결됨":"micro:bit 연결 대기"}</b>
+        <div class="meta">${escapeHTML(bluetoothDevice?.name||"Bluetooth UART")}</div>
+      </div>
+      ${statusBadge(bluetoothDevice?"연결":"미연결")}
     </div>
 
-    ${panel("로봇 연결 상태", `
-      <div class="robot-status">
-        <div>
-          <strong>${bluetoothDevice ? "micro:bit 연결됨" : "micro:bit 연결 대기"}</strong>
-          <div class="meta">
-            ${escapeHTML(bluetoothDevice?.name || "Bluetooth UART")}
-          </div>
-        </div>
-        ${badge(
-          bluetoothDevice ? "연결됨" : "미연결",
-          bluetoothDevice ? "good" : "bad"
-        )}
-      </div>
+    <div class="actions">
+      <button class="btn primary" onclick="connectBluetooth()" ${bluetoothDevice?"disabled":""}>
+        블루투스 연결
+      </button>
+      <button class="btn" onclick="disconnectBluetooth()" ${!bluetoothDevice?"disabled":""}>
+        연결 해제
+      </button>
+      ${isAdmin()?`<button class="btn danger" onclick="sendRobotLine('STOP')">정지 명령</button>`:""}
+    </div>
 
+    <div class="sensor-grid" style="margin-top:14px">
+      <div class="sensor">
+        <small>온도</small><strong>${telemetry.temperature??"--"}</strong><em>℃</em>
+      </div>
+      <div class="sensor">
+        <small>가스값</small><strong>${telemetry.gas??"--"}</strong><em>원시값</em>
+      </div>
+      <div class="sensor">
+        <small>초음파</small><strong>${telemetry.distance??"--"}</strong><em>cm</em>
+      </div>
+    </div>
+
+    <div class="meta">
+      HuskyLens 구역: ${escapeHTML(telemetry.huskyZone)}
+      · 현재 구역: ${escapeHTML(telemetry.zone)}
+      · 장애물: ${
+        telemetry.obstacle===null?"미수신":
+        telemetry.obstacle?"감지":"미감지"
+      }
+    </div>
+
+    ${isAdmin()?`
+      <div class="divider"></div>
+      <h3>로봇 명령</h3>
       <div class="actions">
-        <button id="connectRobotButton"
-          class="btn primary"
-          ${bluetoothDevice ? "disabled" : ""}>
-          블루투스 연결
-        </button>
-
-        <button id="disconnectRobotButton"
-          class="btn"
-          ${!bluetoothDevice ? "disabled" : ""}>
-          연결 해제
-        </button>
+        <button class="btn" onclick="sendRobotLine('MODE|GENERAL')">일반 모드</button>
+        <button class="btn" onclick="sendRobotLine('MODE|HOTWORK')">화기 모드</button>
+        <button class="btn" onclick="sendRobotLine('STATUS?')">상태 요청</button>
       </div>
-    `)}
+    `:""}
+
+    <div class="info" style="margin-top:13px">
+      실제 모터 제어와 센서 수신을 위해서는 micro:bit에 UART 프로그램을 올리고
+      센서 및 Maqueen 제어 코드를 연결해야 합니다.
+    </div>
+  `;
+}
+
+function renderRobot(){
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "ROBOT CONTROL",
+      "마퀸 로봇 관리",
+      "micro:bit 블루투스 연결, 직접 조종과 센서 수신 상태를 확인합니다."
+    )}
+
+    <div class="warning">
+      처음에는 주변에 장애물이 없는 평평한 장소에서 낮은 속도로 확인하세요.
+      버튼을 놓으면 정지 명령을 보내고, 연결이 끊기면 micro:bit에서도 정지하도록
+      구성해야 합니다.
+    </div>
 
     <div class="grid two" style="margin-top:13px">
-      ${panel("방향 조종", `
+      ${panel("로봇 연결",robotPanel())}
+
+      ${panel("마퀸 방향 조종",`
         <div class="drive-layout">
           <div>
             <div class="joystick">
               <button class="drive-btn drive-up" data-drive="FWD">▲</button>
               <button class="drive-btn drive-left" data-drive="LEFT">◀</button>
-              <button class="drive-btn drive-stop" id="stopButton">정지</button>
+              <button class="drive-btn drive-center" id="manualStop">정지</button>
               <button class="drive-btn drive-right" data-drive="RIGHT">▶</button>
               <button class="drive-btn drive-down" data-drive="BACK">▼</button>
             </div>
             <p class="note" style="text-align:center">
-              버튼을 누르고 있는 동안 이동합니다.
+              방향 버튼을 누르고 있는 동안 이동합니다.
             </p>
           </div>
 
@@ -1239,56 +2686,18 @@ function renderRobot(){
               <b>MAQUEEN PLUS V2</b>
               <p>Bluetooth UART Control</p>
             </div>
-            <div class="field" style="margin-top:15px">
+            <div class="field" style="margin-top:14px">
               <label>
-                이동 속도
-                <strong id="speedValue">${currentSpeed}</strong>
+                이동 속도 <strong id="speedValue">${currentSpeed}</strong>
               </label>
               <div class="speed-row">
                 <span class="note">느림</span>
-                <input id="speedControl"
-                  type="range" min="40" max="120"
-                  step="5" value="${currentSpeed}">
+                <input id="speedControl" type="range"
+                  min="40" max="120" step="5" value="${currentSpeed}">
                 <span class="note">빠름</span>
               </div>
-              <p class="note">
-                시연을 위해 최대 속도를 120으로 제한했습니다.
-              </p>
             </div>
           </div>
-        </div>
-      `)}
-
-      ${panel("센서 데이터", `
-        <div class="sensor-grid">
-          <div class="sensor">
-            <small>micro:bit 온도</small>
-            <strong>${telemetry.temperature ?? "--"}</strong>
-            <em>℃</em>
-          </div>
-          <div class="sensor">
-            <small>초음파 거리</small>
-            <strong>${telemetry.distance ?? "--"}</strong>
-            <em>cm</em>
-          </div>
-          <div class="sensor">
-            <small>장애물 상태</small>
-            <strong style="font-size:16px">
-              ${telemetry.obstacle === null
-                ? "--"
-                : telemetry.obstacle ? "감지" : "미감지"}
-            </strong>
-            <em>20cm 기준</em>
-          </div>
-        </div>
-
-        <p class="meta">
-          마지막 수신: ${timeText(telemetry.receivedAt)}
-        </p>
-
-        <div class="info" style="margin-top:12px">
-          현재 센서 수신은 micro:bit 온도와 마퀸 초음파 센서를 기준으로 합니다.
-          별도 가스 센서는 핀 연결과 센서 모델을 확인한 후 추가해야 합니다.
         </div>
       `)}
     </div>
@@ -1297,276 +2706,51 @@ function renderRobot(){
   bindDriveControls();
 }
 
-
-/* =================================================
-   작업 현황
-================================================= */
-
-function renderTasks(){
-  const admin = isAdmin();
-
-  const taskRows = [...state.tasks]
-    .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-  $("#mainContent").innerHTML = `
-    ${pageHeader(
-      "WORK STATUS",
-      "작업 현황",
-      "등록된 작업과 진행 상태를 확인합니다."
-    )}
-
-    ${admin ? panel("작업 등록", `
-      <form id="taskForm">
-        <div class="form-grid">
-          <div class="field">
-            <label>작업 담당자</label>
-            <input name="worker" required placeholder="담당자 이름">
-          </div>
-          <div class="field">
-            <label>담당 공정</label>
-            <input name="process" required placeholder="예: 설비 설치">
-          </div>
-          <div class="field">
-            <label>작업 구역</label>
-            <select name="zone">
-              <option>A 구역</option>
-              <option>B 구역</option>
-              <option>C 구역</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>작업 상태</label>
-            <select name="status">
-              <option>예정</option>
-              <option>진행 중</option>
-              <option>휴식 중</option>
-              <option>완료</option>
-            </select>
-          </div>
-          <div class="field wide">
-            <label>작업 메모</label>
-            <textarea name="memo"></textarea>
-          </div>
-        </div>
-        <button class="btn primary" type="submit">작업 등록</button>
-      </form>
-    `) : `
-      <div class="info">
-        작업자는 이 화면에서 작업 현황을 확인할 수 있습니다.
-        작업 등록과 상태 관리는 관리자 계정에서 진행합니다.
-      </div>
-    `}
-
-    <div style="margin-top:13px">
-      ${panel("전체 작업 목록", `
-        ${taskRows.length ? taskRows.map(task => `
-          <div class="record">
-            <div class="record-top">
-              <div>
-                <b>${escapeHTML(task.process)}</b>
-                <div class="meta">
-                  담당자: ${escapeHTML(task.worker)}<br>
-                  구역: ${escapeHTML(task.zone)}<br>
-                  등록: ${timeText(task.createdAt)}
-                </div>
-              </div>
-              ${badge(
-                task.status,
-                task.status === "완료" ? "good" :
-                task.status === "진행 중" ? "blue" : "warn"
-              )}
-            </div>
-            ${task.memo ? `
-              <div class="meta">${escapeHTML(task.memo)}</div>
-            ` : ""}
-            ${admin ? `
-              <div class="actions">
-                <button class="btn"
-                  data-task-status="${task.id}"
-                  data-status="진행 중">진행 중</button>
-                <button class="btn soft"
-                  data-task-status="${task.id}"
-                  data-status="완료">완료</button>
-                <button class="btn danger"
-                  data-task-delete="${task.id}">삭제</button>
-              </div>
-            ` : ""}
-          </div>
-        `).join("") : `
-          <div class="empty">등록된 작업이 없습니다.</div>
-        `}
-      `)}
-    </div>
-  `;
-
-  $("#taskForm")?.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const f = Object.fromEntries(new FormData(event.currentTarget));
-
-    state.tasks.unshift({
-      id: uid(),
-      worker: String(f.worker).trim(),
-      process: String(f.process).trim(),
-      zone: f.zone,
-      status: f.status,
-      memo: String(f.memo || "").trim(),
-      createdAt: new Date().toISOString()
-    });
-
-    saveState();
-    notify("작업을 등록했습니다.");
-    renderTasks();
-  });
+function bindRobotPanelControls(){
+  // 관리자 내부 화면에서도 조종 패널의 기존 버튼 사용
 }
-
-
-/* 작업 상태 / 삭제 */
-document.addEventListener("click", event => {
-  const statusButton = event.target.closest("[data-task-status]");
-  if(statusButton && isAdmin()){
-    const task = state.tasks.find(
-      item => item.id === statusButton.dataset.taskStatus
-    );
-
-    if(task){
-      task.status = statusButton.dataset.status;
-      saveState();
-      renderTasks();
-      notify("작업 상태를 변경했습니다.");
-    }
-  }
-
-  const deleteButton = event.target.closest("[data-task-delete]");
-  if(deleteButton && isAdmin()){
-    if(!confirm("이 작업 기록을 삭제할까요?")) return;
-
-    state.tasks = state.tasks.filter(
-      item => item.id !== deleteButton.dataset.taskDelete
-    );
-
-    saveState();
-    renderTasks();
-    notify("작업을 삭제했습니다.");
-  }
-});
 
 
 /* =================================================
-   공지사항
+   기록
 ================================================= */
 
-function renderNoticeList(items, admin){
-  if(!items.length){
-    return `<div class="empty">등록된 공지사항이 없습니다.</div>`;
-  }
+function historyContent(){
+  const all=[
+    ...db.activity_logs.map(item=>({
+      time:item.created_at,
+      type:item.category,
+      detail:item.detail
+    })),
+    ...db.environment_readings.map(item=>({
+      time:item.measured_at,
+      type:"환경 측정",
+      detail:
+        item.zone+" / 온도 "+(item.temperature??"-")+
+        " / 가스 "+(item.gas_value??"-")
+    }))
+  ].sort((a,b)=>new Date(b.time)-new Date(a.time));
 
-  return items.map(item => `
-    <div class="record">
-      <div class="record-top">
-        <div>
-          <b>${escapeHTML(item.title)}</b>
-          <div class="meta">${timeText(item.createdAt)}</div>
-        </div>
-        ${item.pinned
-          ? badge("중요 공지","warn")
-          : badge("공지","blue")}
-      </div>
-
-      <div style="font-size:13px;line-height:1.8;margin-top:11px">
-        ${escapeHTML(item.content).replace(/\n/g,"<br>")}
-      </div>
-
-      ${admin ? `
-        <div class="actions">
-          <button class="btn danger"
-            data-notice-delete="${item.id}">
-            공지 삭제
-          </button>
-        </div>
-      ` : ""}
-    </div>
-  `).join("");
-}
-
-function renderNotices(){
-  const admin = isAdmin();
-
-  const sorted = [...state.notices].sort((a,b) => {
-    if(a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-    return new Date(b.createdAt) - new Date(a.createdAt);
-  });
-
-  $("#mainContent").innerHTML = `
-    ${pageHeader(
-      "NOTICE BOARD",
-      "공지사항",
-      "관리자가 전달한 현장 공지와 안내 내용을 확인합니다."
-    )}
-
-    ${admin ? panel("새 공지사항 등록", `
-      <form id="noticeForm">
-        <div class="field">
-          <label>공지 제목</label>
-          <input name="title" required maxlength="100"
-            placeholder="공지 제목을 입력하세요">
-        </div>
-        <div class="field">
-          <label>공지 내용</label>
-          <textarea name="content" required maxlength="3000"
-            placeholder="전달할 내용을 입력하세요."></textarea>
-        </div>
-        <label style="font-size:13px;display:flex;gap:8px;align-items:center">
-          <input name="pinned" type="checkbox"
-            style="width:18px;min-height:18px">
-          중요 공지로 고정
-        </label>
-        <div class="actions">
-          <button class="btn primary" type="submit">공지 등록</button>
-        </div>
-      </form>
-    `) : ""}
-
-    <div style="margin-top:13px">
-      ${panel("전체 공지사항", renderNoticeList(sorted, admin))}
-    </div>
-  `;
-
-  $("#noticeForm")?.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    const f = Object.fromEntries(new FormData(form));
-
-    state.notices.unshift({
-      id: uid(),
-      title: String(f.title || "").trim(),
-      content: String(f.content || "").trim(),
-      pinned: form.elements.pinned.checked,
-      createdAt: new Date().toISOString(),
-      createdBy: currentUserId
-    });
-
-    saveState();
-    notify("공지사항을 등록했습니다.");
-    renderNotices();
-  });
-}
-
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-notice-delete]");
-  if(!button || !isAdmin()) return;
-
-  if(!confirm("이 공지사항을 삭제할까요?")) return;
-
-  state.notices = state.notices.filter(
-    item => item.id !== button.dataset.noticeDelete
+  return table(
+    ["기록 시각","종류","내용"],
+    all.slice(0,100).map(item=>row([
+      timestamp(item.time),
+      escapeHTML(item.type),
+      escapeHTML(item.detail)
+    ]))
   );
+}
 
-  saveState();
-  renderNotices();
-  notify("공지사항을 삭제했습니다.");
-});
+function renderHistory(){
+  $("#mainContent").innerHTML=`
+    ${pageHeader(
+      "ACTIVITY LOG",
+      "전체 기록",
+      "작업·환경 측정·배송·로봇 임무 기록을 확인합니다."
+    )}
+    ${panel("활동 이력",historyContent())}
+  `;
+}
 
 
 /* =================================================
@@ -1574,146 +2758,129 @@ document.addEventListener("click", event => {
 ================================================= */
 
 function renderAccount(){
-  const user = currentUser();
+  const profile=currentProfile;
 
-  $("#mainContent").innerHTML = `
+  $("#mainContent").innerHTML=`
     ${pageHeader(
       "MY ACCOUNT",
-      "내 계정",
-      "개인 정보와 비밀번호를 수정할 수 있습니다."
+      "내 계정 관리",
+      "개인 정보와 로그인 비밀번호를 관리합니다."
     )}
 
     <div class="grid two">
-      ${panel("개인 정보 수정", `
-        <form id="profileForm">
+      ${panel("프로필 정보 수정",`
+        <form id="profileEditForm">
           <div class="field">
-            <label>로그인 아이디</label>
-            <input value="${escapeHTML(user.loginId)}" readonly>
+            <label>자동 발급 로그인 아이디</label>
+            <input value="${escapeHTML(profile.login_id||"")}" readonly>
           </div>
-
           <div class="field">
             <label>실명</label>
-            <input name="fullName" required maxlength="40"
-              value="${escapeHTML(user.fullName)}">
+            <input name="full_name" maxlength="40" required
+              value="${escapeHTML(profile.full_name||"")}">
           </div>
-
           <div class="field">
             <label>현장 내 담당 역할</label>
-            <select name="jobTitle" required>
+            <select name="job_title" required>
               ${[
-                "작업자",
-                "안전관리 담당",
-                "설비 담당",
-                "장비·로봇 담당",
-                "현장 관리자"
-              ].map(role => `
-                <option value="${role}"
-                  ${user.jobTitle === role ? "selected" : ""}>
-                  ${role}
+                "작업자","안전관리 담당","설비 담당",
+                "장비·로봇 담당","현장 관리자"
+              ].map(value=>`
+                <option value="${value}" ${profile.job_title===value?"selected":""}>
+                  ${value}
                 </option>
               `).join("")}
             </select>
           </div>
-
           <div class="field">
             <label>소속</label>
-            <input name="team" required maxlength="60"
-              value="${escapeHTML(user.team)}">
+            <input name="team" maxlength="60" required
+              value="${escapeHTML(profile.team||"")}">
           </div>
-
           <div class="field">
             <label>시스템 권한</label>
-            <input value="${user.systemRole === "admin" ? "관리자" : "작업자"}"
-              readonly>
+            <input value="${profile.role==="admin"?"관리자":"작업자"}" readonly>
           </div>
-
-          <button class="btn primary" type="submit">정보 저장</button>
+          <button class="btn primary">프로필 저장</button>
         </form>
       `)}
 
-      ${panel("비밀번호 변경", `
-        <form id="passwordForm">
+      ${panel("비밀번호 변경",`
+        <form id="passwordEditForm">
           <div class="field">
             <label>현재 비밀번호</label>
-            <input name="oldPassword" type="password" required>
+            <input type="password" name="current_password" required>
           </div>
           <div class="field">
             <label>새 비밀번호</label>
-            <input name="newPassword" type="password"
-              minlength="8" required>
+            <input type="password" name="new_password" minlength="8" required>
           </div>
           <div class="field">
             <label>새 비밀번호 확인</label>
-            <input name="confirmPassword" type="password"
-              minlength="8" required>
+            <input type="password" name="confirm_password" minlength="8" required>
           </div>
-          <button class="btn primary" type="submit">비밀번호 변경</button>
+          <button class="btn primary">비밀번호 변경</button>
         </form>
 
         <div class="divider"></div>
         <div class="info">
-          로그인 아이디는 자동 발급되므로 변경할 수 없습니다.
+          로그인 아이디와 시스템 권한은 본인이 직접 변경할 수 없습니다.
         </div>
       `)}
     </div>
   `;
 
-
-  $("#profileForm").onsubmit = event => {
+  $("#profileEditForm").onsubmit=event=>{
     event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
 
-    const f = Object.fromEntries(new FormData(event.currentTarget));
+    profile.full_name=String(f.full_name||"").trim();
+    profile.job_title=String(f.job_title||"").trim();
+    profile.team=String(f.team||"").trim();
 
-    user.fullName = String(f.fullName || "").trim();
-    user.jobTitle = String(f.jobTitle || "").trim();
-    user.team = String(f.team || "").trim();
+    saveDB();
 
-    saveState();
+    $("#userName").textContent=profile.full_name;
+    $("#userRole").textContent=
+      profile.role==="admin"?"관리자":profile.job_title;
 
-    $("#userName").textContent = user.fullName;
-    $("#userRole").textContent =
-      user.systemRole === "admin" ? "관리자" : user.jobTitle;
-
-    notify("계정 정보를 수정했습니다.");
+    notify("프로필 정보를 수정했습니다.");
     renderAccount();
   };
 
-
-  $("#passwordForm").onsubmit = async event => {
+  $("#passwordEditForm").onsubmit=async event=>{
     event.preventDefault();
 
-    const f = Object.fromEntries(new FormData(event.currentTarget));
+    const f=Object.fromEntries(new FormData(event.currentTarget));
 
-    if(f.newPassword.length < 8){
+    if(f.new_password.length<8){
       notify("새 비밀번호는 8자 이상이어야 합니다.");
       return;
     }
 
-    if(f.newPassword !== f.confirmPassword){
+    if(f.new_password!==f.confirm_password){
       notify("새 비밀번호가 서로 일치하지 않습니다.");
       return;
     }
 
     try{
-      const oldHash = await hashPassword(
-        f.oldPassword,
-        user.passwordSalt
+      const currentHash=await makePasswordHash(
+        f.current_password,profile.password_salt
       );
 
-      if(oldHash.hash !== user.passwordHash){
+      if(currentHash.hash!==profile.password_hash){
         throw new Error("현재 비밀번호가 올바르지 않습니다.");
       }
 
-      const newHash = await hashPassword(f.newPassword);
+      const next=await makePasswordHash(f.new_password);
 
-      user.passwordSalt = newHash.salt;
-      user.passwordHash = newHash.hash;
+      profile.password_salt=next.salt;
+      profile.password_hash=next.hash;
 
-      saveState();
+      saveDB();
       event.currentTarget.reset();
 
       notify("비밀번호를 변경했습니다.");
-
     }catch(error){
       notify(error.message);
     }
@@ -1722,52 +2889,34 @@ function renderAccount(){
 
 
 /* =================================================
-   키보드 방향키 지원
+   하드웨어 연결 표시
 ================================================= */
 
-const keyboardCommands = {
-  ArrowUp: "FWD",
-  ArrowDown: "BACK",
-  ArrowLeft: "LEFT",
-  ArrowRight: "RIGHT"
-};
-
-document.addEventListener("keydown", event => {
-  if(currentPage !== "robot") return;
-  if(event.target.matches("input,textarea,select")) return;
-
-  const command = keyboardCommands[event.key];
-  if(!command) return;
-
-  event.preventDefault();
-  startDrive(command);
-});
-
-document.addEventListener("keyup", event => {
-  if(keyboardCommands[event.key]){
-    stopDrive();
-  }
-});
-
-window.addEventListener("blur", () => stopDrive());
+$("#bleButton").onclick=connectBluetooth;
 
 
 /* =================================================
-   시작
+   최초 실행
 ================================================= */
 
-(function startup(){
-  if(currentUser()){
-    showApp();
-  }else{
-    currentUserId = null;
+async function startup(){
+  const sessionId=localStorage.getItem(SESSION_KEY);
+
+  if(sessionId){
+    const profile=db.profiles.find(x=>x.id===sessionId);
+    if(profile&&profile.is_active){
+      await enterApp(profile);
+      return;
+    }
     localStorage.removeItem(SESSION_KEY);
-    $("#authView").classList.remove("hidden");
-    $("#appView").classList.add("hidden");
   }
 
-  updateBluetoothStatus();
-})();
+  $("#authView").classList.remove("hidden");
+  $("#appView").classList.add("hidden");
+}
+
+startup();
+
 </script>
 </body>
 </html>
