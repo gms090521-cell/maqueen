@@ -640,20 +640,15 @@ td { line-height: 1.5; }
 <script>
 /* =========================================================
    SAFE-ROVER 설정
+   관리자 진입 비밀번호는 여기서 변경
    ========================================================= */
 
 const CONFIG = {
   APP_NAME: "SAFE-ROVER",
-
-  // 관리자 가입 시에만 필요한 인증번호
-  ADMIN_SETUP_CODE: "ROVER-ADMIN-2026"
+  ADMIN_ACCESS_PASSWORD: "ROVER-ADMIN-2026"
 };
 
 const STORAGE_KEY = "SAFE_ROVER_LOCAL_APP_V1";
-
-/* =========================================================
-   작업 점검 항목
-   ========================================================= */
 
 const COMMON_WORK_STEPS = [
   "작업 내용과 담당자 및 작업 범위 확인",
@@ -727,9 +722,18 @@ function loadState() {
 }
 
 let state = loadState();
+
+/*
+  브라우저를 다시 열면 역할 선택 화면부터 시작.
+  계정과 작업 데이터는 유지하고 로그인 세션만 초기화.
+*/
+state.sessionId = null;
+
 let activeView = "home";
-let authMode = "login";
 let activeTaskId = null;
+let entryScreen = "portal";
+let selectedWorkerId = null;
+let adminUnlocked = false;
 
 function saveState() {
   try {
@@ -783,7 +787,7 @@ function currentUser() {
 }
 
 function isAdmin() {
-  return currentUser()?.role === "관리자";
+  return adminUnlocked && currentUser()?.role === "관리자";
 }
 
 function addHistory(action, detail) {
@@ -847,7 +851,7 @@ function requireAdmin() {
 }
 
 /* =========================================================
-   기존 화기 작업 데이터를 통합 작업 목록으로 이전
+   기존 화기 작업 데이터 이전
    ========================================================= */
 
 function migrateLegacyWorkData() {
@@ -934,6 +938,7 @@ function migrateLegacyWorkData() {
 }
 
 migrateLegacyWorkData();
+saveState();
 
 /* =========================================================
    비밀번호 해시
@@ -956,99 +961,68 @@ async function hashPassword(password) {
 }
 
 /* =========================================================
-   로그인 및 회원가입
+   최초 진입 화면
    ========================================================= */
 
-function renderAuth() {
-  const isLogin = authMode === "login";
+function renderEntryScreen() {
+  switch (entryScreen) {
+    case "portal":
+      return renderPortalHome();
 
+    case "admin-login":
+      return renderAdminLogin();
+
+    case "worker-question":
+      return renderWorkerQuestion();
+
+    case "worker-list":
+      return renderWorkerList();
+
+    case "worker-login":
+      return renderWorkerLogin();
+
+    case "worker-register":
+      return renderWorkerRegister();
+
+    default:
+      return renderPortalHome();
+  }
+}
+
+function renderPortalHome() {
   return `
     <div class="auth-page">
       <div class="auth-card">
         <div class="brand">SAFE-ROVER</div>
         <div class="brand-sub">현장 작업 및 안전 관리 시스템</div>
 
-        <div class="auth-title">${isLogin ? "로그인" : "회원가입"}</div>
+        <div class="auth-title">접속 유형 선택</div>
+
         <p class="muted small">
-          ${isLogin
-            ? "이름과 비밀번호를 입력해 접속합니다."
-            : "기본 정보를 입력해 간편하게 계정을 생성합니다."}
+          이용할 계정 유형을 선택해 주세요.
         </p>
 
-        <form id="authForm" data-form="${isLogin ? "login" : "signup"}">
-
-          <div class="form-group">
-            <label>이름</label>
-            <input name="name" required maxlength="30"
-              autocomplete="username"
-              placeholder="이름을 입력하세요">
-          </div>
-
-          ${!isLogin ? `
-            <div class="form-group">
-              <label>소속 / 팀</label>
-              <input name="team" required maxlength="40"
-                placeholder="예: 안전관리팀">
-            </div>
-
-            <div class="form-group">
-              <label>계정 유형</label>
-              <select name="accountType" data-action="signup-role">
-                <option value="작업자">일반 작업자</option>
-                <option value="관리자">관리자</option>
-              </select>
-            </div>
-
-            <div id="adminSignupFields" class="hidden">
-              <div class="warning-box">
-                관리자 계정 등록을 위해 관리자 인증번호가 필요합니다.
-              </div>
-
-              <div class="form-group">
-                <label>관리자 인증번호</label>
-                <input name="adminCode"
-                  id="adminCodeInput"
-                  type="password"
-                  autocomplete="off"
-                  placeholder="관리자 인증번호 입력">
-              </div>
-            </div>
-          ` : ""}
-
-          <div class="form-group">
-            <label>비밀번호</label>
-            <input name="password" type="password" required minlength="4"
-              autocomplete="${isLogin ? "current-password" : "new-password"}"
-              placeholder="4자 이상 입력">
-          </div>
-
-          ${!isLogin ? `
-            <div class="form-group">
-              <label>비밀번호 확인</label>
-              <input name="passwordConfirm" type="password"
-                required minlength="4"
-                autocomplete="new-password"
-                placeholder="비밀번호를 다시 입력">
-            </div>
-          ` : ""}
-
-          <button class="primary-btn full-btn" type="submit">
-            ${isLogin ? "로그인" : "회원가입"}
+        <div class="form-group">
+          <button
+            class="primary-btn full-btn"
+            style="padding:15px;"
+            data-action="enter-admin">
+            관리자용
           </button>
-        </form>
+        </div>
 
-        <div class="auth-switch">
-          ${isLogin
-            ? `계정이 없나요?
-               <button class="plain-btn" data-action="auth-mode" data-mode="signup">회원가입</button>`
-            : `이미 계정이 있나요?
-               <button class="plain-btn" data-action="auth-mode" data-mode="login">로그인</button>`}
+        <div class="form-group">
+          <button
+            class="secondary-btn full-btn"
+            style="padding:15px;"
+            data-action="enter-worker">
+            작업자용
+          </button>
         </div>
 
         <div class="auth-notice">
-          일반 작업자는 관리자 인증번호 없이 가입할 수 있습니다.
-          관리자 계정으로 가입할 때만 관리자 인증번호가 필요합니다.
-          계정과 데이터는 현재 브라우저에 저장됩니다.
+          관리자용은 설정된 관리자 비밀번호를 입력해야 합니다.<br>
+          작업자용은 최초 1회 기본정보를 등록한 뒤 이름을 선택해 로그인합니다.
         </div>
       </div>
     </div>
@@ -1056,7 +1030,287 @@ function renderAuth() {
 }
 
 /* =========================================================
-   Bluetooth LE UART 설정
+   관리자 비밀번호 진입
+   ========================================================= */
+
+function renderAdminLogin() {
+  return `
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="brand">SAFE-ROVER</div>
+        <div class="brand-sub">관리자 접속</div>
+
+        <div class="auth-title">관리자 인증</div>
+
+        <p class="muted small">
+          관리자 비밀번호를 입력해 주세요.
+        </p>
+
+        <form data-form="admin-login">
+          <div class="form-group">
+            <label>관리자 비밀번호</label>
+            <input name="adminPassword"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="관리자 비밀번호 입력">
+          </div>
+
+          <button class="primary-btn full-btn" type="submit">
+            관리자 접속
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          <button class="plain-btn" data-action="back-portal">
+            처음 화면으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   작업자: 등록 여부 확인
+   ========================================================= */
+
+function renderWorkerQuestion() {
+  return `
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="brand">SAFE-ROVER</div>
+        <div class="brand-sub">작업자 접속</div>
+
+        <div class="auth-title">기본정보 등록 확인</div>
+
+        <p class="muted small">
+          이전에 SAFE-ROVER에 기본정보를 등록한 적이 있나요?
+        </p>
+
+        <div class="form-group">
+          <button
+            class="primary-btn full-btn"
+            data-action="worker-already">
+            네, 등록했어요
+          </button>
+        </div>
+
+        <div class="form-group">
+          <button
+            class="secondary-btn full-btn"
+            data-action="worker-first">
+            아니요, 처음이에요
+          </button>
+        </div>
+
+        <div class="auth-notice">
+          처음 이용하는 경우 기본정보를 등록하면 됩니다.
+          이미 등록한 경우에는 이름을 선택하고 비밀번호로 로그인합니다.
+        </div>
+
+        <div class="auth-switch">
+          <button class="plain-btn" data-action="back-portal">
+            처음 화면으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   작업자: 등록된 사용자 목록
+   ========================================================= */
+
+function renderWorkerList() {
+  const workers = state.users
+    .filter(user => user.role !== "관리자")
+    .sort((a,b) => a.name.localeCompare(b.name, "ko"));
+
+  return `
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="brand">SAFE-ROVER</div>
+        <div class="brand-sub">작업자 로그인</div>
+
+        <div class="auth-title">작업자 선택</div>
+
+        <p class="muted small">
+          등록된 이름 중 본인의 계정을 선택해 주세요.
+        </p>
+
+        ${
+          workers.length
+            ? workers.map(worker => `
+              <button
+                type="button"
+                class="secondary-btn full-btn"
+                style="margin-bottom:9px; text-align:left; padding:13px;"
+                data-action="choose-worker"
+                data-id="${worker.id}">
+                <b>${escapeHTML(worker.name)}</b>
+                <span class="muted small">
+                  · ${escapeHTML(worker.team || "소속 미등록")}
+                </span>
+              </button>
+            `).join("")
+            : emptyState("아직 등록된 작업자 계정이 없습니다. 처음 이용하는 작업자는 기본정보를 등록해 주세요.")
+        }
+
+        <hr>
+
+        <button
+          class="secondary-btn full-btn"
+          data-action="worker-first">
+          새 작업자 기본정보 등록
+        </button>
+
+        <div class="auth-switch">
+          <button class="plain-btn" data-action="back-worker-question">
+            이전 화면
+          </button>
+          <button class="plain-btn" data-action="back-portal">
+            처음 화면
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   작업자: 선택한 계정 로그인
+   ========================================================= */
+
+function renderWorkerLogin() {
+  const worker = state.users.find(user =>
+    user.id === selectedWorkerId &&
+    user.role !== "관리자"
+  );
+
+  if (!worker) {
+    entryScreen = "worker-list";
+    return renderWorkerList();
+  }
+
+  return `
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="brand">SAFE-ROVER</div>
+        <div class="brand-sub">작업자 로그인</div>
+
+        <div class="auth-title">${escapeHTML(worker.name)}</div>
+
+        <p class="muted small">
+          ${escapeHTML(worker.team || "소속 미등록")}
+        </p>
+
+        <form data-form="worker-login">
+          <div class="form-group">
+            <label>비밀번호</label>
+            <input name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="비밀번호 입력"
+              autofocus>
+          </div>
+
+          <button class="primary-btn full-btn" type="submit">
+            로그인
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          <button class="plain-btn" data-action="worker-list">
+            다른 계정 선택
+          </button>
+          <button class="plain-btn" data-action="back-portal">
+            처음 화면
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   작업자: 최초 기본정보 등록
+   ========================================================= */
+
+function renderWorkerRegister() {
+  return `
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="brand">SAFE-ROVER</div>
+        <div class="brand-sub">작업자 기본정보 등록</div>
+
+        <div class="auth-title">처음 등록하기</div>
+
+        <p class="muted small">
+          한 번 등록하면 다음부터는 이름을 선택하고 로그인하면 됩니다.
+        </p>
+
+        <form data-form="worker-register">
+          <div class="form-group">
+            <label>이름</label>
+            <input name="name"
+              required
+              maxlength="30"
+              autocomplete="name"
+              placeholder="실명을 입력하세요">
+          </div>
+
+          <div class="form-group">
+            <label>소속 / 팀</label>
+            <input name="team"
+              required
+              maxlength="40"
+              placeholder="예: 안전관리팀">
+          </div>
+
+          <div class="form-group">
+            <label>로그인 비밀번호</label>
+            <input name="password"
+              type="password"
+              required
+              minlength="4"
+              autocomplete="new-password"
+              placeholder="4자 이상 입력">
+          </div>
+
+          <div class="form-group">
+            <label>비밀번호 확인</label>
+            <input name="passwordConfirm"
+              type="password"
+              required
+              minlength="4"
+              autocomplete="new-password"
+              placeholder="비밀번호를 다시 입력">
+          </div>
+
+          <button class="primary-btn full-btn" type="submit">
+            기본정보 등록
+          </button>
+        </form>
+
+        <div class="auth-notice">
+          일반 작업자 등록에는 별도의 가입 인증번호가 필요하지 않습니다.
+        </div>
+
+        <div class="auth-switch">
+          <button class="plain-btn" data-action="back-worker-question">
+            이전 화면
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   Bluetooth LE UART
    ========================================================= */
 
 const BLE_UART_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
@@ -1536,7 +1790,7 @@ async function sendRobotTaskEvent(task, eventType) {
 }
 
 /* =========================================================
-   공통 메뉴 및 앱 레이아웃
+   메뉴
    ========================================================= */
 
 const NAV_ITEMS = [
@@ -1590,6 +1844,7 @@ function viewTitle() {
     const found = group.items.find(item => item[0] === activeView);
     if (found) return found[1];
   }
+
   return "SAFE-ROVER";
 }
 
@@ -1598,7 +1853,7 @@ function render() {
   const user = currentUser();
 
   if (!user) {
-    app.innerHTML = renderAuth();
+    app.innerHTML = renderEntryScreen();
     return;
   }
 
@@ -1706,6 +1961,18 @@ function renderHome() {
     .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
     .slice(0,3);
 
+  const user = currentUser();
+
+  const myTasks = state.tasks
+    .filter(item =>
+      item.assignee === user.name ||
+      item.createdBy === user.id
+    )
+    .sort((a,b) =>
+      new Date(b.createdAt) - new Date(a.createdAt)
+    )
+    .slice(0,4);
+
   return `
     ${pageHeading(
       "현장 안전 대시보드",
@@ -1715,7 +1982,8 @@ function renderHome() {
     <div class="card" style="margin-bottom:18px;">
       <h2 class="card-title">작업 바로 시작하기</h2>
       <p class="small muted">
-        작업 등록부터 안전 점검 및 진행 상황까지 한 화면에서 관리합니다.
+        작업 등록부터 기본 안전 점검, 화기 작업 추가 점검까지
+        한 화면에서 진행할 수 있습니다.
       </p>
       <button class="primary-btn" data-view="general">
         작업 시작하기
@@ -1752,6 +2020,33 @@ function renderHome() {
 
     <div class="dashboard-grid">
       <div class="card">
+        <h2 class="card-title">내 작업</h2>
+
+        ${
+          myTasks.length
+            ? myTasks.map(item => `
+              <div class="list-card">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <div class="list-main">${escapeHTML(item.title)}</div>
+                  ${badge(item.status)}
+                </div>
+
+                <div class="list-meta">
+                  ${escapeHTML(item.workType || "일반 작업")} ·
+                  ${escapeHTML(item.location || "위치 미입력")}<br>
+                  ${formatDate(item.createdAt)}
+                </div>
+              </div>
+            `).join("")
+            : emptyState("아직 등록한 작업이 없습니다.")
+        }
+
+        <button class="secondary-btn section-gap" data-view="general">
+          작업 관리로 이동
+        </button>
+      </div>
+
+      <div class="card">
         <h2 class="card-title">최근 작업</h2>
 
         ${
@@ -1772,7 +2067,7 @@ function renderHome() {
         }
 
         <button class="secondary-btn section-gap" data-view="general">
-          작업 관리
+          전체 작업 확인
         </button>
       </div>
 
@@ -1818,17 +2113,6 @@ function renderHome() {
           전체 이력 확인
         </button>
       </div>
-
-      <div class="card">
-        <h2 class="card-title">빠른 메뉴</h2>
-        <div class="list-actions" style="flex-direction:column;align-items:stretch;">
-          <button class="secondary-btn" data-view="general">작업 시작 및 점검</button>
-          <button class="secondary-btn" data-view="supplies">물품 요청 등록</button>
-          <button class="secondary-btn" data-view="missions">임무 관리</button>
-          <button class="secondary-btn" data-view="environment">환경 측정 기록</button>
-          <button class="secondary-btn" data-view="facility">시설 점검 기록</button>
-        </div>
-      </div>
     </div>
   `;
 }
@@ -1845,6 +2129,7 @@ function renderWorkChecks(item, steps, groupName, title) {
   return `
     <div class="section-gap">
       <b class="small">${escapeHTML(title)}</b>
+
       <div class="checklist section-gap">
         ${steps.map((step, index) => `
           <button
@@ -1854,9 +2139,7 @@ function renderWorkChecks(item, steps, groupName, title) {
             data-group="${groupName}"
             data-index="${index}"
             ${item.status === "완료" ? "disabled" : ""}>
-            <span class="check-mark">
-              ${checks[index] ? "✓" : "○"}
-            </span>
+            <span class="check-mark">${checks[index] ? "✓" : "○"}</span>
             <span>${escapeHTML(step)}</span>
           </button>
         `).join("")}
@@ -2705,7 +2988,7 @@ function renderAdmin() {
     return `
       ${pageHeading("관리자 관리", "관리자 전용 메뉴입니다.")}
       <div class="card">
-        ${emptyState("관리자 계정으로 로그인해야 접근할 수 있습니다.")}
+        ${emptyState("관리자 비밀번호를 입력해야 접근할 수 있습니다.")}
       </div>
     `;
   }
@@ -2816,14 +3099,14 @@ function renderAdmin() {
 
     <div class="warning-box section-gap">
       이 앱은 별도 서버나 클라우드 데이터베이스를 사용하지 않습니다.
-      관리자 권한도 현재 브라우저 안에서만 적용됩니다.
+      계정과 기록은 현재 브라우저에 저장됩니다.
       다른 기기에서 동일 계정과 기록을 공유하려면 별도 서버가 필요합니다.
     </div>
   `;
 }
 
 /* =========================================================
-   폼 제출 처리
+   로그인 및 회원가입 폼 처리
    ========================================================= */
 
 document.addEventListener("submit", async event => {
@@ -2834,54 +3117,55 @@ document.addEventListener("submit", async event => {
 
   const formType = form.dataset.form;
   const data = Object.fromEntries(new FormData(form).entries());
-  const user = currentUser();
 
   try {
-    /* 로그인 */
-    if (formType === "login") {
-      const name = String(data.name || "").trim();
-      const password = String(data.password || "");
+    /* 관리자 비밀번호 인증 */
+    if (formType === "admin-login") {
+      const password = String(data.adminPassword || "");
 
-      const passwordHash = await hashPassword(password);
-
-      const found = state.users.find(item =>
-        item.name.toLowerCase() === name.toLowerCase() &&
-        item.passwordHash === passwordHash
-      );
-
-      if (!found) {
-        alert("이름 또는 비밀번호가 올바르지 않습니다.");
+      if (password !== CONFIG.ADMIN_ACCESS_PASSWORD) {
+        alert("관리자 비밀번호가 올바르지 않습니다.");
         return;
       }
 
-      state.sessionId = found.id;
-      found.lastLoginAt = nowISO();
+      let adminUser = state.users.find(user =>
+        user.role === "관리자"
+      );
 
-      addHistory("로그인", "시스템에 로그인했습니다.");
-      saveState();
+      if (!adminUser) {
+        adminUser = {
+          id: uid(),
+          name: "관리자",
+          team: "관리자",
+          role: "관리자",
+          passwordHash: await hashPassword(CONFIG.ADMIN_ACCESS_PASSWORD),
+          createdAt: nowISO(),
+          lastLoginAt: nowISO()
+        };
+
+        state.users.push(adminUser);
+      }
+
+      adminUser.lastLoginAt = nowISO();
+
+      state.sessionId = adminUser.id;
+      adminUnlocked = true;
+
+      addHistory("관리자 접속", "관리자 비밀번호 인증 후 접속했습니다.");
 
       activeView = "home";
+      saveState();
       render();
+
       return;
     }
 
-    /* =====================================================
-       회원가입
-       일반 작업자: 이름 + 소속 + 비밀번호 + 확인
-       관리자: 위 항목 + 관리자 인증번호
-       ===================================================== */
-
-    if (formType === "signup") {
+    /* 작업자 기본정보 등록 */
+    if (formType === "worker-register") {
       const name = String(data.name || "").trim();
       const team = String(data.team || "").trim();
-
-      const accountType = data.accountType === "관리자"
-        ? "관리자"
-        : "작업자";
-
       const password = String(data.password || "");
       const passwordConfirm = String(data.passwordConfirm || "");
-      const adminCode = String(data.adminCode || "");
 
       if (!name || !team) {
         alert("이름과 소속을 입력해 주세요.");
@@ -2898,57 +3182,83 @@ document.addEventListener("submit", async event => {
         return;
       }
 
-      // 관리자 계정으로 가입하는 경우에만 인증번호 확인
-      if (
-        accountType === "관리자" &&
-        adminCode !== CONFIG.ADMIN_SETUP_CODE
-      ) {
-        alert("관리자 인증번호가 올바르지 않습니다.");
-        return;
-      }
-
-      const duplicate = state.users.some(item =>
-        item.name.toLowerCase() === name.toLowerCase()
+      const duplicate = state.users.some(user =>
+        user.name.toLowerCase() === name.toLowerCase()
       );
 
       if (duplicate) {
-        alert("이미 등록된 이름입니다. 기존 계정으로 로그인해 주세요.");
+        alert("이미 등록된 이름입니다. 기존 계정 목록에서 본인을 선택해 주세요.");
+        entryScreen = "worker-list";
+        render();
         return;
       }
 
-      const userItem = {
+      const worker = {
         id: uid(),
         name,
         team,
-        role: accountType,
+        role: "작업자",
         passwordHash: await hashPassword(password),
         createdAt: nowISO(),
         lastLoginAt: nowISO()
       };
 
-      state.users.push(userItem);
-      state.sessionId = userItem.id;
+      state.users.push(worker);
+      state.sessionId = worker.id;
+      selectedWorkerId = worker.id;
 
-      addHistory(
-        "회원가입",
-        `${name} 계정을 생성했습니다. (${accountType})`
-      );
+      adminUnlocked = false;
 
-      saveState();
+      addHistory("작업자 기본정보 등록", `${name} (${team})`);
 
       activeView = "home";
+      saveState();
       render();
 
-      alert(
-        accountType === "관리자"
-          ? "관리자 계정이 생성되었습니다."
-          : "회원가입이 완료되었습니다."
+      alert("기본정보 등록이 완료되었습니다.");
+      return;
+    }
+
+    /* 작업자 로그인 */
+    if (formType === "worker-login") {
+      const worker = state.users.find(user =>
+        user.id === selectedWorkerId &&
+        user.role !== "관리자"
       );
+
+      if (!worker) {
+        alert("선택한 작업자 계정을 찾을 수 없습니다.");
+        entryScreen = "worker-list";
+        render();
+        return;
+      }
+
+      const passwordHash = await hashPassword(
+        String(data.password || "")
+      );
+
+      if (worker.passwordHash !== passwordHash) {
+        alert("비밀번호가 올바르지 않습니다.");
+        return;
+      }
+
+      state.sessionId = worker.id;
+      worker.lastLoginAt = nowISO();
+
+      adminUnlocked = false;
+
+      addHistory("작업자 로그인", `${worker.name} 로그인`);
+
+      activeView = "home";
+      saveState();
+      render();
 
       return;
     }
 
-    if (!user) return;
+    if (!currentUser()) return;
+
+    const user = currentUser();
 
     /* 통합 작업 등록 */
     if (formType === "task") {
@@ -3172,12 +3482,60 @@ document.addEventListener("click", event => {
   const action = button.dataset.action;
   const id = button.dataset.id;
 
-  if (action === "auth-mode") {
-    authMode = button.dataset.mode;
+  /* 최초 화면 이동 */
+  if (action === "enter-admin") {
+    entryScreen = "admin-login";
     render();
     return;
   }
 
+  if (action === "enter-worker") {
+    entryScreen = "worker-question";
+    render();
+    return;
+  }
+
+  if (action === "back-portal") {
+    entryScreen = "portal";
+    selectedWorkerId = null;
+    render();
+    return;
+  }
+
+  if (action === "worker-already") {
+    entryScreen = "worker-list";
+    render();
+    return;
+  }
+
+  if (action === "worker-first") {
+    entryScreen = "worker-register";
+    render();
+    return;
+  }
+
+  if (action === "back-worker-question") {
+    entryScreen = "worker-question";
+    selectedWorkerId = null;
+    render();
+    return;
+  }
+
+  if (action === "worker-list") {
+    entryScreen = "worker-list";
+    selectedWorkerId = null;
+    render();
+    return;
+  }
+
+  if (action === "choose-worker") {
+    selectedWorkerId = id;
+    entryScreen = "worker-login";
+    render();
+    return;
+  }
+
+  /* 로그아웃 */
   if (action === "logout") {
     if (!confirm("로그아웃할까요?")) return;
 
@@ -3185,15 +3543,18 @@ document.addEventListener("click", event => {
 
     state.sessionId = null;
     activeTaskId = null;
-    saveState();
+    selectedWorkerId = null;
+    adminUnlocked = false;
 
+    saveState();
     disconnectRobot();
 
-    authMode = "login";
+    entryScreen = "portal";
     render();
     return;
   }
 
+  /* Bluetooth */
   if (action === "ble-connect") {
     connectRobot();
     return;
@@ -3209,7 +3570,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* 작업 점검 항목 변경 */
+  /* 작업 점검 항목 */
   if (action === "work-step") {
     const item = state.tasks.find(row => row.id === id);
     if (!item || item.status === "완료") return;
@@ -3296,7 +3657,6 @@ document.addEventListener("click", event => {
     activeTaskId = item.id;
 
     commit("작업 진행 시작", item.title);
-
     sendRobotTaskEvent(item, "START");
     return;
   }
@@ -3312,11 +3672,11 @@ document.addEventListener("click", event => {
     item.endedAt = nowISO();
 
     commit("작업 완료", item.title);
-
     sendRobotTaskEvent(item, "DONE");
     return;
   }
 
+  /* 물품 요청 상태 */
   if (action === "supply-status") {
     if (!requireAdmin()) return;
 
@@ -3331,6 +3691,7 @@ document.addEventListener("click", event => {
     return;
   }
 
+  /* 임무 상태 */
   if (action === "mission-status") {
     const item = state.missions.find(row => row.id === id);
     if (!item) return;
@@ -3343,6 +3704,7 @@ document.addEventListener("click", event => {
     return;
   }
 
+  /* 기록 삭제 */
   if (action === "delete-item") {
     const type = button.dataset.type;
 
@@ -3408,29 +3770,7 @@ document.addEventListener("click", event => {
 document.addEventListener("change", event => {
   const target = event.target;
 
-  /* 회원가입 계정 유형에 따른 관리자 인증번호 표시 */
-  if (target.matches('[data-action="signup-role"]')) {
-    const adminFields = document.getElementById("adminSignupFields");
-    const adminCodeInput = document.getElementById("adminCodeInput");
-
-    const isAdminSignup = target.value === "관리자";
-
-    if (adminFields) {
-      adminFields.classList.toggle("hidden", !isAdminSignup);
-    }
-
-    if (adminCodeInput) {
-      adminCodeInput.required = isAdminSignup;
-
-      if (!isAdminSignup) {
-        adminCodeInput.value = "";
-      }
-    }
-
-    return;
-  }
-
-  /* 작업 종류에 따른 화기 작업 담당자 입력란 표시 */
+  /* 작업 종류에 따른 화기 작업 입력란 */
   if (target.matches('[data-action="work-type"]')) {
     const extraFields = document.getElementById("hotWorkExtraFields");
     const fireWatcherInput = document.getElementById("fireWatcherInput");
@@ -3452,6 +3792,7 @@ document.addEventListener("change", event => {
     return;
   }
 
+  /* 화면 크기 */
   if (target.matches('[data-action="scale"]')) {
     const value = Math.max(90, Math.min(140, Number(target.value) || 100));
 
@@ -3466,6 +3807,7 @@ document.addEventListener("change", event => {
     return;
   }
 
+  /* 사용자 권한 변경 */
   if (target.matches('[data-action="user-role"]')) {
     if (!requireAdmin()) {
       render();
@@ -3573,13 +3915,15 @@ async function importBackup(file) {
 
     migrateLegacyWorkData();
 
+    state.sessionId = null;
     saveState();
 
+    selectedWorkerId = null;
     activeTaskId = null;
+    adminUnlocked = false;
+    entryScreen = "portal";
 
-    alert("데이터를 복원했습니다. 다시 로그인해 주세요.");
-
-    authMode = "login";
+    alert("데이터를 복원했습니다. 처음 화면으로 돌아갑니다.");
     render();
 
   } catch (error) {
