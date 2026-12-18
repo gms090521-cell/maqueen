@@ -638,17 +638,22 @@ td { line-height: 1.5; }
 <div id="app"></div>
 
 <script>
-/* =========================================================
-   SAFE-ROVER 설정
-   관리자 진입 비밀번호는 여기서 변경
-   ========================================================= */
-
 const CONFIG = {
   APP_NAME: "SAFE-ROVER",
   ADMIN_ACCESS_PASSWORD: "ROVER-ADMIN-2026"
 };
 
 const STORAGE_KEY = "SAFE_ROVER_LOCAL_APP_V1";
+
+/* 작업자 소속 선택 항목 */
+const TEAM_OPTIONS = [
+  "현장 작업팀",
+  "안전관리팀",
+  "시설관리팀",
+  "설비관리팀",
+  "자재관리팀",
+  "기타"
+];
 
 const COMMON_WORK_STEPS = [
   "작업 내용과 담당자 및 작업 범위 확인",
@@ -722,11 +727,6 @@ function loadState() {
 }
 
 let state = loadState();
-
-/*
-  브라우저를 다시 열면 역할 선택 화면부터 시작.
-  계정과 작업 데이터는 유지하고 로그인 세션만 초기화.
-*/
 state.sessionId = null;
 
 let activeView = "home";
@@ -850,9 +850,7 @@ function requireAdmin() {
   return false;
 }
 
-/* =========================================================
-   기존 화기 작업 데이터 이전
-   ========================================================= */
+/* 기존 화기 작업 데이터 이전 */
 
 function migrateLegacyWorkData() {
   let changed = false;
@@ -940,9 +938,7 @@ function migrateLegacyWorkData() {
 migrateLegacyWorkData();
 saveState();
 
-/* =========================================================
-   비밀번호 해시
-   ========================================================= */
+/* 비밀번호 해시 */
 
 async function hashPassword(password) {
   if (!window.crypto || !window.crypto.subtle) {
@@ -960,9 +956,7 @@ async function hashPassword(password) {
     .join("");
 }
 
-/* =========================================================
-   최초 진입 화면
-   ========================================================= */
+/* 최초 진입 화면 */
 
 function renderEntryScreen() {
   switch (entryScreen) {
@@ -1029,10 +1023,6 @@ function renderPortalHome() {
   `;
 }
 
-/* =========================================================
-   관리자 비밀번호 진입
-   ========================================================= */
-
 function renderAdminLogin() {
   return `
     <div class="auth-page">
@@ -1070,10 +1060,6 @@ function renderAdminLogin() {
     </div>
   `;
 }
-
-/* =========================================================
-   작업자: 등록 여부 확인
-   ========================================================= */
 
 function renderWorkerQuestion() {
   return `
@@ -1118,10 +1104,6 @@ function renderWorkerQuestion() {
     </div>
   `;
 }
-
-/* =========================================================
-   작업자: 등록된 사용자 목록
-   ========================================================= */
 
 function renderWorkerList() {
   const workers = state.users
@@ -1179,10 +1161,6 @@ function renderWorkerList() {
   `;
 }
 
-/* =========================================================
-   작업자: 선택한 계정 로그인
-   ========================================================= */
-
 function renderWorkerLogin() {
   const worker = state.users.find(user =>
     user.id === selectedWorkerId &&
@@ -1235,9 +1213,8 @@ function renderWorkerLogin() {
   `;
 }
 
-/* =========================================================
-   작업자: 최초 기본정보 등록
-   ========================================================= */
+/* 작업자 기본정보 등록
+   소속을 직접 입력하지 않고 선택하도록 변경 */
 
 function renderWorkerRegister() {
   return `
@@ -1264,10 +1241,14 @@ function renderWorkerRegister() {
 
           <div class="form-group">
             <label>소속 / 팀</label>
-            <input name="team"
-              required
-              maxlength="40"
-              placeholder="예: 안전관리팀">
+            <select name="team" required>
+              <option value="">소속을 선택하세요</option>
+              ${TEAM_OPTIONS.map(team => `
+                <option value="${escapeHTML(team)}">
+                  ${escapeHTML(team)}
+                </option>
+              `).join("")}
+            </select>
           </div>
 
           <div class="form-group">
@@ -1309,9 +1290,7 @@ function renderWorkerRegister() {
   `;
 }
 
-/* =========================================================
-   Bluetooth LE UART
-   ========================================================= */
+/* Bluetooth LE UART */
 
 const BLE_UART_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 const BLE_UART_RX_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
@@ -1789,9 +1768,7 @@ async function sendRobotTaskEvent(task, eventType) {
   }
 }
 
-/* =========================================================
-   메뉴
-   ========================================================= */
+/* 메뉴 */
 
 const NAV_ITEMS = [
   {
@@ -1844,7 +1821,6 @@ function viewTitle() {
     const found = group.items.find(item => item[0] === activeView);
     if (found) return found[1];
   }
-
   return "SAFE-ROVER";
 }
 
@@ -1929,9 +1905,7 @@ function renderCurrentView() {
   }
 }
 
-/* =========================================================
-   1. 대시보드
-   ========================================================= */
+/* 대시보드 */
 
 function renderHome() {
   const pendingTasks = state.tasks.filter(item =>
@@ -2117,9 +2091,7 @@ function renderHome() {
   `;
 }
 
-/* =========================================================
-   2. 통합 작업 관리
-   ========================================================= */
+/* 통합 작업 관리 */
 
 function renderWorkChecks(item, steps, groupName, title) {
   const checks = groupName === "common"
@@ -2129,7 +2101,6 @@ function renderWorkChecks(item, steps, groupName, title) {
   return `
     <div class="section-gap">
       <b class="small">${escapeHTML(title)}</b>
-
       <div class="checklist section-gap">
         ${steps.map((step, index) => `
           <button
@@ -2359,9 +2330,7 @@ function renderGeneral() {
   `;
 }
 
-/* =========================================================
-   3. 물품 요청
-   ========================================================= */
+/* 물품 요청 */
 
 function renderSupplies() {
   const rows = state.supplies.slice().sort((a,b) =>
@@ -2459,9 +2428,7 @@ function renderSupplies() {
   `;
 }
 
-/* =========================================================
-   4. 환경 기록
-   ========================================================= */
+/* 환경 기록 */
 
 function renderEnvironment() {
   const rows = state.environment.slice().sort((a,b) =>
@@ -2587,9 +2554,7 @@ function renderEnvironment() {
   `;
 }
 
-/* =========================================================
-   5. 임무 관리
-   ========================================================= */
+/* 임무 관리 */
 
 function renderMissions() {
   const rows = state.missions.slice().sort((a,b) =>
@@ -2690,9 +2655,7 @@ function renderMissions() {
   `;
 }
 
-/* =========================================================
-   6. 시설 점검
-   ========================================================= */
+/* 시설 점검 */
 
 function renderFacility() {
   const rows = state.facility.slice().sort((a,b) =>
@@ -2786,9 +2749,7 @@ function renderFacility() {
   `;
 }
 
-/* =========================================================
-   7. 공지사항
-   ========================================================= */
+/* 공지사항 */
 
 function renderAnnouncements() {
   const rows = state.announcements.slice().sort((a,b) =>
@@ -2849,9 +2810,7 @@ function renderAnnouncements() {
   `;
 }
 
-/* =========================================================
-   8. 활동 이력
-   ========================================================= */
+/* 활동 이력 */
 
 function renderHistory() {
   const rows = state.history.slice(0,250);
@@ -2899,9 +2858,7 @@ function renderHistory() {
   `;
 }
 
-/* =========================================================
-   9. 내 계정
-   ========================================================= */
+/* 내 계정 */
 
 function renderAccount() {
   const user = currentUser();
@@ -2979,9 +2936,7 @@ function renderAccount() {
   `;
 }
 
-/* =========================================================
-   10. 관리자 메뉴
-   ========================================================= */
+/* 관리자 관리 */
 
 function renderAdmin() {
   if (!isAdmin()) {
@@ -3106,7 +3061,7 @@ function renderAdmin() {
 }
 
 /* =========================================================
-   로그인 및 회원가입 폼 처리
+   폼 제출 처리
    ========================================================= */
 
 document.addEventListener("submit", async event => {
@@ -3169,6 +3124,11 @@ document.addEventListener("submit", async event => {
 
       if (!name || !team) {
         alert("이름과 소속을 입력해 주세요.");
+        return;
+      }
+
+      if (!TEAM_OPTIONS.includes(team)) {
+        alert("목록에서 소속을 선택해 주세요.");
         return;
       }
 
@@ -3463,9 +3423,7 @@ document.addEventListener("submit", async event => {
   }
 });
 
-/* =========================================================
-   버튼 클릭 처리
-   ========================================================= */
+/* 버튼 클릭 처리 */
 
 document.addEventListener("click", event => {
   const viewButton = event.target.closest("[data-view]");
@@ -3482,7 +3440,6 @@ document.addEventListener("click", event => {
   const action = button.dataset.action;
   const id = button.dataset.id;
 
-  /* 최초 화면 이동 */
   if (action === "enter-admin") {
     entryScreen = "admin-login";
     render();
@@ -3535,7 +3492,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* 로그아웃 */
   if (action === "logout") {
     if (!confirm("로그아웃할까요?")) return;
 
@@ -3554,7 +3510,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* Bluetooth */
   if (action === "ble-connect") {
     connectRobot();
     return;
@@ -3676,7 +3631,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* 물품 요청 상태 */
   if (action === "supply-status") {
     if (!requireAdmin()) return;
 
@@ -3691,7 +3645,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* 임무 상태 */
   if (action === "mission-status") {
     const item = state.missions.find(row => row.id === id);
     if (!item) return;
@@ -3704,7 +3657,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* 기록 삭제 */
   if (action === "delete-item") {
     const type = button.dataset.type;
 
@@ -3763,14 +3715,11 @@ document.addEventListener("click", event => {
   }
 });
 
-/* =========================================================
-   입력 변경 처리
-   ========================================================= */
+/* 입력 변경 처리 */
 
 document.addEventListener("change", event => {
   const target = event.target;
 
-  /* 작업 종류에 따른 화기 작업 입력란 */
   if (target.matches('[data-action="work-type"]')) {
     const extraFields = document.getElementById("hotWorkExtraFields");
     const fireWatcherInput = document.getElementById("fireWatcherInput");
@@ -3792,7 +3741,6 @@ document.addEventListener("change", event => {
     return;
   }
 
-  /* 화면 크기 */
   if (target.matches('[data-action="scale"]')) {
     const value = Math.max(90, Math.min(140, Number(target.value) || 100));
 
@@ -3807,7 +3755,6 @@ document.addEventListener("change", event => {
     return;
   }
 
-  /* 사용자 권한 변경 */
   if (target.matches('[data-action="user-role"]')) {
     if (!requireAdmin()) {
       render();
@@ -3846,9 +3793,7 @@ document.addEventListener("change", event => {
   }
 });
 
-/* =========================================================
-   백업 및 복원
-   ========================================================= */
+/* 백업 및 복원 */
 
 function exportBackup() {
   addHistory("데이터 백업", "전체 데이터를 JSON 파일로 내보냈습니다.");
@@ -3932,9 +3877,7 @@ async function importBackup(file) {
   }
 }
 
-/* =========================================================
-   최초 실행
-   ========================================================= */
+/* 최초 실행 */
 
 render();
 </script>
