@@ -480,13 +480,11 @@ const CONFIG_KEY = "SAFE_ROVER_SUPABASE";
   사용자에게 실제 이메일을 요구하지 않고 내부용 가상 주소를 사용한다.
 
   로그인 아이디 SR-XXXXXXXX
-  -> sr-xxxxxxxx@login.safe-rover.invalid
+  -> sr-xxxxxxxx@gmail.com
 
   로그인 시에도 동일한 규칙으로 주소를 만들어 인증한다.
 */
-const LOGIN_EMAIL_DOMAIN = "login.safe-rover.invalid";
-
-/* SQL handle_new_user()의 정규식과 일치하도록 수정 */
+const LOGIN_EMAIL_DOMAIN = "gmail.com";
 const LOGIN_ID_PATTERN = /^SR-[0-9A-F]{8}$/;
 const LOGIN_ID_CHARS = "0123456789ABCDEF";
 
@@ -867,8 +865,6 @@ $("#signupForm").addEventListener("submit",async event=>{
     /*
       1. 초대 코드 확인
       claim_invite_code 함수는 가입용 티켓 UUID를 반환한다.
-      초대 코드의 max_uses가 남아 있다면 여러 사용자가
-      동일한 코드를 사용해 가입할 수 있다.
     */
     const {data:ticketId,error:ticketError}=await sb.rpc(
       "claim_invite_code",
@@ -885,8 +881,7 @@ $("#signupForm").addEventListener("submit",async event=>{
 
     /*
       2. 로그인 아이디 발급
-      SQL에서 허용하는 형식:
-      SR- + 0~9 또는 A~F 8자리
+      SR- + 숫자/영문 A~F 8자리
     */
     const loginId=generateLoginId();
 
@@ -940,8 +935,8 @@ $("#signupForm").addEventListener("submit",async event=>{
       await enterApp(data.user);
     } else {
       /*
-        Confirm email이 실제로 OFF라면 일반적으로 session이 반환된다.
-        session이 없다면 설정 또는 인증 정책을 확인해야 한다.
+        Confirm email이 OFF가 아니라면 session이 반환되지 않을 수 있다.
+        이 프로젝트는 가상 이메일을 사용하므로 Confirm email OFF가 필요하다.
       */
       alert(
         "계정 생성 응답을 받았지만 자동 로그인 세션이 없습니다.\n\n"+
