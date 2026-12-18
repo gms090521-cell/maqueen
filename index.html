@@ -255,13 +255,13 @@ textarea {
 .main-area { min-width: 0; }
 
 .topbar {
-  height: 66px;
+  min-height: 66px;
   background: white;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
+  padding: 10px 28px;
   gap: 15px;
 }
 
@@ -274,7 +274,9 @@ textarea {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .user-chip {
@@ -517,6 +519,10 @@ td { line-height: 1.5; }
   padding: 10px;
   font-size: 12px;
   line-height: 1.5;
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: var(--text);
 }
 
 .check-row.done {
@@ -587,6 +593,171 @@ td { line-height: 1.5; }
 
 .mobile-menu { display: none; }
 
+/* 작업 시작 화면 */
+
+.quick-start-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.quick-start-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.quick-start-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+/* 블루투스 */
+
+.ble-panel {
+  margin-bottom: 18px;
+}
+
+.ble-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ble-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ble-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #aab3ae;
+}
+
+.ble-dot.connected { background: #3d9b65; }
+.ble-dot.connecting { background: #c18a43; }
+
+.ble-top-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ble-device-info {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+.ble-sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ble-sensor-item {
+  background: #f4f7f5;
+  border: 1px solid #e5ebe7;
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.ble-sensor-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ble-sensor-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 6px;
+  word-break: break-word;
+}
+
+.ble-last-message {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f5f7f6;
+  border-radius: 5px;
+  color: #5b6861;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.work-type-help {
+  border: 1px solid #e2e8e4;
+  background: #f7f9f7;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.work-check-section {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0ee;
+}
+
+.work-check-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 9px;
+}
+
+.work-type-badge {
+  display: inline-block;
+  background: #e8eef4;
+  color: #45627c;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 5px;
+}
+
+.work-type-badge.hot {
+  background: #f7eddf;
+  color: #9b672d;
+}
+
+.robot-log {
+  background: #f4f7f5;
+  padding: 9px 11px;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #53645b;
+  margin-top: 9px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1050px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .dashboard-grid, .two-column { grid-template-columns: 1fr; }
@@ -610,7 +781,7 @@ td { line-height: 1.5; }
   }
   .nav-btn { padding: 9px 7px; font-size: 11px; }
   .sidebar-bottom { display: none; }
-  .topbar { padding: 0 13px; height: 58px; }
+  .topbar { padding: 10px 13px; min-height: 58px; }
   .topbar-right { gap: 7px; }
   .user-chip { display: none; }
   .content { padding: 17px 12px; }
@@ -622,6 +793,9 @@ td { line-height: 1.5; }
   .form-grid { grid-template-columns: 1fr; }
   .span-2 { grid-column: span 1; }
   .auth-card { padding: 25px 20px; }
+  .quick-start-card { align-items: flex-start; flex-direction: column; }
+  .ble-sensor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ble-top-status { display: none; }
 }
 
 @media (max-width: 390px) {
@@ -636,7 +810,6 @@ td { line-height: 1.5; }
 <script>
 /* =========================================================
    SAFE-ROVER 설정
-   아래 두 코드를 원하는 값으로 직접 변경하세요.
    ========================================================= */
 
 const CONFIG = {
@@ -655,12 +828,21 @@ const CONFIG = {
 
 const STORAGE_KEY = "SAFE_ROVER_LOCAL_APP_V1";
 
+/* 모든 작업에 공통으로 적용되는 기본 점검 항목 */
+const COMMON_WORK_STEPS = [
+  "작업 내용과 담당자 및 작업 범위 확인",
+  "작업에 필요한 보호구 착용 상태 확인",
+  "작업 구역 주변 정리 및 통로 확보 여부 확인",
+  "주요 위험 요소와 비상 연락·대피 방법 확인"
+];
+
+/* 화기 작업을 선택했을 때 추가되는 점검 항목 */
 const HOT_WORK_STEPS = [
-  "작업 허가 및 작업 내용 확인",
-  "작업 장소 주변 정리 및 가연물 확인",
-  "소화 설비의 위치와 사용 가능 상태 확인",
-  "화재 감시 담당자 지정 및 역할 확인",
-  "환기 상태와 작업 환경 확인",
+  "작업 허가 및 작업 범위 확인",
+  "작업 장소 주변의 가연물 및 화재 위험 요소 확인",
+  "소화 설비의 위치와 접근 가능 상태 확인",
+  "화재 감시 담당자 배치 및 역할 확인",
+  "환기 상태와 주변 작업 간섭 여부 확인",
   "작업 구역 통제 및 주변 인원 안내",
   "작업 종료 후 주변 상태와 잔여 위험 확인"
 ];
@@ -722,6 +904,95 @@ function loadState() {
 let state = loadState();
 let activeView = "home";
 let authMode = "login";
+let activeTaskId = null;
+
+/* =========================================================
+   기존 화기 작업 데이터를 통합 작업 데이터로 이전
+   기존 기록이 사라지지 않도록 tasks로 옮긴 뒤 저장
+   ========================================================= */
+
+function migrateLegacyWorkData() {
+  let changed = false;
+
+  state.tasks = state.tasks.map(task => {
+    const commonChecks = Array.isArray(task.commonChecks)
+      ? COMMON_WORK_STEPS.map((_, index) => !!task.commonChecks[index])
+      : COMMON_WORK_STEPS.map(() => false);
+
+    const hotChecksSource = Array.isArray(task.hotChecks)
+      ? task.hotChecks
+      : (Array.isArray(task.checks) ? task.checks : []);
+
+    const hotChecks = HOT_WORK_STEPS.map((_, index) =>
+      !!hotChecksSource[index]
+    );
+
+    const workType = task.workType || "일반 작업";
+
+    if (
+      task.workType !== workType ||
+      !Array.isArray(task.commonChecks) ||
+      !Array.isArray(task.hotChecks)
+    ) {
+      changed = true;
+    }
+
+    return {
+      ...task,
+      workType,
+      commonChecks,
+      hotChecks
+    };
+  });
+
+  if (state.hotworks.length > 0) {
+    state.hotworks.forEach(old => {
+      const alreadyMigrated = state.tasks.some(task =>
+        task.legacyHotworkId === old.id
+      );
+
+      if (alreadyMigrated) return;
+
+      let migratedStatus = "점검중";
+
+      if (old.status === "종료기록") {
+        migratedStatus = "완료";
+      } else if (old.status === "진행중") {
+        migratedStatus = "진행중";
+      }
+
+      state.tasks.push({
+        id: old.id || uid(),
+        legacyHotworkId: old.id || "",
+        title: old.workName || "기존 화기 작업",
+        workType: "화기 작업",
+        location: old.location || "",
+        assignee: old.leader || "",
+        fireWatcher: old.fireWatcher || "",
+        priority: "보통",
+        dueDate: old.workDate || "",
+        memo: old.memo || "",
+        commonChecks: COMMON_WORK_STEPS.map(() => false),
+        hotChecks: HOT_WORK_STEPS.map((_, index) =>
+          !!(old.checks || [])[index]
+        ),
+        status: migratedStatus,
+        createdBy: old.createdBy || "",
+        writer: old.writer || "",
+        createdAt: old.createdAt || nowISO(),
+        startedAt: null,
+        endedAt: old.endedAt || null,
+        robotLogs: []
+      });
+    });
+
+    // 기존 기록은 tasks로 이전했으므로 별도 목록은 비운다.
+    state.hotworks = [];
+    changed = true;
+  }
+
+  if (changed) saveState();
+}
 
 function saveState() {
   try {
@@ -803,10 +1074,12 @@ function commit(action, detail) {
 
 function badgeClass(status) {
   const s = String(status || "");
+
   if (["완료", "지급완료", "정상", "종료기록", "조치완료"].includes(s)) return "green";
-  if (["주의", "검토중", "진행중", "점검필요"].includes(s)) return "orange";
+  if (["주의", "검토중", "진행중", "점검필요", "점검중"].includes(s)) return "orange";
   if (["위험", "반려", "긴급"].includes(s)) return "red";
   if (["접수", "대기", "기록중"].includes(s)) return "blue";
+
   return "";
 }
 
@@ -837,8 +1110,13 @@ function requireAdmin() {
 }
 
 /* =========================================================
+   기존 데이터 이전 실행
+   ========================================================= */
+
+migrateLegacyWorkData();
+
+/* =========================================================
    비밀번호 해시
-   Web Crypto API를 사용해 비밀번호 원문 대신 해시값 저장
    ========================================================= */
 
 async function hashPassword(password) {
@@ -855,6 +1133,544 @@ async function hashPassword(password) {
   return Array.from(new Uint8Array(digest))
     .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
+}
+
+/* =========================================================
+   Bluetooth LE UART 설정
+   micro:bit Bluetooth UART 서비스 사용
+   ========================================================= */
+
+const BLE_UART_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+const BLE_UART_RX_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+const BLE_UART_TX_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
+
+const ble = {
+  device: null,
+  server: null,
+  service: null,
+  rx: null,
+  tx: null,
+  connected: false,
+  connecting: false,
+  buffer: "",
+  status: "연결 안 됨",
+  latestMessage: "",
+  latestAt: null,
+  latestSent: "",
+  metrics: {}
+};
+
+/* 현재 작업 정보 찾기 */
+function getActiveTask() {
+  const user = currentUser();
+  if (!user) return null;
+
+  if (activeTaskId) {
+    const selected = state.tasks.find(task => task.id === activeTaskId);
+    if (selected && selected.status !== "완료") return selected;
+  }
+
+  const candidates = state.tasks
+    .filter(task =>
+      task.status === "진행중" &&
+      (
+        task.createdBy === user.id ||
+        task.assignee === user.name
+      )
+    )
+    .sort((a, b) =>
+      new Date(b.startedAt || b.createdAt) -
+      new Date(a.startedAt || a.createdAt)
+    );
+
+  return candidates[0] || null;
+}
+
+/* 블루투스 연결 상태 화면 */
+function renderBluetoothTopbar() {
+  const connected = ble.connected;
+  const connecting = ble.connecting;
+
+  return `
+    <span class="ble-top-status" id="bleTopStatus">
+      <span class="ble-dot ${connected ? "connected" : connecting ? "connecting" : ""}"></span>
+      ${connected ? "마퀸 연결됨" : connecting ? "연결 중" : "마퀸 미연결"}
+    </span>
+
+    <button
+      class="secondary-btn"
+      id="bleTopButton"
+      data-action="${connected ? "ble-disconnect" : "ble-connect"}"
+      ${connecting ? "disabled" : ""}>
+      ${connected ? "연결 해제" : connecting ? "연결 중..." : "마퀸 연결"}
+    </button>
+  `;
+}
+
+function renderBleSensorGrid() {
+  const entries = Object.entries(ble.metrics);
+
+  if (!entries.length) {
+    return `
+      <div class="empty-state" style="padding:12px;">
+        아직 수신된 센서 데이터가 없습니다.
+      </div>
+    `;
+  }
+
+  return entries.map(([key, value]) => `
+    <div class="ble-sensor-item">
+      <div class="ble-sensor-label">${escapeHTML(key)}</div>
+      <div class="ble-sensor-value">${escapeHTML(value)}</div>
+    </div>
+  `).join("");
+}
+
+function renderBluetoothPanel() {
+  const connected = ble.connected;
+  const connecting = ble.connecting;
+
+  return `
+    <div class="card ble-panel">
+      <div class="ble-panel-header">
+        <div>
+          <h2 class="card-title" style="margin-bottom:7px;">마퀸 로봇 연결</h2>
+          <div class="ble-status" id="bleStatusText">
+            <span class="ble-dot ${connected ? "connected" : connecting ? "connecting" : ""}"></span>
+            ${connected ? "Bluetooth 연결됨" : connecting ? "연결 중" : "연결되지 않음"}
+          </div>
+        </div>
+
+        <div class="list-actions" style="margin:0;">
+          <button
+            class="primary-btn"
+            id="blePanelButton"
+            data-action="${connected ? "ble-disconnect" : "ble-connect"}"
+            ${connecting ? "disabled" : ""}>
+            ${connected ? "연결 해제" : connecting ? "연결 중..." : "마퀸 연결"}
+          </button>
+
+          <button
+            class="secondary-btn"
+            data-action="ble-status"
+            ${connected ? "" : "disabled"}>
+            센서 정보 요청
+          </button>
+        </div>
+      </div>
+
+      <div class="ble-device-info" id="bleDeviceInfo">
+        ${connected
+          ? "연결 기기: " + escapeHTML(ble.device?.name || "micro:bit")
+          : "micro:bit의 Bluetooth UART 서비스에 연결합니다."}
+      </div>
+
+      <div class="ble-sensor-grid" id="bleSensorGrid">
+        ${renderBleSensorGrid()}
+      </div>
+
+      <div class="ble-last-message" id="bleLastMessage">
+        ${ble.latestMessage
+          ? "최근 수신 데이터: " + escapeHTML(ble.latestMessage) + "<br>수신 시간: " + formatDate(ble.latestAt)
+          : "최근 수신 데이터: 없음"}
+      </div>
+
+      <div class="small muted section-gap">
+        통신 방식: Bluetooth LE UART · micro:bit의 UART 서비스가 실행 중이어야 합니다.
+        센서값은 기기에서 실제로 전송된 데이터만 표시합니다.
+      </div>
+    </div>
+  `;
+}
+
+/* 연결 상태만 갱신. 입력 중인 작업 폼은 다시 그리지 않음 */
+function updateBluetoothUI() {
+  const connected = ble.connected;
+  const connecting = ble.connecting;
+
+  const statusLabel = connected
+    ? "Bluetooth 연결됨"
+    : connecting
+      ? "Bluetooth 연결 중"
+      : "연결되지 않음";
+
+  const statusHTML = `
+    <span class="ble-dot ${connected ? "connected" : connecting ? "connecting" : ""}"></span>
+    ${statusLabel}
+  `;
+
+  const statusNode = document.getElementById("bleStatusText");
+  if (statusNode) statusNode.innerHTML = statusHTML;
+
+  const deviceNode = document.getElementById("bleDeviceInfo");
+  if (deviceNode) {
+    deviceNode.textContent = connected
+      ? "연결 기기: " + (ble.device?.name || "micro:bit")
+      : "micro:bit의 Bluetooth UART 서비스에 연결합니다.";
+  }
+
+  const lastNode = document.getElementById("bleLastMessage");
+  if (lastNode) {
+    lastNode.textContent = ble.latestMessage
+      ? "최근 수신 데이터: " + ble.latestMessage +
+        " | 수신 시간: " + formatDate(ble.latestAt)
+      : "최근 수신 데이터: 없음";
+  }
+
+  const sensorNode = document.getElementById("bleSensorGrid");
+  if (sensorNode) sensorNode.innerHTML = renderBleSensorGrid();
+
+  const topStatus = document.getElementById("bleTopStatus");
+  if (topStatus) {
+    topStatus.innerHTML = `
+      <span class="ble-dot ${connected ? "connected" : connecting ? "connecting" : ""}"></span>
+      ${connected ? "마퀸 연결됨" : connecting ? "연결 중" : "마퀸 미연결"}
+    `;
+  }
+
+  const buttons = [
+    document.getElementById("bleTopButton"),
+    document.getElementById("blePanelButton")
+  ];
+
+  buttons.forEach(button => {
+    if (!button) return;
+
+    button.dataset.action = connected ? "ble-disconnect" : "ble-connect";
+    button.disabled = connecting;
+    button.textContent = connected
+      ? "연결 해제"
+      : connecting
+        ? "연결 중..."
+        : "마퀸 연결";
+  });
+
+  const statusButtons = document.querySelectorAll('[data-action="ble-status"]');
+  statusButtons.forEach(button => {
+    button.disabled = !connected;
+  });
+}
+
+/* 연결 해제 이벤트 */
+function handleRobotDisconnected() {
+  ble.connected = false;
+  ble.connecting = false;
+  ble.status = "연결 끊김";
+  ble.server = null;
+  ble.service = null;
+  ble.rx = null;
+  ble.tx = null;
+
+  updateBluetoothUI();
+}
+
+/* Bluetooth 연결 */
+async function connectRobot() {
+  if (!window.isSecureContext) {
+    alert(
+      "블루투스 연결은 보안 연결 환경에서 사용할 수 있습니다.\n" +
+      "HTTPS 주소 또는 localhost에서 SAFE-ROVER를 실행해 주세요."
+    );
+    return;
+  }
+
+  if (!navigator.bluetooth) {
+    alert(
+      "현재 브라우저에서 Web Bluetooth를 사용할 수 없습니다.\n" +
+      "Windows Chrome 또는 Edge에서 실행해 주세요."
+    );
+    return;
+  }
+
+  ble.connecting = true;
+  ble.status = "연결 중";
+  updateBluetoothUI();
+
+  try {
+    const device = await navigator.bluetooth.requestDevice({
+      filters: [
+        { services: [BLE_UART_SERVICE_UUID] }
+      ]
+    });
+
+    ble.device = device;
+
+    device.removeEventListener(
+      "gattserverdisconnected",
+      handleRobotDisconnected
+    );
+
+    device.addEventListener(
+      "gattserverdisconnected",
+      handleRobotDisconnected
+    );
+
+    const server = await device.gatt.connect();
+    ble.server = server;
+
+    const service = await server.getPrimaryService(
+      BLE_UART_SERVICE_UUID
+    );
+
+    ble.service = service;
+
+    // micro:bit -> 웹앱 데이터 수신용
+    ble.tx = await service.getCharacteristic(
+      BLE_UART_TX_UUID
+    );
+
+    // 웹앱 -> micro:bit 데이터 전송용
+    ble.rx = await service.getCharacteristic(
+      BLE_UART_RX_UUID
+    );
+
+    await ble.tx.startNotifications();
+
+    ble.tx.addEventListener(
+      "characteristicvaluechanged",
+      handleRobotNotification
+    );
+
+    ble.connected = true;
+    ble.connecting = false;
+    ble.status = "연결됨";
+    ble.buffer = "";
+
+    updateBluetoothUI();
+
+    alert(
+      (device.name || "micro:bit") +
+      " 연결에 성공했습니다."
+    );
+
+    await sendBleLine("HELLO?", true);
+    await sendBleLine("STATUS?", true);
+
+  } catch (error) {
+    console.error("Bluetooth 연결 오류:", error);
+
+    ble.connected = false;
+    ble.connecting = false;
+    ble.status = "연결 실패";
+
+    updateBluetoothUI();
+
+    if (error.name === "NotFoundError") {
+      return;
+    }
+
+    alert(
+      "마퀸 연결에 실패했습니다.\n\n" +
+      (error.message || "Bluetooth 연결 상태를 확인해 주세요.")
+    );
+  }
+}
+
+/* 연결 해제 */
+function disconnectRobot() {
+  try {
+    if (ble.device?.gatt?.connected) {
+      ble.device.gatt.disconnect();
+    }
+  } catch (error) {
+    console.error(error);
+  }
+
+  handleRobotDisconnected();
+}
+
+/* Bluetooth UART 문자열 전송 */
+async function sendBleLine(message, quiet = false) {
+  if (!ble.connected || !ble.rx) {
+    if (!quiet) alert("먼저 마퀸을 연결해 주세요.");
+    return false;
+  }
+
+  try {
+    const text = String(message).replace(/[\r\n]+$/g, "") + "\n";
+    const data = new TextEncoder().encode(text);
+
+    // micro:bit UART는 작은 데이터 단위로 나누어 전송
+    const chunkSize = 20;
+
+    for (let offset = 0; offset < data.length; offset += chunkSize) {
+      const chunk = data.slice(offset, offset + chunkSize);
+
+      if (
+        ble.rx.properties.writeWithoutResponse &&
+        typeof ble.rx.writeValueWithoutResponse === "function"
+      ) {
+        await ble.rx.writeValueWithoutResponse(chunk);
+      } else if (
+        ble.rx.properties.write &&
+        typeof ble.rx.writeValueWithResponse === "function"
+      ) {
+        await ble.rx.writeValueWithResponse(chunk);
+      } else if (typeof ble.rx.writeValue === "function") {
+        await ble.rx.writeValue(chunk);
+      } else {
+        throw new Error("UART 전송 기능을 사용할 수 없습니다.");
+      }
+    }
+
+    ble.latestSent = text.trim();
+    return true;
+
+  } catch (error) {
+    console.error("Bluetooth 전송 오류:", error);
+
+    if (!quiet) {
+      alert("데이터 전송에 실패했습니다.\n" + error.message);
+    }
+
+    return false;
+  }
+}
+
+/* 실제 센서 데이터의 항목 이름 정리 */
+function saveRobotMetric(key, value) {
+  const nameMap = {
+    DISTANCE: "거리(cm)",
+    DISTANCE_CM: "거리(cm)",
+    ULTRASONIC: "거리(cm)",
+    LINE_LEFT: "왼쪽 라인 센서",
+    LINE_RIGHT: "오른쪽 라인 센서",
+    LEFT: "왼쪽 센서",
+    RIGHT: "오른쪽 센서",
+    STATUS: "로봇 상태",
+    STATE: "로봇 상태",
+    TEMPERATURE: "온도",
+    TEMP: "온도",
+    HUMIDITY: "습도",
+    BATTERY: "배터리",
+    GAS: "가스 센서",
+    DUST: "분진 센서"
+  };
+
+  const label = nameMap[String(key).toUpperCase()] || String(key);
+  ble.metrics[label] = String(value);
+}
+
+/* 수신 데이터 처리 */
+function handleRobotLine(rawLine) {
+  const line = String(rawLine || "").trim();
+  if (!line) return;
+
+  ble.latestMessage = line;
+  ble.latestAt = nowISO();
+
+  // JSON 형식 데이터도 처리 가능
+  if (line.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(line);
+
+      Object.entries(parsed).forEach(([key, value]) => {
+        if (
+          value === null ||
+          typeof value === "string" ||
+          typeof value === "number" ||
+          typeof value === "boolean"
+        ) {
+          saveRobotMetric(key, value);
+        }
+      });
+
+    } catch (error) {
+      console.warn("JSON 수신 데이터 해석 실패:", error);
+    }
+
+  } else {
+    // 예시: DISTANCE:25
+    // 예시: LINE_LEFT:1
+    // 예시: SENSOR|DISTANCE|25
+    let parts;
+
+    if (line.includes("|")) {
+      parts = line.split("|");
+    } else if (line.includes(":")) {
+      parts = line.split(":");
+    } else if (line.includes("=")) {
+      parts = line.split("=");
+    } else {
+      parts = [line];
+    }
+
+    if (parts.length >= 3 && parts[0].trim().toUpperCase() === "SENSOR") {
+      saveRobotMetric(parts[1].trim(), parts.slice(2).join(":").trim());
+    } else if (parts.length >= 2) {
+      saveRobotMetric(parts[0].trim(), parts.slice(1).join(":").trim());
+    } else {
+      saveRobotMetric("수신 메시지", line);
+    }
+  }
+
+  // 현재 선택된 작업에 실제 수신 데이터를 기록
+  const task = getActiveTask();
+
+  if (task) {
+    if (!Array.isArray(task.robotLogs)) task.robotLogs = [];
+
+    task.robotLogs.unshift({
+      message: line,
+      receivedAt: ble.latestAt
+    });
+
+    if (task.robotLogs.length > 100) {
+      task.robotLogs = task.robotLogs.slice(0, 100);
+    }
+
+    saveState();
+  }
+
+  updateBluetoothUI();
+
+  // 작업 카드의 최근 로봇 데이터 부분만 갱신
+  if (task) {
+    const logNode = document.getElementById("robotLog-" + task.id);
+
+    if (logNode) {
+      logNode.textContent =
+        "최근 수신: " + line + " · " + formatDate(ble.latestAt);
+    }
+  }
+}
+
+/* 알림 데이터 수신 */
+function handleRobotNotification(event) {
+  const characteristic = event.target;
+  const value = characteristic.value;
+
+  if (!value) return;
+
+  const chunk = new TextDecoder().decode(value);
+  ble.buffer += chunk;
+
+  // 줄바꿈을 기준으로 메시지를 분리
+  let newlineIndex = ble.buffer.indexOf("\n");
+
+  while (newlineIndex >= 0) {
+    const line = ble.buffer.slice(0, newlineIndex).replace(/\r/g, "");
+    ble.buffer = ble.buffer.slice(newlineIndex + 1);
+
+    handleRobotLine(line);
+
+    newlineIndex = ble.buffer.indexOf("\n");
+  }
+}
+
+/* 작업 상태를 micro:bit에 전달 */
+async function sendRobotTaskEvent(task, eventType) {
+  if (!ble.connected || !task) return;
+
+  const typeCode = task.workType === "화기 작업" ? "H" : "G";
+
+  if (eventType === "START") {
+    await sendBleLine("TASK|START|" + typeCode, true);
+  }
+
+  if (eventType === "DONE") {
+    await sendBleLine("TASK|DONE", true);
+  }
 }
 
 /* =========================================================
@@ -970,7 +1786,7 @@ const NAV_ITEMS = [
     section: "현장 관리",
     items: [
       ["home", "대시보드", "▦"],
-      ["general", "일반 작업 모드", "▤"],
+      ["general", "작업 관리", "▤"],
       ["supplies", "물품 요청", "▣"],
       ["missions", "임무 관리", "◎"]
     ]
@@ -978,7 +1794,6 @@ const NAV_ITEMS = [
   {
     section: "안전 관리",
     items: [
-      ["hotwork", "화기 작업 안전 모드", "⚒"],
       ["environment", "환경 기록", "◉"],
       ["facility", "시설 점검", "⌂"]
     ]
@@ -1017,6 +1832,7 @@ function viewTitle() {
     const found = group.items.find(item => item[0] === activeView);
     if (found) return found[1];
   }
+
   return "SAFE-ROVER";
 }
 
@@ -1054,6 +1870,8 @@ function render() {
           <div class="topbar-title">${escapeHTML(viewTitle())}</div>
 
           <div class="topbar-right">
+            ${renderBluetoothTopbar()}
+
             <div class="scale-control">
               <span>화면 크기</span>
               <input type="range" min="90" max="140" step="5"
@@ -1087,7 +1905,11 @@ function renderCurrentView() {
     case "home": return renderHome();
     case "general": return renderGeneral();
     case "supplies": return renderSupplies();
-    case "hotwork": return renderHotwork();
+
+    // 기존에 사용하던 hotwork 화면 주소로 접근해도
+    // 통합 작업 관리 화면을 표시한다.
+    case "hotwork": return renderGeneral();
+
     case "environment": return renderEnvironment();
     case "missions": return renderMissions();
     case "facility": return renderFacility();
@@ -1104,13 +1926,19 @@ function renderCurrentView() {
    ========================================================= */
 
 function renderHome() {
-  const pendingTasks = state.tasks.filter(item => item.status !== "완료").length;
+  const pendingTasks = state.tasks.filter(item =>
+    item.status !== "완료"
+  ).length;
+
   const pendingSupplies = state.supplies.filter(item =>
     !["지급완료", "반려"].includes(item.status)
   ).length;
-  const activeHotworks = state.hotworks.filter(item =>
-    item.status !== "종료기록"
+
+  const activeHotworks = state.tasks.filter(item =>
+    item.workType === "화기 작업" &&
+    item.status !== "완료"
   ).length;
+
   const cautionEnvironment = state.environment.filter(item =>
     ["주의", "위험"].includes(item.status)
   ).length;
@@ -1125,17 +1953,44 @@ function renderHome() {
     .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
     .slice(0,3);
 
+  const user = currentUser();
+
+  const myTasks = state.tasks
+    .filter(item =>
+      item.assignee === user.name ||
+      item.createdBy === user.id
+    )
+    .sort((a,b) =>
+      new Date(b.createdAt) - new Date(a.createdAt)
+    )
+    .slice(0,4);
+
   return `
     ${pageHeading(
       "현장 안전 대시보드",
       "작업 현황과 주요 안전 기록을 한 화면에서 확인합니다."
     )}
 
+    <div class="quick-start-card">
+      <div>
+        <div class="quick-start-title">작업을 시작하시겠습니까?</div>
+        <div class="quick-start-description">
+          작업 등록부터 기본 안전 점검, 화기 작업 추가 점검까지
+          한 화면에서 진행할 수 있습니다.
+        </div>
+      </div>
+      <button class="primary-btn" data-view="general">
+        작업 시작하기 →
+      </button>
+    </div>
+
+    ${renderBluetoothPanel()}
+
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">진행 중인 일반 작업</div>
+        <div class="stat-label">진행 중인 작업</div>
         <div class="stat-value">${pendingTasks}</div>
-        <div class="stat-foot">완료되지 않은 작업</div>
+        <div class="stat-foot">완료되지 않은 전체 작업</div>
       </div>
 
       <div class="stat-card">
@@ -1145,9 +2000,9 @@ function renderHome() {
       </div>
 
       <div class="stat-card">
-        <div class="stat-label">진행 중인 화기 작업 기록</div>
+        <div class="stat-label">진행 중인 화기 작업</div>
         <div class="stat-value">${activeHotworks}</div>
-        <div class="stat-foot">종료 기록 전인 항목</div>
+        <div class="stat-foot">화기 작업으로 등록된 항목</div>
       </div>
 
       <div class="stat-card">
@@ -1159,13 +2014,42 @@ function renderHome() {
 
     <div class="dashboard-grid">
       <div class="card">
-        <h2 class="card-title">최근 일반 작업</h2>
+        <h2 class="card-title">내 작업</h2>
+
+        ${
+          myTasks.length
+            ? myTasks.map(item => `
+              <div class="list-card">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <div class="list-main">${escapeHTML(item.title)}</div>
+                  ${badge(item.status)}
+                </div>
+
+                <div class="list-meta">
+                  ${escapeHTML(item.workType || "일반 작업")} ·
+                  ${escapeHTML(item.location || "위치 미입력")}<br>
+                  ${formatDate(item.createdAt)}
+                </div>
+              </div>
+            `).join("")
+            : emptyState("아직 등록한 작업이 없습니다.")
+        }
+
+        <button class="secondary-btn section-gap" data-view="general">
+          작업 관리로 이동
+        </button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">최근 일반 작업 및 화기 작업</h2>
+
         ${
           recentTasks.length
             ? recentTasks.map(item => `
               <div class="list-card">
                 <div class="list-main">${escapeHTML(item.title)}</div>
                 <div class="list-meta">
+                  ${escapeHTML(item.workType || "일반 작업")} ·
                   ${escapeHTML(item.location || "위치 미입력")} ·
                   담당 ${escapeHTML(item.assignee || "-")} ·
                   ${formatDate(item.createdAt)}
@@ -1175,13 +2059,15 @@ function renderHome() {
             `).join("")
             : emptyState("아직 등록된 작업이 없습니다.")
         }
+
         <button class="secondary-btn section-gap" data-view="general">
-          일반 작업 확인
+          전체 작업 확인
         </button>
       </div>
 
       <div class="card">
         <h2 class="card-title">최근 공지사항</h2>
+
         ${
           notices.length
             ? notices.map(item => `
@@ -1194,6 +2080,7 @@ function renderHome() {
             `).join("")
             : emptyState("등록된 공지사항이 없습니다.")
         }
+
         <button class="secondary-btn section-gap" data-view="announcements">
           공지사항 확인
         </button>
@@ -1201,6 +2088,7 @@ function renderHome() {
 
       <div class="card">
         <h2 class="card-title">최근 활동 기록</h2>
+
         ${
           recentLogs.length
             ? recentLogs.map(log => `
@@ -1214,6 +2102,7 @@ function renderHome() {
             `).join("")
             : emptyState("아직 기록된 활동이 없습니다.")
         }
+
         <button class="secondary-btn section-gap" data-view="history">
           전체 이력 확인
         </button>
@@ -1221,10 +2110,11 @@ function renderHome() {
 
       <div class="card">
         <h2 class="card-title">빠른 메뉴</h2>
+
         <div class="list-actions" style="flex-direction:column;align-items:stretch;">
-          <button class="secondary-btn" data-view="general">일반 작업 등록</button>
+          <button class="secondary-btn" data-view="general">작업 시작 및 점검</button>
           <button class="secondary-btn" data-view="supplies">물품 요청 등록</button>
-          <button class="secondary-btn" data-view="hotwork">화기 작업 안전 기록</button>
+          <button class="secondary-btn" data-view="missions">임무 확인</button>
           <button class="secondary-btn" data-view="environment">환경 측정 기록</button>
           <button class="secondary-btn" data-view="facility">시설 점검 기록</button>
         </div>
@@ -1234,8 +2124,163 @@ function renderHome() {
 }
 
 /* =========================================================
-   2. 일반 작업 모드
+   2. 통합 작업 관리
+   일반 작업 + 화기 작업을 하나의 흐름으로 관리
    ========================================================= */
+
+function renderWorkChecks(item, steps, groupName, title) {
+  const checks = groupName === "common"
+    ? (item.commonChecks || [])
+    : (item.hotChecks || []);
+
+  return `
+    <div class="work-check-section">
+      <div class="work-check-title">${escapeHTML(title)}</div>
+
+      <div class="checklist">
+        ${steps.map((step, index) => `
+          <button
+            class="check-row ${checks[index] ? "done" : ""}"
+            data-action="work-step"
+            data-id="${item.id}"
+            data-group="${groupName}"
+            data-index="${index}"
+            ${item.status === "완료" ? "disabled" : ""}>
+            <span class="check-mark">
+              ${checks[index] ? "✓" : "○"}
+            </span>
+            <span>${escapeHTML(step)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkCard(item) {
+  const isHot = item.workType === "화기 작업";
+
+  const commonDone = (item.commonChecks || []).filter(Boolean).length;
+  const hotDone = (item.hotChecks || []).filter(Boolean).length;
+
+  const commonTotal = COMMON_WORK_STEPS.length;
+  const hotTotal = isHot ? HOT_WORK_STEPS.length : 0;
+
+  const totalDone = commonDone + hotDone;
+  const totalCount = commonTotal + hotTotal;
+
+  const robotLogs = Array.isArray(item.robotLogs)
+    ? item.robotLogs
+    : [];
+
+  const lastRobotLog = robotLogs[0];
+
+  return `
+    <div class="list-card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+        <div>
+          <div class="list-main">${escapeHTML(item.title)}</div>
+          <div style="margin-top:7px;">
+            <span class="work-type-badge ${isHot ? "hot" : ""}">
+              ${isHot ? "화기 작업" : "일반 작업"}
+            </span>
+            ${badge(item.status)}
+          </div>
+        </div>
+      </div>
+
+      <div class="list-meta">
+        장소: ${escapeHTML(item.location || "-")}<br>
+        담당자: ${escapeHTML(item.assignee || "-")}<br>
+        ${isHot ? `화재 감시 담당자: ${escapeHTML(item.fireWatcher || "-")}<br>` : ""}
+        우선순위: ${escapeHTML(item.priority || "보통")}<br>
+        예정일: ${escapeHTML(item.dueDate || "-")}<br>
+        안전 점검: ${totalDone}/${totalCount}<br>
+        등록: ${formatDate(item.createdAt)}
+      </div>
+
+      ${item.memo ? `
+        <div class="notice-box" style="margin:9px 0 0;">
+          ${escapeHTML(item.memo)}
+        </div>
+      ` : ""}
+
+      ${renderWorkChecks(
+        item,
+        COMMON_WORK_STEPS,
+        "common",
+        "공통 안전 점검"
+      )}
+
+      ${isHot ? renderWorkChecks(
+        item,
+        HOT_WORK_STEPS,
+        "hot",
+        "화기 작업 추가 점검"
+      ) : ""}
+
+      <div
+        class="robot-log"
+        id="robotLog-${item.id}">
+        ${
+          lastRobotLog
+            ? "최근 로봇 수신: " +
+              escapeHTML(lastRobotLog.message) +
+              " · " + formatDate(lastRobotLog.receivedAt)
+            : "로봇 데이터 수신 기록 없음"
+        }
+      </div>
+
+      <div class="list-actions">
+        ${
+          item.status !== "진행중" && item.status !== "완료"
+            ? `
+              <button
+                class="mini-btn"
+                data-action="work-start"
+                data-id="${item.id}">
+                점검 완료 후 작업 시작
+              </button>
+            `
+            : ""
+        }
+
+        ${
+          item.status === "진행중"
+            ? `
+              <button
+                class="mini-btn"
+                data-action="work-complete"
+                data-id="${item.id}">
+                작업 완료 기록
+              </button>
+            `
+            : ""
+        }
+
+        ${
+          item.status === "완료"
+            ? `<span class="small muted">완료: ${formatDate(item.endedAt)}</span>`
+            : ""
+        }
+
+        ${
+          isAdmin() || item.createdBy === currentUser()?.id
+            ? `
+              <button
+                class="mini-btn"
+                data-action="delete-item"
+                data-type="tasks"
+                data-id="${item.id}">
+                삭제
+              </button>
+            `
+            : ""
+        }
+      </div>
+    </div>
+  `;
+}
 
 function renderGeneral() {
   const rows = state.tasks.slice().sort((a,b) =>
@@ -1244,25 +2289,46 @@ function renderGeneral() {
 
   return `
     ${pageHeading(
-      "일반 작업 모드",
-      "현장 작업을 등록하고 담당자, 진행 상태, 작업 내용을 관리합니다."
+      "작업 관리",
+      "일반 작업과 화기 작업을 한 곳에서 등록하고 안전 점검 및 진행 상황을 관리합니다."
     )}
+
+    <div class="work-type-help">
+      <b>작업 종류 구분 기준</b><br>
+      일반 작업은 용접·절단 등 불꽃이나 고온을 사용하는 작업이 아닌 일반적인 현장 작업입니다.<br>
+      화기 작업은 용접·절단·가열 등 불꽃·고온·불티가 발생할 수 있는 작업입니다.<br>
+      모든 작업에는 공통 안전 점검이 적용되고, 화기 작업에는 추가 점검 항목이 표시됩니다.
+    </div>
+
+    ${renderBluetoothPanel()}
 
     <div class="two-column">
       <div class="card">
-        <h2 class="card-title">새 작업 등록</h2>
+        <h2 class="card-title">새 작업 시작</h2>
+        <div class="card-subtitle">
+          작업 내용을 입력하면 점검표가 생성됩니다.
+        </div>
 
         <form data-form="task">
           <div class="form-group">
+            <label>작업 종류</label>
+            <select name="workType" id="workTypeSelect" data-action="work-type">
+              <option value="일반 작업">일반 작업</option>
+              <option value="화기 작업">화기 작업</option>
+            </select>
+          </div>
+
+          <div class="form-group">
             <label>작업명</label>
             <input name="title" required maxlength="80"
-              placeholder="예: 창고 주변 자재 정리">
+              placeholder="예: 자재 정리, 용접 작업 등">
           </div>
 
           <div class="form-grid">
             <div class="form-group">
               <label>작업 장소</label>
-              <input name="location" maxlength="60" placeholder="작업 위치">
+              <input name="location" required maxlength="60"
+                placeholder="작업 위치">
             </div>
 
             <div class="form-group">
@@ -1286,54 +2352,41 @@ function renderGeneral() {
             </div>
           </div>
 
+          <div id="hotWorkExtraFields" class="hidden">
+            <div class="form-group">
+              <label>화재 감시 담당자</label>
+              <input name="fireWatcher" id="fireWatcherInput"
+                maxlength="30" placeholder="담당자 이름">
+            </div>
+
+            <div class="notice-box">
+              화기 작업을 선택하면 공통 안전 점검 외에
+              화기 작업 전·후 확인 항목이 추가됩니다.
+            </div>
+          </div>
+
           <div class="form-group">
             <label>작업 내용 및 전달 사항</label>
             <textarea name="memo" maxlength="1000"
               placeholder="작업 방법, 참고 사항 등을 입력하세요."></textarea>
           </div>
 
-          <button class="primary-btn full-btn" type="submit">작업 등록</button>
+          <button class="primary-btn full-btn" type="submit">
+            작업 등록 및 안전 점검 시작
+          </button>
         </form>
       </div>
 
       <div class="card">
         <h2 class="card-title">작업 목록</h2>
-        <div class="card-subtitle">작업 상태 버튼을 눌러 진행 상태를 변경할 수 있습니다.</div>
+        <div class="card-subtitle">
+          작업 종류와 관계없이 모든 작업을 여기에서 확인합니다.
+        </div>
 
         ${
           rows.length
-            ? rows.map(item => `
-              <div class="list-card">
-                <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-                  <div class="list-main">${escapeHTML(item.title)}</div>
-                  ${badge(item.status)}
-                </div>
-
-                <div class="list-meta">
-                  장소: ${escapeHTML(item.location || "-")}<br>
-                  담당자: ${escapeHTML(item.assignee || "-")} ·
-                  우선순위: ${escapeHTML(item.priority || "보통")}<br>
-                  예정일: ${escapeHTML(item.dueDate || "-")}<br>
-                  등록: ${formatDate(item.createdAt)}
-                </div>
-
-                ${item.memo ? `
-                  <div class="notice-box" style="margin:9px 0 0;">
-                    ${escapeHTML(item.memo)}
-                  </div>
-                ` : ""}
-
-                <div class="list-actions">
-                  <button class="mini-btn" data-action="task-status"
-                    data-id="${item.id}">상태 변경</button>
-                  ${isAdmin() ? `
-                    <button class="mini-btn" data-action="delete-item"
-                      data-type="tasks" data-id="${item.id}">삭제</button>
-                  ` : ""}
-                </div>
-              </div>
-            `).join("")
-            : emptyState("등록된 작업이 없습니다. 왼쪽에서 새 작업을 등록하세요.")
+            ? rows.map(item => renderWorkCard(item)).join("")
+            : emptyState("등록된 작업이 없습니다. 왼쪽에서 작업을 등록해 주세요.")
         }
       </div>
     </div>
@@ -1441,148 +2494,7 @@ function renderSupplies() {
 }
 
 /* =========================================================
-   4. 화기 작업 안전 지원 모드
-   ========================================================= */
-
-function renderHotwork() {
-  const rows = state.hotworks.slice().sort((a,b) =>
-    new Date(b.createdAt) - new Date(a.createdAt)
-  );
-
-  return `
-    ${pageHeading(
-      "화기 작업 안전 지원 모드",
-      "화기 작업의 사전 확인 사항과 진행 기록을 단계별로 관리합니다."
-    )}
-
-    <div class="warning-box">
-      이 메뉴는 작업 전 확인 사항을 기록하는 보조 기능입니다.
-      체크 항목을 모두 완료했다고 해서 작업이 자동 승인되는 것은 아닙니다.
-      실제 작업 허가와 진행 여부는 현장 책임자 및 사업장 기준에 따라 결정해야 합니다.
-    </div>
-
-    <div class="two-column">
-      <div class="card">
-        <h2 class="card-title">화기 작업 등록</h2>
-
-        <form data-form="hotwork">
-          <div class="form-group">
-            <label>작업명</label>
-            <input name="workName" required maxlength="80"
-              placeholder="예: 금속 부품 절단 작업">
-          </div>
-
-          <div class="form-group">
-            <label>작업 장소</label>
-            <input name="location" required maxlength="80"
-              placeholder="작업 구역 입력">
-          </div>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label>작업 책임자</label>
-              <input name="leader" required maxlength="30"
-                placeholder="담당자 이름">
-            </div>
-
-            <div class="form-group">
-              <label>화재 감시 담당자</label>
-              <input name="fireWatcher" maxlength="30"
-                placeholder="담당자 이름">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>작업 예정일</label>
-            <input name="workDate" type="date" value="${todayISO()}">
-          </div>
-
-          <div class="form-group">
-            <label>작업 전 전달 사항</label>
-            <textarea name="memo" maxlength="1000"
-              placeholder="현장 특이 사항이나 확인할 내용을 입력하세요."></textarea>
-          </div>
-
-          <button class="primary-btn full-btn" type="submit">
-            화기 작업 기록 생성
-          </button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">등록된 화기 작업</h2>
-        <div class="card-subtitle">
-          작업별 확인 항목을 누르면 완료 여부가 기록됩니다.
-        </div>
-
-        ${
-          rows.length
-            ? rows.map(item => {
-              const doneCount = (item.checks || []).filter(Boolean).length;
-              const total = HOT_WORK_STEPS.length;
-
-              return `
-                <div class="list-card">
-                  <div style="display:flex;justify-content:space-between;gap:8px;">
-                    <div class="list-main">${escapeHTML(item.workName)}</div>
-                    ${badge(item.status)}
-                  </div>
-
-                  <div class="list-meta">
-                    장소: ${escapeHTML(item.location)}<br>
-                    책임자: ${escapeHTML(item.leader || "-")} ·
-                    화재 감시: ${escapeHTML(item.fireWatcher || "-")}<br>
-                    예정일: ${escapeHTML(item.workDate || "-")}<br>
-                    확인 항목: ${doneCount}/${total}<br>
-                    등록: ${formatDate(item.createdAt)}
-                  </div>
-
-                  <div class="checklist section-gap">
-                    ${HOT_WORK_STEPS.map((step, index) => `
-                      <button class="check-row ${item.checks?.[index] ? "done" : ""}"
-                        data-action="hot-step" data-id="${item.id}"
-                        data-index="${index}"
-                        ${item.status === "종료기록" ? "disabled" : ""}>
-                        <span class="check-mark">
-                          ${item.checks?.[index] ? "✓" : "○"}
-                        </span>
-                        <span>${escapeHTML(step)}</span>
-                      </button>
-                    `).join("")}
-                  </div>
-
-                  ${item.memo ? `
-                    <div class="notice-box section-gap">
-                      ${escapeHTML(item.memo)}
-                    </div>
-                  ` : ""}
-
-                  <div class="list-actions">
-                    ${item.status !== "종료기록" ? `
-                      <button class="mini-btn" data-action="hot-end"
-                        data-id="${item.id}">작업 종료 기록</button>
-                    ` : `
-                      <span class="small muted">
-                        종료 기록: ${formatDate(item.endedAt)}
-                      </span>
-                    `}
-                    ${isAdmin() ? `
-                      <button class="mini-btn" data-action="delete-item"
-                        data-type="hotworks" data-id="${item.id}">삭제</button>
-                    ` : ""}
-                  </div>
-                </div>
-              `;
-            }).join("")
-            : emptyState("등록된 화기 작업이 없습니다.")
-        }
-      </div>
-    </div>
-  `;
-}
-
-/* =========================================================
-   5. 환경 기록
+   4. 환경 기록
    ========================================================= */
 
 function renderEnvironment() {
@@ -1710,7 +2622,7 @@ function renderEnvironment() {
 }
 
 /* =========================================================
-   6. 임무 관리
+   5. 임무 관리
    ========================================================= */
 
 function renderMissions() {
@@ -1813,7 +2725,7 @@ function renderMissions() {
 }
 
 /* =========================================================
-   7. 시설 점검
+   6. 시설 점검
    ========================================================= */
 
 function renderFacility() {
@@ -1909,7 +2821,7 @@ function renderFacility() {
 }
 
 /* =========================================================
-   8. 공지사항
+   7. 공지사항
    ========================================================= */
 
 function renderAnnouncements() {
@@ -1972,7 +2884,7 @@ function renderAnnouncements() {
 }
 
 /* =========================================================
-   9. 활동 이력
+   8. 활동 이력
    ========================================================= */
 
 function renderHistory() {
@@ -2022,7 +2934,7 @@ function renderHistory() {
 }
 
 /* =========================================================
-   10. 내 계정
+   9. 내 계정
    ========================================================= */
 
 function renderAccount() {
@@ -2102,7 +3014,7 @@ function renderAccount() {
 }
 
 /* =========================================================
-   11. 관리자 메뉴
+   10. 관리자 메뉴
    ========================================================= */
 
 function renderAdmin() {
@@ -2119,6 +3031,10 @@ function renderAdmin() {
     new Date(a.createdAt) - new Date(b.createdAt)
   );
 
+  const hotworkCount = state.tasks.filter(task =>
+    task.workType === "화기 작업"
+  ).length;
+
   return `
     ${pageHeading(
       "관리자 관리",
@@ -2131,16 +3047,19 @@ function renderAdmin() {
         <div class="stat-value">${state.users.length}</div>
         <div class="stat-foot">현재 브라우저에 등록된 계정</div>
       </div>
+
       <div class="stat-card">
-        <div class="stat-label">일반 작업</div>
+        <div class="stat-label">등록된 작업</div>
         <div class="stat-value">${state.tasks.length}</div>
-        <div class="stat-foot">전체 등록 작업</div>
+        <div class="stat-foot">일반 작업 및 화기 작업</div>
       </div>
+
       <div class="stat-card">
         <div class="stat-label">화기 작업 기록</div>
-        <div class="stat-value">${state.hotworks.length}</div>
-        <div class="stat-foot">전체 기록</div>
+        <div class="stat-value">${hotworkCount}</div>
+        <div class="stat-foot">통합 작업 목록 내 화기 작업</div>
       </div>
+
       <div class="stat-card">
         <div class="stat-label">환경 기록</div>
         <div class="stat-value">${state.environment.length}</div>
@@ -2334,26 +3253,57 @@ document.addEventListener("submit", async event => {
 
     if (!user) return;
 
-    /* 일반 작업 등록 */
+    /* 통합 작업 등록 */
     if (formType === "task") {
       const title = String(data.title || "").trim();
-      if (!title) return alert("작업명을 입력해 주세요.");
+      const location = String(data.location || "").trim();
+      const workType = data.workType === "화기 작업"
+        ? "화기 작업"
+        : "일반 작업";
 
-      state.tasks.push({
+      const fireWatcher = String(data.fireWatcher || "").trim();
+
+      if (!title || !location) {
+        alert("작업명과 작업 장소를 입력해 주세요.");
+        return;
+      }
+
+      if (workType === "화기 작업" && !fireWatcher) {
+        alert("화기 작업의 화재 감시 담당자를 입력해 주세요.");
+        return;
+      }
+
+      const newTask = {
         id: uid(),
         title,
-        location: String(data.location || "").trim(),
+        workType,
+        location,
         assignee: String(data.assignee || "").trim(),
+        fireWatcher: workType === "화기 작업" ? fireWatcher : "",
         priority: data.priority || "보통",
         dueDate: data.dueDate || "",
         memo: String(data.memo || "").trim(),
-        status: "대기",
+
+        commonChecks: COMMON_WORK_STEPS.map(() => false),
+        hotChecks: HOT_WORK_STEPS.map(() => false),
+
+        status: "점검중",
         createdBy: user.id,
         writer: user.name,
-        createdAt: nowISO()
-      });
+        createdAt: nowISO(),
+        startedAt: null,
+        endedAt: null,
+        robotLogs: []
+      };
 
-      commit("일반 작업 등록", title);
+      state.tasks.push(newTask);
+      activeTaskId = newTask.id;
+
+      commit(
+        "작업 등록",
+        `${workType}: ${title}`
+      );
+
       return;
     }
 
@@ -2376,35 +3326,6 @@ document.addEventListener("submit", async event => {
       });
 
       commit("물품 요청 등록", item);
-      return;
-    }
-
-    /* 화기 작업 등록 */
-    if (formType === "hotwork") {
-      const workName = String(data.workName || "").trim();
-      const location = String(data.location || "").trim();
-
-      if (!workName || !location) {
-        return alert("작업명과 작업 장소를 입력해 주세요.");
-      }
-
-      state.hotworks.push({
-        id: uid(),
-        workName,
-        location,
-        leader: String(data.leader || "").trim(),
-        fireWatcher: String(data.fireWatcher || "").trim(),
-        workDate: data.workDate || "",
-        memo: String(data.memo || "").trim(),
-        checks: HOT_WORK_STEPS.map(() => false),
-        status: "기록중",
-        createdBy: user.id,
-        writer: user.name,
-        createdAt: nowISO(),
-        endedAt: null
-      });
-
-      commit("화기 작업 기록 등록", workName);
       return;
     }
 
@@ -2533,6 +3454,7 @@ document.addEventListener("submit", async event => {
       alert("비밀번호가 변경되었습니다.");
       return;
     }
+
   } catch (error) {
     console.error(error);
     alert(error.message || "처리 중 오류가 발생했습니다.");
@@ -2545,6 +3467,7 @@ document.addEventListener("submit", async event => {
 
 document.addEventListener("click", event => {
   const viewButton = event.target.closest("[data-view]");
+
   if (viewButton) {
     activeView = viewButton.dataset.view;
     render();
@@ -2566,25 +3489,145 @@ document.addEventListener("click", event => {
   if (action === "logout") {
     if (!confirm("로그아웃할까요?")) return;
 
-    const name = currentUser()?.name || "";
     addHistory("로그아웃", "시스템에서 로그아웃했습니다.");
 
     state.sessionId = null;
+    activeTaskId = null;
     saveState();
     authMode = "login";
+
+    disconnectRobot();
     render();
     return;
   }
 
-  if (action === "task-status") {
+  /* Bluetooth 연결 */
+  if (action === "ble-connect") {
+    connectRobot();
+    return;
+  }
+
+  /* Bluetooth 연결 해제 */
+  if (action === "ble-disconnect") {
+    disconnectRobot();
+    return;
+  }
+
+  /* 센서 정보 요청 */
+  if (action === "ble-status") {
+    sendBleLine("STATUS?");
+    return;
+  }
+
+  /* 작업 점검 체크 */
+  if (action === "work-step") {
     const item = state.tasks.find(row => row.id === id);
-    if (!item) return;
+    if (!item || item.status === "완료") return;
 
-    const sequence = ["대기", "진행중", "완료"];
-    const index = sequence.indexOf(item.status);
-    item.status = sequence[(index + 1) % sequence.length];
+    const index = Number(button.dataset.index);
+    const group = button.dataset.group;
 
-    commit("작업 상태 변경", `${item.title}: ${item.status}`);
+    if (group === "common") {
+      if (!Array.isArray(item.commonChecks)) {
+        item.commonChecks = COMMON_WORK_STEPS.map(() => false);
+      }
+
+      if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= COMMON_WORK_STEPS.length
+      ) return;
+
+      item.commonChecks[index] = !item.commonChecks[index];
+
+      commit(
+        "공통 안전 점검 변경",
+        `${item.title}: ${COMMON_WORK_STEPS[index]}`
+      );
+
+      return;
+    }
+
+    if (group === "hot") {
+      if (item.workType !== "화기 작업") return;
+
+      if (!Array.isArray(item.hotChecks)) {
+        item.hotChecks = HOT_WORK_STEPS.map(() => false);
+      }
+
+      if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= HOT_WORK_STEPS.length
+      ) return;
+
+      item.hotChecks[index] = !item.hotChecks[index];
+
+      commit(
+        "화기 작업 추가 점검 변경",
+        `${item.title}: ${HOT_WORK_STEPS[index]}`
+      );
+
+      return;
+    }
+  }
+
+  /* 모든 점검 완료 후 작업 진행 */
+  if (action === "work-start") {
+    const item = state.tasks.find(row => row.id === id);
+    if (!item || item.status === "완료") return;
+
+    const commonChecks = item.commonChecks || [];
+    const commonDone = COMMON_WORK_STEPS.every((_, index) =>
+      !!commonChecks[index]
+    );
+
+    if (!commonDone) {
+      alert("공통 안전 점검 항목을 모두 확인해 주세요.");
+      return;
+    }
+
+    if (item.workType === "화기 작업") {
+      const hotChecks = item.hotChecks || [];
+
+      const hotDone = HOT_WORK_STEPS.every((_, index) =>
+        !!hotChecks[index]
+      );
+
+      if (!hotDone) {
+        alert("화기 작업 추가 점검 항목을 모두 확인해 주세요.");
+        return;
+      }
+    }
+
+    if (!confirm("점검 기록을 확인하고 작업 진행 상태로 변경할까요?")) {
+      return;
+    }
+
+    item.status = "진행중";
+    item.startedAt = nowISO();
+    activeTaskId = item.id;
+
+    commit("작업 진행 시작", item.title);
+
+    // 연결된 micro:bit에 작업 유형 전달
+    sendRobotTaskEvent(item, "START");
+    return;
+  }
+
+  /* 작업 완료 */
+  if (action === "work-complete") {
+    const item = state.tasks.find(row => row.id === id);
+    if (!item || item.status !== "진행중") return;
+
+    if (!confirm("작업 완료 기록을 남길까요?")) return;
+
+    item.status = "완료";
+    item.endedAt = nowISO();
+
+    commit("작업 완료", item.title);
+
+    sendRobotTaskEvent(item, "DONE");
     return;
   }
 
@@ -2602,40 +3645,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  if (action === "hot-step") {
-    const item = state.hotworks.find(row => row.id === id);
-    if (!item || item.status === "종료기록") return;
-
-    const index = Number(button.dataset.index);
-    if (!Number.isInteger(index) || index < 0 || index >= HOT_WORK_STEPS.length) return;
-
-    item.checks[index] = !item.checks[index];
-
-    const completed = item.checks.filter(Boolean).length;
-
-    commit(
-      "화기 작업 확인 항목 변경",
-      `${item.workName}: ${completed}/${HOT_WORK_STEPS.length}`
-    );
-    return;
-  }
-
-  if (action === "hot-end") {
-    const item = state.hotworks.find(row => row.id === id);
-    if (!item) return;
-
-    if (!confirm(
-      "이 화기 작업의 종료 기록을 남길까요?\n" +
-      "종료 후에는 확인 항목을 수정할 수 없습니다."
-    )) return;
-
-    item.status = "종료기록";
-    item.endedAt = nowISO();
-
-    commit("화기 작업 종료 기록", item.workName);
-    return;
-  }
-
   if (action === "mission-status") {
     const item = state.missions.find(row => row.id === id);
     if (!item) return;
@@ -2650,6 +3659,7 @@ document.addEventListener("click", event => {
 
   if (action === "delete-item") {
     const type = button.dataset.type;
+
     const allowedTypes = [
       "tasks", "supplies", "hotworks",
       "environment", "missions", "facility", "announcements"
@@ -2659,6 +3669,7 @@ document.addEventListener("click", event => {
 
     const list = state[type];
     const item = list.find(row => row.id === id);
+
     if (!item) return;
 
     const canDelete =
@@ -2676,6 +3687,8 @@ document.addEventListener("click", event => {
       item.location || item.name || "기록";
 
     state[type] = list.filter(row => row.id !== id);
+
+    if (activeTaskId === id) activeTaskId = null;
 
     commit("기록 삭제", description);
     return;
@@ -2704,14 +3717,33 @@ document.addEventListener("click", event => {
 });
 
 /* =========================================================
-   관리자 권한 변경
+   입력 변경 처리
    ========================================================= */
 
 document.addEventListener("change", event => {
   const target = event.target;
 
+  /* 작업 종류 선택에 따라 화기 작업 입력란 표시 */
+  if (target.matches('[data-action="work-type"]')) {
+    const extraFields = document.getElementById("hotWorkExtraFields");
+    const fireWatcherInput = document.getElementById("fireWatcherInput");
+
+    const isHot = target.value === "화기 작업";
+
+    if (extraFields) {
+      extraFields.classList.toggle("hidden", !isHot);
+    }
+
+    if (fireWatcherInput) {
+      fireWatcherInput.required = isHot;
+    }
+
+    return;
+  }
+
   if (target.matches('[data-action="scale"]')) {
     const value = Math.max(90, Math.min(140, Number(target.value) || 100));
+
     state.scale = value;
     saveState();
 
@@ -2719,6 +3751,7 @@ document.addEventListener("change", event => {
 
     const label = target.parentElement.querySelector("b");
     if (label) label.textContent = value + "%";
+
     return;
   }
 
@@ -2740,7 +3773,9 @@ document.addEventListener("change", event => {
     }
 
     if (targetUser.role === "관리자" && newRole !== "관리자") {
-      const adminCount = state.users.filter(user => user.role === "관리자").length;
+      const adminCount = state.users.filter(user =>
+        user.role === "관리자"
+      ).length;
 
       if (adminCount <= 1) {
         alert("마지막 관리자 계정은 일반 작업자로 변경할 수 없습니다.");
@@ -2822,10 +3857,16 @@ async function importBackup(file) {
       sessionId: imported.sessionId || null
     };
 
+    // 이전 버전의 화기 작업 데이터도 통합 작업 목록으로 이동
+    migrateLegacyWorkData();
+
     saveState();
 
     alert("데이터를 복원했습니다. 다시 로그인해 주세요.");
+
     state.sessionId = null;
+    activeTaskId = null;
+
     saveState();
     authMode = "login";
     render();
